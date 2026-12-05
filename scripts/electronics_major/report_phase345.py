@@ -14,32 +14,23 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import matplotlib  # noqa: E402
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import build_case  # noqa: E402
 import sipd  # noqa: E402
-from sipd.plots import priority_matrix  # noqa: E402
+from sipd import figures  # noqa: E402
 
 CASE = ROOT / "cases" / "electronics_major"
 OUT = ROOT / "docs" / "cases" / "electronics_major"
 TAB = ROOT / "results" / "electronics_major"
-INK, MUTED, ACCENT, WARN, GOOD = "#1f2933", "#7b8794", "#2f6f8f", "#c2410c", "#3f7d4e"
-SCEN_COL = {"Reference": "#2f6f8f", "Premium upgrade": "#c2410c", "Longevity": "#7b8794", "AI devices": "#8a5a9e"}
+REGIONS = ["Asia & RoW", "Europe", "North America"]
+REGION_CODE = {"Asia & RoW": "AS", "Europe": "EU", "North America": "NA"}
+DEVICE = {"PHN-STD": ("Smartphones", "Standard", "phones"), "PHN-PRO": ("Smartphones", "Pro", "phones"),
+          "PHN-FOLD": ("Smartphones", "Foldable", "phones"), "CMP": ("Computers & tablets", "Computer", "computers"),
+          "TAB": ("Computers & tablets", "Tablet", "tablets"), "WCH": ("Wearables", "Watch", None),
+          "EAR": ("Wearables", "Earbuds", None)}
 NEAR, REF_P, REF_S = 2030, "Reference", "Stated policies"
 MT = 1e9
-
-
-def style(ax):
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    for s in ("left", "bottom"):
-        ax.spines[s].set_color(MUTED)
-    ax.tick_params(colors=INK, labelsize=8)
 
 
 def run_with(commit_fn=None, case_dir: Path = CASE) -> sipd.Results:
@@ -76,125 +67,52 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     TAB.mkdir(parents=True, exist_ok=True)
     pd.set_option("display.width", 180)
+    for old in OUT.glob("fig*.png"):
+        if old.name[:5] not in ("fig1_", "fig2_", "fig3_"):
+            old.unlink()
     res = run_with()
     existing = run_with(freeze_at_base())
     tg = res.targets.set_index("ambition")["target"]
     t_co, t_v2 = tg["Company 2030 (-75% vs 2015)"], tg["CNZS V2 overarching, NZ 2050"]
 
-    # ---- Figure 5: pathways of the hotspot sectors ----------------------------------------------
-    pw = res.case.tables["pathways.csv"]
-    secs = ["Supplier electricity", "Use-phase electricity", "Air freight", "Chemical process & feedstock",
-            "Semiconductor & display process gases", "Other upstream", "Industrial heat & fuels", "Aluminium"]
-    fig, axes = plt.subplots(2, 4, figsize=(12, 5.2), sharex=True, sharey=True)
-    ls = {"Net-Zero": ":", "Stated policies": "-", "Current policies": "--"}
-    for ax, sec in zip(axes.flat, secs):
-        d = pw[pw["sector"] == sec]
-        reg = "Asia & RoW" if sec == "Supplier electricity" else "North America" if sec == "Use-phase electricity" else "*"
-        for scen, style_ in ls.items():
-            q = d[(d["pathway_scenario"] == scen) & (d["region"] == reg)].sort_values("year")
-            ax.plot(q["year"], q["fraction"], ls=style_, color=ACCENT, lw=1.6, label=scen)
-        ax.set_title(sec + ("" if reg == "*" else f" ({reg})"), fontsize=8, color=INK, loc="left")
-        ax.set_ylim(0, 1.05)
-        style(ax)
-    axes[0, 0].legend(frameon=False, fontsize=7)
-    fig.supylabel("fraction of the 2025 emission factor", fontsize=8, color=INK)
-    fig.tight_layout()
-    fig.savefig(OUT / "fig5_pathways.png", dpi=200)
-    plt.close(fig)
-
-    # ---- Figure 6: active emissions per scenario combination vs targets ---------------------------
-    t = res.totals
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.9), sharey=True)
-    for ax, s in zip(axes, res.case.pathway_scenarios):
-        for p, c in SCEN_COL.items():
-            q = t[(t["portfolio_scenario"] == p) & (t["pathway_scenario"] == s)].sort_values("year")
-            ax.plot(q["year"], q["e_active"] / MT, color=c, lw=1.6, label=p)
-        ax.scatter([2030], [t_co / MT], marker="_", s=300, color=INK, zorder=4)
-        ax.scatter([2030], [t_v2 / MT], marker="_", s=300, color=MUTED, zorder=4)
-        ax.scatter([2050], [tg["Company 2050 (-90% vs 2015)"] / MT], marker="_", s=300, color=INK, zorder=4)
-        ax.set_title(s, fontsize=9, color=INK, loc="left")
-        ax.set_ylim(0, 17)
-        style(ax)
-    axes[0].annotate("company 2030", (2030, t_co / MT), xytext=(6, -10), textcoords="offset points", fontsize=7)
-    axes[0].annotate("CNZS V2 (NZ 2050)", (2030, t_v2 / MT), xytext=(6, 3), textcoords="offset points",
-                     fontsize=7, color=MUTED)
-    axes[0].annotate("company 2050", (2050, tg["Company 2050 (-90% vs 2015)"] / MT), xytext=(-60, 6),
-                     textcoords="offset points", fontsize=7)
-    axes[0].set_ylabel("scope 3 active (reported basis), Mt CO$_2$e", fontsize=8, color=INK)
-    axes[2].legend(frameon=False, fontsize=7, loc="lower left")
-    fig.tight_layout()
-    fig.savefig(OUT / "fig6_scenarios_vs_targets.png", dpi=200)
-    plt.close(fig)
-
-    # ---- Figure 7: decomposition 2030, reference portfolio, stated policies -----------------------
-    base = res.base_total
+    case = res.case
+    P, S = case.portfolio_scenarios, case.pathway_scenarios
     fz, ps = val(res, "e_frozen"), val(res, "e_passive")
-    ex, ac = val(existing), val(res)
-    steps = [("Type II base 2025\n(before clean electricity)", base, None),
-             ("Portfolio growth", fz - base, WARN), ("Market (sector pathways)", ps - fz, ACCENT),
-             ("Company: programmes\nin place in 2025", ex - ps, GOOD),
-             ("Company: additional\nmeasures 2025-30", ac - ex, "#7fb08a"), ("Active 2030", ac, None)]
-    fig, ax = plt.subplots(figsize=(8.5, 4.2))
-    level = 0.0
-    for i, (lab, v, col) in enumerate(steps):
-        if col is None:
-            ax.bar(i, v / MT, color=INK, width=0.6)
-            ax.text(i, v / MT + 0.4, f"{v / MT:.1f}", ha="center", fontsize=8, color=INK)
-            level = v
-        else:
-            lo = min(level, level + v)
-            ax.bar(i, abs(v) / MT, bottom=lo / MT, color=col, width=0.6)
-            ax.text(i, max(level, level + v) / MT + 0.4, f"{v / MT:+.1f}", ha="center", fontsize=8, color=INK)
-            level += v
-    for name, val_, c in [("company 2030", t_co, INK), ("CNZS V2, NZ 2050", t_v2, MUTED)]:
-        ax.axhline(val_ / MT, color=c, ls="--", lw=0.8)
-        ax.text(2.5, val_ / MT + 0.3, name, fontsize=7, color=c, ha="center")
-    ax.set_xticks(range(len(steps)), [s[0] for s in steps], fontsize=7)
-    ax.set_ylabel("Mt CO$_2$e", fontsize=8, color=INK)
-    ax.set_title("2030, reference portfolio, stated-policies pathways", fontsize=8, color=MUTED, loc="left")
-    style(ax)
-    fig.tight_layout()
-    fig.savefig(OUT / "fig7_decomposition_2030.png", dpi=200)
-    plt.close(fig)
+    ex, ac, base = val(existing), val(res), res.base_total
+    tg_fan = [("Company 2030", NEAR, t_co), ("CNZS V2 2030 (NZ 2050)", NEAR, t_v2),
+              ("Company 2050", 2050, tg["Company 2050 (-90% vs 2015)"])]
 
-    # ---- Figure 8: feasibility, gap to targets 2030 -----------------------------------------------
-    f = res.feasibility[res.feasibility["year"] == NEAR]
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.4))
-    for ax, amb in zip(axes, ["Company 2030 (-75% vs 2015)", "CNZS V2 overarching, NZ 2050"]):
-        g = f[f["ambition"] == amb].pivot_table(index="portfolio_scenario", columns="pathway_scenario",
-                                                values="gap_active") / MT
-        g = g.loc[list(SCEN_COL), res.case.pathway_scenarios]
-        lim = max(abs(g.values).max(), 0.5)
-        ax.imshow(g.values, cmap="RdBu_r", vmin=-lim, vmax=lim, aspect="auto")
-        for i in range(g.shape[0]):
-            for j in range(g.shape[1]):
-                ax.text(j, i, f"{g.values[i, j]:+.1f}", ha="center", va="center", fontsize=8, color=INK)
-        ax.set_xticks(range(g.shape[1]), g.columns, fontsize=7)
-        ax.set_yticks(range(g.shape[0]), g.index, fontsize=7)
-        ax.set_title(f"{amb}: active minus target, Mt", fontsize=8, color=INK, loc="left")
-    fig.tight_layout()
-    fig.savefig(OUT / "fig8_feasibility_2030.png", dpi=200)
-    plt.close(fig)
+    # Fig. 4 (diss. Fig. 5.7): Type III trajectories of the hotspot sectors
+    figures.pathway_panels(case.tables["pathways.csv"], res.dynamic_sectors, REGIONS, S,
+                           OUT / "fig4_pathways.png", ncols=3)
+    # Fig. 5 (Fig. 5.8): measure assignment, most ambitious pathway scenario (crossovers)
+    al = res.alpha[(res.alpha["portfolio_scenario"] == REF_P) & (res.alpha["pathway_scenario"] == S[0])]
+    figures.measure_assignment(al, case.tables["measures.csv"], OUT / "fig5_measures.png", case.end_year, REGIONS,
+                               short_labels={"Semiconductor & display process gases": "Process gases",
+                                             "Supplier electricity": "Supplier electricity",
+                                             "Use-phase electricity": "Use-phase electricity"})
+    # Fig. 6 and 7 (Fig. 5.9, 5.10): passive and active scenario fans
+    for col, name in [("e_passive", "fig6_passive_fan.png"), ("e_active", "fig7_active_fan.png")]:
+        figures.scenario_fan(res.totals, col, P, S, (REF_P, REF_S), tg_fan, [NEAR, 2050], OUT / name)
+    # Fig. 8 (Fig. 5.11): company-attributable reduction per pathway scenario
+    figures.oem_reduction_area(res.totals, S, [2030, 2035, 2040, 2045, 2050], OUT / "fig8_oem_reduction.png")
+    # Fig. 9 (Fig. 5.12): decomposition of 2030 emissions
+    figures.decomposition_bars(res.decomposition, NEAR, base, P, S,
+                               [("Company 2030", t_co), ("CNZS V2 (NZ 2050)", t_v2)],
+                               OUT / "fig9_decomposition_2030.png", case.base_year)
+    # Fig. 10 (Fig. 5.13): priority matrix
+    figures.priority_bubbles(res.priority, case.tables["measures.csv"]["sector"].unique(),
+                             OUT / "fig10_priority_matrix.png", REGION_CODE, leverage_label="Leverage L")
+    # Fig. 11 (Fig. 5.14): device emission intensity 2030, % of 2025
+    figures.intensity_diagram(device_intensity(res), [("Company 2030\n" + f"{t_co / ac25(res):.0%}", t_co / ac25(res) * 100),
+                                                      ("CNZS V2\n" + f"{t_v2 / ac25(res):.0%}", t_v2 / ac25(res) * 100)],
+                              OUT / "fig11_intensity_2030.png",
+                              f"Emission intensity per device in {NEAR}, % of 2025 (active, incl. use phase)")
 
-    # ---- Figure 9: what is left: active emissions by sector, 2025 vs 2030 -------------------------
     d = res.detail[(res.detail["portfolio_scenario"] == REF_P) & (res.detail["pathway_scenario"] == REF_S)]
     by = d[d["year"].isin([2025, NEAR])].groupby(["sector", "year"])["e_active"].sum().unstack() / MT
-    has_measure = set(res.case.tables["measures.csv"]["sector"])
     by = by.sort_values(NEAR)
-    fig, ax = plt.subplots(figsize=(7.5, 4.4))
-    y = np.arange(len(by))
-    ax.barh(y + 0.2, by[2025], height=0.4, color="#c8d0d8", label="2025 (reported basis)")
-    ax.barh(y - 0.2, by[NEAR], height=0.4, color=[GOOD if s in has_measure else WARN for s in by.index],
-            label=f"{NEAR}: green = company measure, orange = market only")
-    ax.set_yticks(y, by.index, fontsize=7)
-    ax.set_xlabel("active emissions, Mt CO$_2$e (reference portfolio, stated policies)", fontsize=8, color=INK)
-    ax.legend(frameon=False, fontsize=7, loc="lower right")
-    style(ax)
-    fig.tight_layout()
-    fig.savefig(OUT / "fig9_residual_by_sector.png", dpi=200)
-    plt.close(fig)
-
-    priority_matrix(res, OUT / "fig10_priority_matrix.png")
+    f = res.feasibility[res.feasibility["year"] == NEAR]
 
     # ---- measure contributions 2030 (additional expansion beyond 2025 coverage) --------------------
     contrib = []
@@ -254,6 +172,44 @@ def main() -> None:
     print("\npriority top 8:\n", res.priority.head(8)[["rank", "sector", "region", "PS", "alpha", "quadrant"]]
           .round(3).to_string(index=False))
     print(f"figures written to {OUT}")
+
+
+def ac25(res: sipd.Results) -> float:
+    return val(res, year=res.case.base_year)
+
+
+def device_intensity(res: sipd.Results, year: int = NEAR) -> pd.DataFrame:
+    """Active emissions per device in ``year`` (supply chain, use phase and, in the AI scenario, the
+    extra memory) for all scenario combinations, as % of the same device with 2025 factors and 2025
+    measure coverage (works for devices not sold in 2025, e.g. foldables)."""
+    det = res.detail[res.detail["year"] == year].copy()
+    det["family"] = det["product"].str.replace("-U", "", regex=False)
+    d25 = det[(det["year"] == year)]
+    b25 = res.detail[res.detail["year"] == res.case.base_year]
+    g = b25[(b25["portfolio_scenario"] == REF_P) & (b25["pathway_scenario"] == REF_S)].groupby(
+        ["region", "sector"])[["e_active", "e_frozen"]].sum()
+    r = (g["e_active"] / g["e_frozen"].where(g["e_frozen"] > 0)).rename("r")
+    d25 = d25.join(r, on=["region", "sector"])
+    d25["e_base"] = d25["e_frozen"] * d25["r"].fillna(1.0)
+    key = ["portfolio_scenario", "pathway_scenario", "family"]
+    e = d25.groupby(key)[["e_active", "e_base"]].sum()
+    v = res.volumes[res.volumes["year"] == year].groupby(["portfolio_scenario", "product"])["volume"].sum()
+    rows = []
+    for fam, (grp, lab, gb_key) in DEVICE.items():
+        vals = {}
+        for (p, s_) in e.index.droplevel(2).unique():
+            act = e.loc[(p, s_, fam), "e_active"] / v[(p, fam)]
+            den = e.loc[(p, s_, fam), "e_base"] / v[(p, fam)]
+            if p == "AI devices" and gb_key and v.get((p, "MEM"), 0) > 0:
+                gb = build_case.EXTRA_GB[gb_key][build_case.YEARS.index(year)]
+                act += e.loc[(p, s_, "MEM"), "e_active"] / v[(p, "MEM")] * gb / 100
+            vals[(p, s_)] = act / den * 100
+        ser = pd.Series(vals)
+        rows.append({"group": grp, "label": lab, "ref": ser[(REF_P, REF_S)], "lo": ser.min(), "hi": ser.max(),
+                     "volume": v[(REF_P, fam)]})
+    out = pd.DataFrame(rows)
+    out.to_csv(TAB / f"phase5_device_intensity_{year}.csv", index=False)
+    return out
 
 
 def res_e_share(res: sipd.Results) -> float:

@@ -20,7 +20,8 @@ public data. Owner: Thomas Fugger. Repo is private until he decides otherwise.
   elasticity), `accounting.py` (Phase 1, hotspots, targets incl. SBTi CNZS V2 `linear_residual`),
   `factors.py` (Type II/III/IV; region-specific pathways; relative and time-varying measures),
   `scenarios.py` (Phase 4, per-activity alpha blending and crossover), `evaluation.py` (Phase 5),
-  `plots.py`, `cli.py`.
+  `figures.py` (all figures in the dissertation's chart types and colour scheme, Figs. 5.4-5.14;
+  use only these for case figures), `plots.py` (standard set for `sipd run`), `cli.py`.
 - `cases/_template/` runnable dummy case and file specification.
 - `data/` shared input library for all cases: Type II (USEEIO factors and sector split, regional
   grid factors), Type III (pathways), Type IV (measure library), sector list, default elasticities.
@@ -78,7 +79,7 @@ Case 2 consumer electronics (anonymised US device maker, fiscal 2025): Phases 1-
 ## Next steps
 1. Phase 3-5 write-up in `docs/cases/pharma_major.md`: pathway table with sources, measure table,
    feasibility matrix 2030, decomposition, priority matrix, product intensity.
-2. Figures for phases 3-5 (new report script): pathway fractions, scenario fan with targets,
+2. Figures for phases 3-5 (new report script, built with `sipd.figures` like case 2): pathway fractions, scenario fan with targets,
    decomposition bars, priority matrix, feasibility heatmap.
 3. Sensitivities: SBT half delivery done; still open: all elasticities = 1.
 4. Known weak spot: the split of each USEEIO factor into emitting sectors is an assumption.

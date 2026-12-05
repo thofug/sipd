@@ -108,7 +108,7 @@ number; the active 2025 value does.
   it decides how much of production follows market pathways (chemicals, process gases, heat)
   and how much depends on the clean-electricity lever. The sensitivity in Phase 5 tests it.
 
-![Scope 3 by life-cycle stage and by coupled sector](electronics_major/fig1_baseline.png)
+![Base-year emissions 2025 by sector, reported basis; supply chain in blue and grey, use stage in yellow](electronics_major/fig1_baseline.png)
 
 ### Hotspot analysis
 
@@ -165,6 +165,8 @@ CNZS V2 made the target harder. Here the company's own goal on its 2015 base yea
 than CNZS V2: it asks for −38 % in five years, against −18 to −22.5 % under V2. The early, deep
 cuts since 2015 do not count under V2, whose base year resets to 2025.
 
+![Target trajectories from the 2025 base year](electronics_major/fig3_targets.png)
+
 ## Phase 2: portfolio projection and activity data
 
 Devices per year, 2025: about 240 million smartphones (half standard, half pro), 26 million
@@ -202,7 +204,17 @@ device grows while the number of devices does not.
 Corporate operations grow with net sales (constant prices), with the same elasticities as in case 1
 (business travel 0.6, commuting and energy upstream 0.8, from `data/elasticity.csv`).
 
-![Portfolio scenarios](electronics_major/fig3_portfolio.png)
+| Devices per year, million | 2025 | Reference 2030 / 2050 | Premium upgrade 2030 / 2050 | Longevity 2030 / 2050 |
+|---|---:|---:|---:|---:|
+| Smartphones, standard | 120 | 114 / 106 | 95 / 92 | 111 / 103 |
+| Smartphones, pro | 120 | 126 / 133 | 136 / 138 | 107 / 97 |
+| Smartphones, foldable | 0 | 13 / 27 | 41 / 77 | 4 / 6 |
+| Computers | 26 | 29 / 37 | 32 / 42 | 26 / 26 |
+| Tablets | 55 | 56 / 56 | 58 / 59 | 52 / 51 |
+| Watches | 35 | 37 / 42 | 39 / 46 | 35 / 35 |
+| Earbuds | 80 | 84 / 95 | 88 / 105 | 80 / 80 |
+
+AI devices uses the Reference volumes.
 
 ### What the portfolio alone does to emissions
 
@@ -210,7 +222,12 @@ With every emission factor and the coverage of both programmes frozen at 2025 va
 in 2030 reaches about 14.6 Mt (Longevity), 16.5 Mt (Reference), 17.7 Mt (AI devices) or 18.2 Mt
 (Premium upgrade).
 
-![Frozen-factor emissions against targets](electronics_major/fig4_frozen_vs_targets.png)
+| Frozen factors, Mt | 2025 | 2030 | 2035 | 2040 | 2050 |
+|---|---:|---:|---:|---:|---:|
+| Longevity | 15.3 | 14.6 | 14.2 | 14.0 | 14.1 |
+| Reference | 15.3 | 16.5 | 17.3 | 17.8 | 18.2 |
+| AI devices | 15.3 | 17.7 | 19.8 | 21.6 | 22.1 |
+| Premium upgrade | 15.3 | 18.2 | 19.7 | 20.3 | 21.4 |
 
 The gap to the company's 2030 goal (9.5 Mt) is therefore 5 to 9 Mt, or 35 to 48 % of
 frozen-factor emissions. Against CNZS V2 (net zero 2050) it is 2 to 6 Mt. The premium scenario
@@ -238,7 +255,7 @@ the translation into fractions is an author construction.
 | Semiconductor & display process gases | 0.60 / 0.10 | 0.85 / 0.45 | 0.95 / 0.78 | sector-wide abatement, F-gas phase-down rules |
 | Aluminium | 0.72 / 0.12 | 0.93 / 0.64 | 0.97 / 0.83 | IEA NZE aluminium intensity, smelter power mix |
 
-![Pathways of the hotspot sectors](electronics_major/fig5_pathways.png)
+![Type III trajectories of the hotspot sectors by region and scenario](electronics_major/fig4_pathways.png)
 
 Air freight is the slowest pathway in the library: under stated policies its factor falls by only
 4 % until 2030. Process gases move fastest, because abatement technology exists and regulation
@@ -262,11 +279,24 @@ Chemicals, heat, other upstream and freight have no company measure. Their emiss
 market. Every measure switches off once the pathway is cleaner than the measure (crossover),
 as in case 1.
 
+![Measure assignment per sector and region; hatched: deactivated at crossover under Net-Zero pathways](electronics_major/fig5_measures.png)
+
+Under Net-Zero pathways the two renewable-electricity measures switch off first: in Europe from
+2035, elsewhere from 2040, when the grid reaches the life-cycle footprint of renewables.
+Low-carbon aluminium follows in 2043 and process-gas abatement in 2045. Air-to-ocean shift never
+reaches crossover, because air freight decarbonises slowly even under Net-Zero.
+
 ## Phase 4: scenarios
 
 Twelve combinations: four portfolios times three pathway scenarios.
 
-![Active emissions per scenario against targets](electronics_major/fig6_scenarios_vs_targets.png)
+![Passive scenarios: sector pathways only, no company measures beyond Type II](electronics_major/fig6_passive_fan.png)
+
+The passive fan starts from the 40 Mt Type II base, because it removes the clean-electricity
+programmes too. In 2030 it spans 24 to 45 Mt (reference 37.5 Mt); in 2050, 3 to 44 Mt. Without
+company measures no combination comes near any target in 2030.
+
+![Active scenarios with all company measures](electronics_major/fig7_active_fan.png)
 
 | Active 2030, Mt | Net-Zero | Stated policies | Current policies |
 |---|---:|---:|---:|
@@ -284,11 +314,17 @@ policies, active emissions rise again after 2030, because extra memory per devic
 than the chip pathways fall and the clean-electricity measures are already at full coverage.
 In 2050 the scenario ends about 2 Mt above Reference under stated policies.
 
+![Company-attributable reduction (passive minus active), averaged over portfolio scenarios](electronics_major/fig8_oem_reduction.png)
+
+The company effect starts at 25 Mt in 2025: the programmes already in place. Under stated
+policies it peaks at 29 Mt in 2030 and falls to 16 Mt by 2050; under current policies it stays
+near 30 Mt until 2040. Under Net-Zero it shrinks from the start and has almost vanished by 2040,
+because the measures switch off at crossover. The pattern matches the automotive application:
+the company's lever is largest where the market is slowest.
+
 ## Phase 5: evaluation
 
 ### Feasibility
-
-![Gap to the 2030 targets](electronics_major/fig8_feasibility_2030.png)
 
 | Target | Category 1 (passive below) | Category 2 (only active below) | Category 3 (active above) |
 |---|---:|---:|---:|
@@ -308,8 +344,9 @@ In 2050 the scenario ends about 2 Mt above Reference under stated policies.
 
 ### Decomposition: who delivers the reduction
 
-![Decomposition 2030](electronics_major/fig7_decomposition_2030.png)
+![Decomposition of 2030 emissions for all combinations; label in the dark segment: ρ](electronics_major/fig9_decomposition_2030.png)
 
+Except in Longevity, the portfolio adds emissions (hatched segment beyond the 40 Mt base).
 Reference portfolio, stated policies, 2030, starting from the 40 Mt Type II base:
 
 | Effect | Mt |
@@ -343,7 +380,18 @@ reference portfolio, stated policies):
 
 ### What is left in 2030
 
-![Active emissions by sector, 2025 and 2030](electronics_major/fig9_residual_by_sector.png)
+| Active emissions, Mt (reference portfolio, stated policies) | 2025 | 2030 | Company measure |
+|---|---:|---:|---|
+| Supplier electricity | 2.7 | 1.7 | yes |
+| Chemical process & feedstock | 1.6 | 1.7 | no |
+| Air freight | 2.0 | 1.5 | yes |
+| Other upstream | 1.2 | 1.2 | no |
+| Industrial heat & fuels | 0.8 | 0.8 | no |
+| Freight | 0.6 | 0.6 | no |
+| Process gases | 1.2 | 0.5 | yes |
+| Aluminium | 0.6 | 0.4 | yes |
+| Use-phase electricity | 4.1 | 0.3 | yes |
+| Corporate operations and end of life | 0.6 | 0.7 | no |
 
 Of the 9.3 Mt left in 2030, about 4.9 Mt (52 %) sit in sectors without any company measure:
 chemicals 1.7 Mt, other upstream 1.2 Mt, heat 0.8 Mt, freight 0.6 Mt, corporate operations
@@ -359,6 +407,18 @@ Supplier and use-phase electricity rank first on priority score, because they ar
 company controls them. That ranking is technically right and practically misleading: both
 measures reach full coverage by 2030, so the remaining potential is small. The next ranks, air
 freight and process gases, are where additional effort still changes the result.
+
+### Product intensity
+
+![Emission intensity per device in 2030 as % of the same device in 2025, scenario range](electronics_major/fig11_intensity_2030.png)
+
+The case has no per-device target, so the diagram shows each device's 2030 intensity relative
+to the same device with 2025 factors and 2025 coverage. The dashed lines are the targets
+expressed the same way: the company goal needs 62 %, CNZS V2 82 %. Every device clears CNZS V2
+in every combination. Against the company goal, smartphones, computers and tablets clear it in
+the reference combination (47 to 58 %), but the upper end of their range crosses it (up to 64 %).
+Watches sit on it, earbuds above it (66 %). Wearables carry little electricity in the use phase,
+so the matching measure helps them least.
 
 ### Sensitivities
 

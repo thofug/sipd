@@ -44,7 +44,7 @@ reported category 1 within about 1 % before any fitting. The calibration factor 
 category 1 and 0.83 for category 2. A public, spend-based reconstruction gets the order of magnitude right, which
 is the precondition for the rest of the case.
 
-![Scope 3 by category and by coupled sector](pharma_major/fig1_baseline.png)
+![Base-year emissions 2025 by coupled sector; supply chain in blue and grey, use stage in yellow](pharma_major/fig1_baseline.png)
 
 ### Hotspot analysis
 
@@ -99,6 +99,8 @@ Two observations for the evaluation in Phase 5:
    by science-based targets is exactly the coverage share α in SIPD. Phase 4 can therefore test
    whether 70 % coverage actually delivers the absolute reduction the long-term target needs.
 
+![Target trajectories from the 2025 base year](pharma_major/fig3_targets.png)
+
 ## Phase 2: portfolio projection and activity data
 
 Products are modelled as sales in CHF m at constant 2025 prices:
@@ -145,14 +147,23 @@ pipeline of injectable peptides and an oral small molecule):
 | Obesity breakthrough | 6.0 % / 4.0 % / 1.5-2 % | as reference | small molecules 20 %, peptides 15 % |
 | Erosion | 1 % / 0 % / 0-1 % | 2 % | small molecules 14 %, peptides 2 % |
 
-![Portfolio scenarios](pharma_major/fig3_portfolio.png)
+| Sales, CHF bn (2025 prices) | 2025 | Reference 2030 / 2050 | Obesity breakthrough 2030 / 2050 | Erosion 2030 / 2050 |
+|---|---:|---:|---:|---:|
+| Biologics | 42 | 49 / 64 | 51 / 64 | 43 / 47 |
+| Small molecules | 5.8 | 8.2 / 15 | 9.6 / 20 | 6.6 / 7.8 |
+| Peptides & oligonucleotides | 0 | 1.2 / 5.9 | 3.2 / 16 | 0.5 / 1.1 |
+| Diagnostics | 14 | 18 / 34 | 18 / 34 | 16 / 23 |
 
 ### What the portfolio alone does to emissions
 
 With every emission factor frozen at 2025 values, scope 3 in 2030 reaches about 5.6 Mt (Erosion),
 6.5 Mt (Reference) or 7.1 Mt (Obesity breakthrough). The V2 target for 2030 is 4.0 to 4.2 Mt.
 
-![Frozen-factor emissions against targets](pharma_major/fig4_frozen_vs_targets.png)
+| Frozen factors, Mt | 2025 | 2030 | 2035 | 2045 | 2050 |
+|---|---:|---:|---:|---:|---:|
+| Erosion | 5.2 | 5.6 | 5.9 | 6.5 | 6.9 |
+| Reference | 5.2 | 6.5 | 7.8 | 9.8 | 10.7 |
+| Obesity breakthrough | 5.2 | 7.1 | 9.8 | 12.0 | 13.2 |
 
 The gap that sector pathways and supplier measures must close by 2030 is therefore 1.4 to 3.2 Mt,
 or 24 to 44 % of frozen-factor emissions. Growth, not the base year, is the main problem.
