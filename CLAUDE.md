@@ -44,13 +44,18 @@ Case 1 pharma:
 - First results (reference portfolio, stated policies): 2030 active ≈ 4.4 Mt vs CNZS V2 target
   ≈ 4.0-4.2 Mt (category 3); OEM attribution ratio rho ≈ 0.6 in 2030, i.e. the supplier SBT
   programme carries most of the reduction. Under Net-Zero pathways rho ≈ 0.16.
+- SBT delivery sensitivity done (`scripts/sensitivity_pharma.py`): if SBT suppliers deliver half
+  their trajectory, 2030 active rises to ≈ 5.2 Mt (stated policies, ref. portfolio), gap to CNZS V2
+  ≈ 1.2 Mt instead of ≈ 0.4 Mt, rho drops to ≈ 0.33. CNZS V2 2030: 1 cat1, 0 cat2, 8 cat3 (was 1/3/5).
+  Halving the rate removes about two thirds of the company effect, because a measure only counts
+  where it beats the pathway (crossover); under Net-Zero the SBT measures switch off entirely.
 
 ## Next steps
 1. Phase 3-5 write-up in `docs/cases/pharma_major.md`: pathway table with sources, measure table,
    feasibility matrix 2030, decomposition, priority matrix, product intensity.
 2. Figures for phases 3-5 (new report script): pathway fractions, scenario fan with targets,
    decomposition bars, priority matrix, feasibility heatmap.
-3. Sensitivities: SBT suppliers deliver only half of their trajectory; all elasticities = 1.
+3. Sensitivities: SBT half delivery done; still open: all elasticities = 1.
 4. Known weak spot: the split of each USEEIO factor into emitting sectors is an assumption.
    Upgrade path: MRIO structural path decomposition (e.g. EXIOBASE via pymrio).
 5. Then case 2 (aircraft manufacturer) and case 3 (consumer electronics), same phase-by-phase
