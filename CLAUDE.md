@@ -21,7 +21,8 @@ public data. Owner: Thomas Fugger. Repo is private until he decides otherwise.
   `factors.py` (Type II/III/IV; region-specific pathways; relative and time-varying measures),
   `scenarios.py` (Phase 4, per-activity alpha blending and crossover), `evaluation.py` (Phase 5),
   `figures.py` (all figures in the dissertation's chart types and colour scheme, Figs. 5.4-5.14;
-  use only these for case figures), `plots.py` (standard set for `sipd run`), `cli.py`.
+  use only these for case figures; `pareto_lines` is the one extension, in Fig. 5.6 line style),
+  `optimise.py` (extension: robust LP over coverage plans, scipy/HiGHS), `plots.py` (standard set for `sipd run`), `cli.py`.
 - `cases/_template/` runnable dummy case and file specification.
 - `data/` shared input library for all cases: Type II (USEEIO factors and sector split, regional
   grid factors), Type III (pathways), Type IV (measure library), sector list, default elasticities.
@@ -32,7 +33,7 @@ public data. Owner: Thomas Fugger. Repo is private until he decides otherwise.
   - case 1 pharma & diagnostics major: `cases/pharma_major/`, `scripts/pharma_major/`
     (`build_case.py`, `report_phase12.py`, `sensitivity_sbt.py`), `docs/cases/pharma_major.md`
   - case 2 consumer electronics major: `cases/electronics_major/`, `scripts/electronics_major/`
-    (`build_case.py`, `report_phase12.py`, `report_phase345.py`), `docs/cases/electronics_major.md`
+    (`build_case.py`, `report_phase12.py`, `report_phase345.py`, `optimise.py`), `docs/cases/electronics_major.md`
 - Case CSVs are generated; do not edit them by hand, edit the build script or `data/` and rebuild
   every case that uses the changed input.
 
@@ -42,6 +43,7 @@ pip install -e ".[dev]"
 python scripts/pharma_major/build_case.py && python scripts/pharma_major/report_phase12.py
 python scripts/electronics_major/build_case.py && python scripts/electronics_major/report_phase12.py
 python scripts/electronics_major/report_phase345.py   # phases 3-5 figures, measure contributions, sensitivities
+python scripts/electronics_major/optimise.py          # robust measure planning (extension), figures opt1-opt3
 sipd run cases/pharma_major
 sipd run cases/electronics_major
 pytest
@@ -74,6 +76,12 @@ Case 2 consumer electronics (anonymised US device maker, fiscal 2025): Phases 1-
   with Net-Zero pathways. rho 2030 = 0.83, but only 0.17 from measures added after 2025.
   Use-phase matching delivers ≈ 58 % of the additional 2030 reduction; without it 13.3 Mt (misses
   company goal and CNZS V2). Half of the 2030 residual sits in sectors without company measures.
+- Robust optimisation (extension, `src/sipd/optimise.py`, costs in `data/type4/measure_costs.csv`, all ASSUMPTION):
+  LP over alpha per measure/region/year, lock-in, ramp, max share; worst case over 12 scenarios; validated
+  against the engine. Published plan worst case 2030 = 10.5 Mt (not robust). Existing measures: floor 10.0 Mt,
+  CNZS V2 robust at 2.9 bn (2026-30). With 4 candidate measures (chemicals, heat, freight, other upstream):
+  company 2030 robust at 3.3 bn (+0.1 bn vs published plan). Without UCE-RE even CNZS V2 is not robust
+  (floor 14.1 Mt). 2050 goal not robust (floor 10.0 Mt; Net-Zero pathways only 4.9 Mt).
 - Open: the 0.42 non-electricity calibration factor and implied α 0.95 vs 35-55 % in product reports.
 
 ## Next steps
@@ -84,7 +92,8 @@ Case 2 consumer electronics (anonymised US device maker, fiscal 2025): Phases 1-
 3. Sensitivities: SBT half delivery done; still open: all elasticities = 1.
 4. Known weak spot: the split of each USEEIO factor into emitting sectors is an assumption.
    Upgrade path: MRIO structural path decomposition (e.g. EXIOBASE via pymrio).
-5. Case 2 electronics: review the Phase 3-5 write-up with Thomas; possible additions: a measure for
+5. Case 2 electronics: review the Phase 3-5 write-up and the optimisation section with Thomas; optimisation
+   next: multi-year milestones or cumulative budget, discounting, apply to case 1; possible additions: a measure for
    chemicals, sensitivity on renewables at zero factor.
 6. Then case 3 (aircraft manufacturer), same phase-by-phase approach with a checkpoint after phases 1-2.
 7. README: update the case table when cases progress.

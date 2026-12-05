@@ -57,3 +57,12 @@ def measures(ids: list[str], regions: list[str] = REGIONS) -> pd.DataFrame:
             for m in ids for r in regions]
     return pd.DataFrame(rows, columns=["measure", "sector", "region", "technology", "specific_ef", "basis",
                                        "annual_reduction", "reference_year", "floor_share"])
+
+
+def measure_costs(ids: list[str]) -> pd.DataFrame:
+    """Cost and ramp-up limits per measure for the optimisation (data/type4/measure_costs.csv)."""
+    c = _csv("type4/measure_costs.csv").set_index("measure")
+    missing = [m for m in ids if m not in c.index]
+    if missing:
+        raise KeyError(f"measures not in data/type4/measure_costs.csv: {missing}")
+    return c.loc[ids].reset_index()

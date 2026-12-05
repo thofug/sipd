@@ -14,3 +14,7 @@ UCE-RE,Use-phase electricity,Renewable electricity matching customer charging,0.
 FGAS-90,Semiconductor & display process gases,"Point-of-use abatement, at least 90 % of facility F-GHG",0.1,relative,0.0,2025,0.0
 ALU-LC,Aluminium,"Low-carbon primary aluminium (hydro, inert anode) and more recycled content",0.25,relative,0.0,2025,0.0
 AIR-SEA,Air freight,Air-to-ocean shift of finished-goods transport,0.05,relative,0.0,2025,0.0
+CHEM-LC,Chemical process & feedstock,"Candidate: low-carbon process chemicals and solvents (bio-based or electrified feedstock)",0.5,relative,0.0,2025,0.0
+HEAT-EL,Industrial heat & fuels,"Candidate: electrified low-temperature process heat at suppliers (heat pumps, e-boilers)",0.3,relative,0.0,2025,0.0
+FRT-LC,Freight,"Candidate: low-carbon road and ocean freight (electric trucks, sustainable marine fuel)",0.4,relative,0.0,2025,0.0
+UPS-LC,Other upstream,"Candidate: low-carbon packaging, plastics and minor components",0.6,relative,0.0,2025,0.0

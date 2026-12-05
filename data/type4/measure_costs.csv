@@ -1,0 +1,10 @@
+measure,cost_usd_per_t,max_share,ramp_per_year,source
+CEP-RE,20,1.0,0.20,"ASSUMPTION; anchor: renewable attribute certificates and PPA premia in Asian supplier grids, about 5 to 15 USD/MWh at roughly 0.6 kg CO2e/kWh (China green certificates about 5 CNY/MWh in 2025, corporate PPA premia higher)"
+UCE-RE,12,1.0,0.25,"ASSUMPTION; anchor: certificates and project offtake in US and EU grids, about 3 to 5 USD/MWh at roughly 0.35 kg CO2e/kWh"
+FGAS-90,20,0.9,0.15,"ASSUMPTION; anchor: point-of-use abatement cost of ownership below 1 USD/t CO2e for CVD and below 20 USD/t CO2e for etch (peer-reviewed semiconductor abatement study, Carbon Management 2023)"
+ALU-LC,10,0.8,0.15,"ASSUMPTION; anchor: low-carbon aluminium premium 0 to 30 USD/t Al (European spot assessments 2025), trade claims up to 150 USD/t Al, at about 10 t CO2e saved per t Al"
+AIR-SEA,60,0.5,0.08,"ASSUMPTION; opportunity cost of longer lead times and higher inventory, no public anchor"
+CHEM-LC,150,0.5,0.06,"ASSUMPTION; candidate measure, order of magnitude of published abatement costs for low-carbon chemicals"
+HEAT-EL,120,0.5,0.06,"ASSUMPTION; candidate measure, order of magnitude of published abatement costs for industrial heat pumps and e-boilers"
+FRT-LC,200,0.5,0.06,"ASSUMPTION; candidate measure, order of magnitude of published abatement costs for zero-emission trucks and marine fuels"
+UPS-LC,100,0.5,0.06,"ASSUMPTION; candidate measure, order of magnitude of published abatement costs for low-carbon plastics and packaging"

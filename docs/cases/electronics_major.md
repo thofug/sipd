@@ -433,6 +433,135 @@ so the matching measure helps them least.
 Tables: `results/electronics_major/phase5_sensitivities.csv` and
 `phase5_measure_contributions_2030.csv`.
 
+## Extension: robust measure planning
+
+This section goes beyond the dissertation method. It uses the Phase 2 to 4 results as data for a
+linear programme that chooses the coverage plan α per measure, region and year (2026 onwards).
+Code: `src/sipd/optimise.py`; run: `python scripts/electronics_major/optimise.py`.
+
+**Model.** A relative measure with factor ratio q and coverage α lowers active emissions by
+α · Σ max(e_passive − q · e_frozen, 0) per sector and region, which is eq. 4-30 including the
+crossover switch-off. The plan is one decision for all 12 portfolio × pathway combinations, so it
+is robust when it meets a constraint in each of them. Cost scales with covered volume: cost per
+tonne × α × e_frozen × (1 − q), summed over the years up to the target year, without discounting.
+
+**Constraints.** Coverage never falls (contracts and capex lock in), rises at most by a ramp rate
+per year, stays at or below a maximum share, and the 2025 coverage is fixed. Cost, ramp and
+maximum share per measure are in `data/type4/measure_costs.csv`. All are `ASSUMPTION`; the cheap
+measures are anchored on public prices (renewable attribute certificates and PPA premia, the
+low-carbon aluminium premium, a peer-reviewed cost of ownership for F-gas abatement).
+
+| Measure | USD per t | Max share | Ramp per year | Status |
+|---|---:|---:|---:|---|
+| CEP-RE | 20 | 1.0 | 0.20 | existing |
+| UCE-RE | 12 | 1.0 | 0.25 | existing |
+| FGAS-90 | 20 | 0.9 | 0.15 | existing |
+| ALU-LC | 10 | 0.8 | 0.15 | existing |
+| AIR-SEA | 60 | 0.5 | 0.08 | existing |
+| CHEM-LC (chemicals, ratio 0.5) | 150 | 0.5 | 0.06 | candidate |
+| HEAT-EL (industrial heat, ratio 0.3) | 120 | 0.5 | 0.06 | candidate |
+| FRT-LC (road and ocean freight, ratio 0.4) | 200 | 0.5 | 0.06 | candidate |
+| UPS-LC (other upstream, ratio 0.6) | 100 | 0.5 | 0.06 | candidate |
+
+The candidates cover the four sectors that hold half of the 2030 residual and have no company
+measure today. Their definitions sit in `data/type4/measures.csv` and are not part of the base case.
+
+**Two variants.**
+- Variant 1 minimises the worst-case cost such that active emissions meet the target in every
+  scenario.
+- Variant 2 minimises the worst-case active emissions for a given worst-case budget. A budget
+  sweep gives the Pareto front.
+
+**Checks.** With the company plan as input, the LP reproduces the engine's active emissions in all
+12 scenarios to within 10⁻⁵ kg. The optimal plans fed back into the engine as commitments give
+exactly the target (12.53 Mt and 9.50 Mt in the worst case).
+
+### Variant 1: robust minimum cost
+
+| Run (target year 2030 unless stated) | Robust? | Worst-case cost 2026-2030, USD bn | Above holding 2025 coverage, USD bn | Best reachable worst case, Mt |
+|---|---|---:|---:|---:|
+| Company plan as published (for comparison) | no, 10.5 Mt | 3.2 | 0.4 | |
+| Existing measures, company goal 9.5 Mt | no | | | 10.0 |
+| Existing measures, CNZS V2 12.5 Mt | yes | 2.9 | 0.1 | |
+| With candidates, company goal 9.5 Mt | yes | 3.3 | 0.5 | |
+| Without UCE-RE, CNZS V2 12.5 Mt | no | | | 14.8 |
+| Without UCE-RE but with candidates, CNZS V2 | no | | | 14.1 |
+| 2050 company goal 3.8 Mt, existing measures | no | | | 11.4 |
+| 2050 company goal, with candidates | no | | | 10.0 |
+| 2050 company goal, with candidates, Net-Zero pathways only | no | | | 4.9 |
+
+Holding the 2025 coverage costs 2.8 bn over 2026 to 2030, almost all of it supplier electricity.
+The worst case in 2030 is always Premium upgrade under current policies; in 2050 it is AI devices.
+
+Robust plan for the company 2030 goal (with candidates), mean coverage over the three regions:
+
+| Measure | 2025 | 2027 | 2030 | Company plan 2030 |
+|---|---:|---:|---:|---:|
+| CEP-RE | 0.96 | 0.96 | 1.00 | 1.00 |
+| UCE-RE | 0.17 | 0.25 | 1.00 | 1.00 |
+| FGAS-90 | 0 | 0.30 | 0.75 | 0.60 |
+| ALU-LC | 0 | 0.30 | 0.75 | 0.50 |
+| AIR-SEA | 0 | 0.16 | 0.40 | 0.30 |
+| UPS-LC | 0 | 0.12 | 0.30 | |
+| CHEM-LC | 0 | 0 | 0.18 | |
+| HEAT-EL | 0 | 0 | 0.18 | |
+| FRT-LC | 0 | 0 | 0.12 | |
+
+![Robust plan: measure assignment](electronics_major/opt2_robust_plan.png)
+
+*Fig. O2. Measure assignment of the robust plan (chart type of Fig. 5.8), reference portfolio,
+Net-Zero pathways. Coverage after 2030 held at its 2030 level.*
+
+![Robust plan: active scenarios](electronics_major/opt3_robust_active_fan.png)
+
+*Fig. O3. Active scenarios under the robust plan (chart type of Fig. 5.10). All 12 combinations
+meet the company 2030 goal.*
+
+### Variant 2: Pareto front
+
+![Pareto front](electronics_major/opt1_pareto.png)
+
+*Fig. O1. Worst-case active emissions against worst-case cumulative cost. No counterpart in the
+dissertation; line style and colours of Fig. 5.6.*
+
+- **2030.** Spending beyond holding coverage buys reductions steeply up to about 3.1 bn. With the
+  existing measures the curve flattens at 10.0 Mt, above the company goal. The candidates lower
+  the floor to 9.25 Mt from about 3.4 bn. Without UCE-RE the floor is 14.1 Mt, above CNZS V2.
+- **2050.** The floor is 11.4 Mt with existing measures and 10.0 Mt with candidates, reached from
+  about 19 to 20 bn over 2026 to 2050. More money does not move it: the worst case is set by
+  current-policies pathways in sectors where no measure reaches.
+
+Tables: `results/electronics_major/opt_variant1.csv`, `opt_pareto.csv`, `opt_robust_plan_alpha.csv`
+and the optimal plans `opt_plan_*.csv`.
+
+### What the optimisation adds
+
+1. **The published plan is not robust.** It meets the company 2030 goal in the reference case but
+   reaches 10.5 Mt if premium mix and current policies coincide. No plan built from the existing
+   measures closes that gap; the floor is 10.0 Mt.
+2. **Robustness is cheap if the company opens new levers.** With the four candidate measures the
+   goal holds in every scenario for about 0.1 bn more than the published plan over five years.
+   The money goes into faster process-gas abatement and low-carbon aluminium first, and only then
+   into the expensive candidates at low coverage. The candidates matter for feasibility, not for
+   volume.
+3. **CNZS V2 needs almost no additional effort.** 0.1 bn above holding today's coverage, with
+   use-phase matching at 80 % and no air-to-sea shift. This confirms insight 6 from a cost angle.
+4. **Use-phase matching is the single point of failure.** Without it no plan meets even CNZS V2
+   in the worst case, with or without candidates. If a standard rejects this instrument, the
+   company needs physical levers worth about 1.6 Mt that the measure library does not contain.
+5. **The 2050 goal is a pathway question.** No plan reaches 3.8 Mt across all scenarios. Under
+   Net-Zero pathways alone the best worst case is 4.9 Mt (AI devices). The company can plan for
+   the goal only conditionally on the market.
+6. **A 2030-only plan does not protect beyond 2030.** Fig. O3 shows the worst case rising back to
+   11 Mt by 2050 with coverage held at 2030 levels. Robust long-term planning needs milestones in
+   several years or a cumulative-emissions budget as constraint.
+
+**Limits of the model.** Costs are order-of-magnitude assumptions, and the candidates' cost and
+ratio are not based on supplier data. The worst case is a min-max over 12 scenarios, not a
+probability. With a single target year the LP ramps coverage just in time, so it does not value
+earlier reductions; that is why the published plan looks more expensive than the 2050 front, and
+that comparison says little. Costs are not discounted.
+
 ## Insights
 
 1. **The cheap reduction has been done.** About 22 Mt of the 40 Mt gross footprint is already

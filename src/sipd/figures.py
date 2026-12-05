@@ -593,3 +593,35 @@ def intensity_diagram(rows: pd.DataFrame, thresholds: Sequence[tuple[str, float]
                      label="Vol.-weighted average")]
     ax.legend(handles=hs, loc="upper right", frameon=True, fontsize=5.8, edgecolor="#dddddd", fancybox=False)
     return _save(fig, path)
+
+
+# ---- Extension: Pareto front of the robust optimisation (line style of Fig. 5.6) ---------------
+def pareto_lines(panels: Sequence[tuple[str, Sequence[tuple[str, pd.DataFrame]], Sequence[tuple[str, float]],
+                                        Sequence[tuple[str, float, float]]]], path: Path) -> Path:
+    """One panel per target year. Each panel: (title, curves, targets, points).
+
+    curves: (label, frame with budget_usd and worst_e_active), drawn as Fig. 5.6 target lines
+    (navy first, yellow second, grey after); targets: (label, kg) as dashed horizontal lines;
+    points: (label, cost_usd, e_kg), e.g. the company plan, drawn as crimson diamonds."""
+    cols = [NAVY_2, TARGET_2, "#7d93a0", "#c6ced3"]
+    fig, axes = plt.subplots(1, len(panels), figsize=(6.3, 2.7), squeeze=False)
+    for ax, (title, curves, targets, points) in zip(axes[0], panels):
+        for i, (lab, c) in enumerate(curves):
+            ax.plot(c["budget_usd"] / 1e9, c["worst_e_active"] / MT, color=cols[i], lw=1.3, marker="D", ms=2.8,
+                    label=lab, zorder=3)
+        for lab, v in targets:
+            ax.axhline(v / MT, color=CRIMSON, lw=0.8, ls=(0, (4, 2)), zorder=2)
+            _halo(ax.text(1.0, v / MT, lab, transform=ax.get_yaxis_transform(), ha="right", va="bottom",
+                          fontsize=6, color=CRIMSON))
+        for lab, x, v in points:
+            ax.plot([x / 1e9], [v / MT], marker="D", ms=4.5, color=CRIMSON, mec="white", mew=0.5, zorder=4)
+            _halo(ax.annotate(lab, (x / 1e9, v / MT), xytext=(5, 4), textcoords="offset points", fontsize=6,
+                              color=CRIMSON))
+        ax.set_title(title, fontsize=7, fontweight="bold", loc="left")
+        ax.set_xlabel("Worst-case cumulative cost (USD bn)", fontsize=6.5)
+        ax.set_ylabel(f"Worst-case active emissions ({CO2})", fontsize=6.5)
+        ax.set_ylim(0, None)
+        _clean(ax, "y")
+        ax.legend(frameon=False, fontsize=6, loc="upper right")
+    fig.tight_layout()
+    return _save(fig, path)

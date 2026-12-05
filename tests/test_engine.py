@@ -110,3 +110,25 @@ def test_elasticity_dampens_growth(tmp_path):
     damped = sipd.run(case_dir).totals
     key = (damped["year"] == 2050) & (damped["portfolio_scenario"] == "Fast")
     assert damped.loc[key, "e_frozen"].sum() < base.loc[key, "e_frozen"].sum()
+
+
+def test_optimise_reproduces_engine_and_finds_robust_plan():
+    """LP coefficients reproduce the engine for the company plan; the robust plan meets its target."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import shared_inputs as si
+    from sipd import optimise as op
+    case = sipd.load_case(ROOT / "cases" / "electronics_major")
+    res = sipd.run(case)
+    ids = ["CEP-RE", "UCE-RE", "FGAS-90", "ALU-LC", "AIR-SEA"]
+    regions = ["Asia & RoW", "Europe", "North America"]
+    sched = commitment_schedule(case)
+    a0 = {(r.measure, r.region): r.share for r in sched[sched["year"] == 2025].itertuples()}
+    pr = op.build(res.detail, si.measures(ids, regions).drop_duplicates("measure"), si.measure_costs(ids),
+                  a0, regions, 2030)
+    ev = op.evaluate(pr, op.plan_array(pr, sched.rename(columns={"share": "alpha"}), 2030), 2030)
+    eng = res.totals[res.totals["year"] == 2030].set_index(op.OMEGA)["e_active"]
+    assert (ev.set_index(op.OMEGA)["e_active"] - eng).abs().max() < 1e3
+    x, ev = op.min_cost(pr, 2030, 12.5e9)
+    assert ev["e_active"].max() <= 12.5e9 * (1 + 1e-6)
+    assert op.min_cost(pr, 2030, 9.5e9) is None
