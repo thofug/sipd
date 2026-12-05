@@ -1,0 +1,272 @@
+activity,sector,unit,stage,scope3_category,component,elasticity
+Cat1|PHN-STD|IC|E,Supplier electricity,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-STD|IC|G,Semiconductor & display process gases,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-STD|IC|P,Chemical process & feedstock,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-STD|IC|H,Industrial heat & fuels,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-STD|IC|O,Other upstream,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-STD|IC|F,Freight,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-STD|DSP|E,Supplier electricity,device,supply,Cat1,Display,1.0
+Cat1|PHN-STD|DSP|G,Semiconductor & display process gases,device,supply,Cat1,Display,1.0
+Cat1|PHN-STD|DSP|P,Chemical process & feedstock,device,supply,Cat1,Display,1.0
+Cat1|PHN-STD|DSP|H,Industrial heat & fuels,device,supply,Cat1,Display,1.0
+Cat1|PHN-STD|DSP|O,Other upstream,device,supply,Cat1,Display,1.0
+Cat1|PHN-STD|DSP|F,Freight,device,supply,Cat1,Display,1.0
+Cat1|PHN-STD|PCB|E,Supplier electricity,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-STD|PCB|P,Chemical process & feedstock,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-STD|PCB|H,Industrial heat & fuels,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-STD|PCB|O,Other upstream,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-STD|PCB|F,Freight,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-STD|BAT|E,Supplier electricity,device,supply,Cat1,Battery,1.0
+Cat1|PHN-STD|BAT|P,Chemical process & feedstock,device,supply,Cat1,Battery,1.0
+Cat1|PHN-STD|BAT|H,Industrial heat & fuels,device,supply,Cat1,Battery,1.0
+Cat1|PHN-STD|BAT|O,Other upstream,device,supply,Cat1,Battery,1.0
+Cat1|PHN-STD|BAT|F,Freight,device,supply,Cat1,Battery,1.0
+Cat1|PHN-STD|ENC|A,Aluminium,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-STD|ENC|E,Supplier electricity,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-STD|ENC|H,Industrial heat & fuels,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-STD|ENC|O,Other upstream,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-STD|ENC|F,Freight,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-STD|MOD|E,Supplier electricity,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-STD|MOD|P,Chemical process & feedstock,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-STD|MOD|H,Industrial heat & fuels,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-STD|MOD|O,Other upstream,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-STD|MOD|F,Freight,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-STD|ASM|E,Supplier electricity,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-STD|ASM|H,Industrial heat & fuels,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-STD|ASM|O,Other upstream,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-STD|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
+Cat4|PHN-STD|R,Air freight,device,supply,Cat4+9,Product transport,1.0
+Cat4|PHN-STD|F,Freight,device,supply,Cat4+9,Product transport,1.0
+Cat12|PHN-STD,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat1|PHN-PRO|IC|E,Supplier electricity,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-PRO|IC|G,Semiconductor & display process gases,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-PRO|IC|P,Chemical process & feedstock,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-PRO|IC|H,Industrial heat & fuels,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-PRO|IC|O,Other upstream,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-PRO|IC|F,Freight,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-PRO|DSP|E,Supplier electricity,device,supply,Cat1,Display,1.0
+Cat1|PHN-PRO|DSP|G,Semiconductor & display process gases,device,supply,Cat1,Display,1.0
+Cat1|PHN-PRO|DSP|P,Chemical process & feedstock,device,supply,Cat1,Display,1.0
+Cat1|PHN-PRO|DSP|H,Industrial heat & fuels,device,supply,Cat1,Display,1.0
+Cat1|PHN-PRO|DSP|O,Other upstream,device,supply,Cat1,Display,1.0
+Cat1|PHN-PRO|DSP|F,Freight,device,supply,Cat1,Display,1.0
+Cat1|PHN-PRO|PCB|E,Supplier electricity,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-PRO|PCB|P,Chemical process & feedstock,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-PRO|PCB|H,Industrial heat & fuels,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-PRO|PCB|O,Other upstream,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-PRO|PCB|F,Freight,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-PRO|BAT|E,Supplier electricity,device,supply,Cat1,Battery,1.0
+Cat1|PHN-PRO|BAT|P,Chemical process & feedstock,device,supply,Cat1,Battery,1.0
+Cat1|PHN-PRO|BAT|H,Industrial heat & fuels,device,supply,Cat1,Battery,1.0
+Cat1|PHN-PRO|BAT|O,Other upstream,device,supply,Cat1,Battery,1.0
+Cat1|PHN-PRO|BAT|F,Freight,device,supply,Cat1,Battery,1.0
+Cat1|PHN-PRO|ENC|A,Aluminium,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-PRO|ENC|E,Supplier electricity,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-PRO|ENC|H,Industrial heat & fuels,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-PRO|ENC|O,Other upstream,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-PRO|ENC|F,Freight,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-PRO|MOD|E,Supplier electricity,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-PRO|MOD|P,Chemical process & feedstock,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-PRO|MOD|H,Industrial heat & fuels,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-PRO|MOD|O,Other upstream,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-PRO|MOD|F,Freight,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-PRO|ASM|E,Supplier electricity,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-PRO|ASM|H,Industrial heat & fuels,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-PRO|ASM|O,Other upstream,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-PRO|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
+Cat4|PHN-PRO|R,Air freight,device,supply,Cat4+9,Product transport,1.0
+Cat4|PHN-PRO|F,Freight,device,supply,Cat4+9,Product transport,1.0
+Cat12|PHN-PRO,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat1|PHN-FOLD|IC|E,Supplier electricity,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-FOLD|IC|G,Semiconductor & display process gases,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-FOLD|IC|P,Chemical process & feedstock,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-FOLD|IC|H,Industrial heat & fuels,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-FOLD|IC|O,Other upstream,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-FOLD|IC|F,Freight,device,supply,Cat1,Integrated circuits,1.0
+Cat1|PHN-FOLD|DSP|E,Supplier electricity,device,supply,Cat1,Display,1.0
+Cat1|PHN-FOLD|DSP|G,Semiconductor & display process gases,device,supply,Cat1,Display,1.0
+Cat1|PHN-FOLD|DSP|P,Chemical process & feedstock,device,supply,Cat1,Display,1.0
+Cat1|PHN-FOLD|DSP|H,Industrial heat & fuels,device,supply,Cat1,Display,1.0
+Cat1|PHN-FOLD|DSP|O,Other upstream,device,supply,Cat1,Display,1.0
+Cat1|PHN-FOLD|DSP|F,Freight,device,supply,Cat1,Display,1.0
+Cat1|PHN-FOLD|PCB|E,Supplier electricity,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-FOLD|PCB|P,Chemical process & feedstock,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-FOLD|PCB|H,Industrial heat & fuels,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-FOLD|PCB|O,Other upstream,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-FOLD|PCB|F,Freight,device,supply,Cat1,Boards and passives,1.0
+Cat1|PHN-FOLD|BAT|E,Supplier electricity,device,supply,Cat1,Battery,1.0
+Cat1|PHN-FOLD|BAT|P,Chemical process & feedstock,device,supply,Cat1,Battery,1.0
+Cat1|PHN-FOLD|BAT|H,Industrial heat & fuels,device,supply,Cat1,Battery,1.0
+Cat1|PHN-FOLD|BAT|O,Other upstream,device,supply,Cat1,Battery,1.0
+Cat1|PHN-FOLD|BAT|F,Freight,device,supply,Cat1,Battery,1.0
+Cat1|PHN-FOLD|ENC|A,Aluminium,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-FOLD|ENC|E,Supplier electricity,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-FOLD|ENC|H,Industrial heat & fuels,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-FOLD|ENC|O,Other upstream,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-FOLD|ENC|F,Freight,device,supply,Cat1,Enclosure,1.0
+Cat1|PHN-FOLD|MOD|E,Supplier electricity,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-FOLD|MOD|P,Chemical process & feedstock,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-FOLD|MOD|H,Industrial heat & fuels,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-FOLD|MOD|O,Other upstream,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-FOLD|MOD|F,Freight,device,supply,Cat1,Camera and other modules,1.0
+Cat1|PHN-FOLD|ASM|E,Supplier electricity,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-FOLD|ASM|H,Industrial heat & fuels,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-FOLD|ASM|O,Other upstream,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|PHN-FOLD|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
+Cat4|PHN-FOLD|R,Air freight,device,supply,Cat4+9,Product transport,1.0
+Cat4|PHN-FOLD|F,Freight,device,supply,Cat4+9,Product transport,1.0
+Cat12|PHN-FOLD,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat1|CMP|IC|E,Supplier electricity,device,supply,Cat1,Integrated circuits,1.0
+Cat1|CMP|IC|G,Semiconductor & display process gases,device,supply,Cat1,Integrated circuits,1.0
+Cat1|CMP|IC|P,Chemical process & feedstock,device,supply,Cat1,Integrated circuits,1.0
+Cat1|CMP|IC|H,Industrial heat & fuels,device,supply,Cat1,Integrated circuits,1.0
+Cat1|CMP|IC|O,Other upstream,device,supply,Cat1,Integrated circuits,1.0
+Cat1|CMP|IC|F,Freight,device,supply,Cat1,Integrated circuits,1.0
+Cat1|CMP|DSP|E,Supplier electricity,device,supply,Cat1,Display,1.0
+Cat1|CMP|DSP|G,Semiconductor & display process gases,device,supply,Cat1,Display,1.0
+Cat1|CMP|DSP|P,Chemical process & feedstock,device,supply,Cat1,Display,1.0
+Cat1|CMP|DSP|H,Industrial heat & fuels,device,supply,Cat1,Display,1.0
+Cat1|CMP|DSP|O,Other upstream,device,supply,Cat1,Display,1.0
+Cat1|CMP|DSP|F,Freight,device,supply,Cat1,Display,1.0
+Cat1|CMP|PCB|E,Supplier electricity,device,supply,Cat1,Boards and passives,1.0
+Cat1|CMP|PCB|P,Chemical process & feedstock,device,supply,Cat1,Boards and passives,1.0
+Cat1|CMP|PCB|H,Industrial heat & fuels,device,supply,Cat1,Boards and passives,1.0
+Cat1|CMP|PCB|O,Other upstream,device,supply,Cat1,Boards and passives,1.0
+Cat1|CMP|PCB|F,Freight,device,supply,Cat1,Boards and passives,1.0
+Cat1|CMP|BAT|E,Supplier electricity,device,supply,Cat1,Battery,1.0
+Cat1|CMP|BAT|P,Chemical process & feedstock,device,supply,Cat1,Battery,1.0
+Cat1|CMP|BAT|H,Industrial heat & fuels,device,supply,Cat1,Battery,1.0
+Cat1|CMP|BAT|O,Other upstream,device,supply,Cat1,Battery,1.0
+Cat1|CMP|BAT|F,Freight,device,supply,Cat1,Battery,1.0
+Cat1|CMP|ENC|A,Aluminium,device,supply,Cat1,Enclosure,1.0
+Cat1|CMP|ENC|E,Supplier electricity,device,supply,Cat1,Enclosure,1.0
+Cat1|CMP|ENC|H,Industrial heat & fuels,device,supply,Cat1,Enclosure,1.0
+Cat1|CMP|ENC|O,Other upstream,device,supply,Cat1,Enclosure,1.0
+Cat1|CMP|ENC|F,Freight,device,supply,Cat1,Enclosure,1.0
+Cat1|CMP|MOD|E,Supplier electricity,device,supply,Cat1,Camera and other modules,1.0
+Cat1|CMP|MOD|P,Chemical process & feedstock,device,supply,Cat1,Camera and other modules,1.0
+Cat1|CMP|MOD|H,Industrial heat & fuels,device,supply,Cat1,Camera and other modules,1.0
+Cat1|CMP|MOD|O,Other upstream,device,supply,Cat1,Camera and other modules,1.0
+Cat1|CMP|MOD|F,Freight,device,supply,Cat1,Camera and other modules,1.0
+Cat1|CMP|ASM|E,Supplier electricity,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|CMP|ASM|H,Industrial heat & fuels,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|CMP|ASM|O,Other upstream,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|CMP|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
+Cat4|CMP|R,Air freight,device,supply,Cat4+9,Product transport,1.0
+Cat4|CMP|F,Freight,device,supply,Cat4+9,Product transport,1.0
+Cat12|CMP,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat1|TAB|IC|E,Supplier electricity,device,supply,Cat1,Integrated circuits,1.0
+Cat1|TAB|IC|G,Semiconductor & display process gases,device,supply,Cat1,Integrated circuits,1.0
+Cat1|TAB|IC|P,Chemical process & feedstock,device,supply,Cat1,Integrated circuits,1.0
+Cat1|TAB|IC|H,Industrial heat & fuels,device,supply,Cat1,Integrated circuits,1.0
+Cat1|TAB|IC|O,Other upstream,device,supply,Cat1,Integrated circuits,1.0
+Cat1|TAB|IC|F,Freight,device,supply,Cat1,Integrated circuits,1.0
+Cat1|TAB|DSP|E,Supplier electricity,device,supply,Cat1,Display,1.0
+Cat1|TAB|DSP|G,Semiconductor & display process gases,device,supply,Cat1,Display,1.0
+Cat1|TAB|DSP|P,Chemical process & feedstock,device,supply,Cat1,Display,1.0
+Cat1|TAB|DSP|H,Industrial heat & fuels,device,supply,Cat1,Display,1.0
+Cat1|TAB|DSP|O,Other upstream,device,supply,Cat1,Display,1.0
+Cat1|TAB|DSP|F,Freight,device,supply,Cat1,Display,1.0
+Cat1|TAB|PCB|E,Supplier electricity,device,supply,Cat1,Boards and passives,1.0
+Cat1|TAB|PCB|P,Chemical process & feedstock,device,supply,Cat1,Boards and passives,1.0
+Cat1|TAB|PCB|H,Industrial heat & fuels,device,supply,Cat1,Boards and passives,1.0
+Cat1|TAB|PCB|O,Other upstream,device,supply,Cat1,Boards and passives,1.0
+Cat1|TAB|PCB|F,Freight,device,supply,Cat1,Boards and passives,1.0
+Cat1|TAB|BAT|E,Supplier electricity,device,supply,Cat1,Battery,1.0
+Cat1|TAB|BAT|P,Chemical process & feedstock,device,supply,Cat1,Battery,1.0
+Cat1|TAB|BAT|H,Industrial heat & fuels,device,supply,Cat1,Battery,1.0
+Cat1|TAB|BAT|O,Other upstream,device,supply,Cat1,Battery,1.0
+Cat1|TAB|BAT|F,Freight,device,supply,Cat1,Battery,1.0
+Cat1|TAB|ENC|A,Aluminium,device,supply,Cat1,Enclosure,1.0
+Cat1|TAB|ENC|E,Supplier electricity,device,supply,Cat1,Enclosure,1.0
+Cat1|TAB|ENC|H,Industrial heat & fuels,device,supply,Cat1,Enclosure,1.0
+Cat1|TAB|ENC|O,Other upstream,device,supply,Cat1,Enclosure,1.0
+Cat1|TAB|ENC|F,Freight,device,supply,Cat1,Enclosure,1.0
+Cat1|TAB|MOD|E,Supplier electricity,device,supply,Cat1,Camera and other modules,1.0
+Cat1|TAB|MOD|P,Chemical process & feedstock,device,supply,Cat1,Camera and other modules,1.0
+Cat1|TAB|MOD|H,Industrial heat & fuels,device,supply,Cat1,Camera and other modules,1.0
+Cat1|TAB|MOD|O,Other upstream,device,supply,Cat1,Camera and other modules,1.0
+Cat1|TAB|MOD|F,Freight,device,supply,Cat1,Camera and other modules,1.0
+Cat1|TAB|ASM|E,Supplier electricity,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|TAB|ASM|H,Industrial heat & fuels,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|TAB|ASM|O,Other upstream,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|TAB|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
+Cat4|TAB|R,Air freight,device,supply,Cat4+9,Product transport,1.0
+Cat4|TAB|F,Freight,device,supply,Cat4+9,Product transport,1.0
+Cat12|TAB,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat1|WCH|IC|E,Supplier electricity,device,supply,Cat1,Integrated circuits,1.0
+Cat1|WCH|IC|G,Semiconductor & display process gases,device,supply,Cat1,Integrated circuits,1.0
+Cat1|WCH|IC|P,Chemical process & feedstock,device,supply,Cat1,Integrated circuits,1.0
+Cat1|WCH|IC|H,Industrial heat & fuels,device,supply,Cat1,Integrated circuits,1.0
+Cat1|WCH|IC|O,Other upstream,device,supply,Cat1,Integrated circuits,1.0
+Cat1|WCH|IC|F,Freight,device,supply,Cat1,Integrated circuits,1.0
+Cat1|WCH|DSP|E,Supplier electricity,device,supply,Cat1,Display,1.0
+Cat1|WCH|DSP|G,Semiconductor & display process gases,device,supply,Cat1,Display,1.0
+Cat1|WCH|DSP|P,Chemical process & feedstock,device,supply,Cat1,Display,1.0
+Cat1|WCH|DSP|H,Industrial heat & fuels,device,supply,Cat1,Display,1.0
+Cat1|WCH|DSP|O,Other upstream,device,supply,Cat1,Display,1.0
+Cat1|WCH|DSP|F,Freight,device,supply,Cat1,Display,1.0
+Cat1|WCH|PCB|E,Supplier electricity,device,supply,Cat1,Boards and passives,1.0
+Cat1|WCH|PCB|P,Chemical process & feedstock,device,supply,Cat1,Boards and passives,1.0
+Cat1|WCH|PCB|H,Industrial heat & fuels,device,supply,Cat1,Boards and passives,1.0
+Cat1|WCH|PCB|O,Other upstream,device,supply,Cat1,Boards and passives,1.0
+Cat1|WCH|PCB|F,Freight,device,supply,Cat1,Boards and passives,1.0
+Cat1|WCH|BAT|E,Supplier electricity,device,supply,Cat1,Battery,1.0
+Cat1|WCH|BAT|P,Chemical process & feedstock,device,supply,Cat1,Battery,1.0
+Cat1|WCH|BAT|H,Industrial heat & fuels,device,supply,Cat1,Battery,1.0
+Cat1|WCH|BAT|O,Other upstream,device,supply,Cat1,Battery,1.0
+Cat1|WCH|BAT|F,Freight,device,supply,Cat1,Battery,1.0
+Cat1|WCH|ENC|A,Aluminium,device,supply,Cat1,Enclosure,1.0
+Cat1|WCH|ENC|E,Supplier electricity,device,supply,Cat1,Enclosure,1.0
+Cat1|WCH|ENC|H,Industrial heat & fuels,device,supply,Cat1,Enclosure,1.0
+Cat1|WCH|ENC|O,Other upstream,device,supply,Cat1,Enclosure,1.0
+Cat1|WCH|ENC|F,Freight,device,supply,Cat1,Enclosure,1.0
+Cat1|WCH|MOD|E,Supplier electricity,device,supply,Cat1,Camera and other modules,1.0
+Cat1|WCH|MOD|P,Chemical process & feedstock,device,supply,Cat1,Camera and other modules,1.0
+Cat1|WCH|MOD|H,Industrial heat & fuels,device,supply,Cat1,Camera and other modules,1.0
+Cat1|WCH|MOD|O,Other upstream,device,supply,Cat1,Camera and other modules,1.0
+Cat1|WCH|MOD|F,Freight,device,supply,Cat1,Camera and other modules,1.0
+Cat1|WCH|ASM|E,Supplier electricity,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|WCH|ASM|H,Industrial heat & fuels,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|WCH|ASM|O,Other upstream,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|WCH|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
+Cat4|WCH|R,Air freight,device,supply,Cat4+9,Product transport,1.0
+Cat4|WCH|F,Freight,device,supply,Cat4+9,Product transport,1.0
+Cat12|WCH,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat1|EAR|IC|E,Supplier electricity,device,supply,Cat1,Integrated circuits,1.0
+Cat1|EAR|IC|G,Semiconductor & display process gases,device,supply,Cat1,Integrated circuits,1.0
+Cat1|EAR|IC|P,Chemical process & feedstock,device,supply,Cat1,Integrated circuits,1.0
+Cat1|EAR|IC|H,Industrial heat & fuels,device,supply,Cat1,Integrated circuits,1.0
+Cat1|EAR|IC|O,Other upstream,device,supply,Cat1,Integrated circuits,1.0
+Cat1|EAR|IC|F,Freight,device,supply,Cat1,Integrated circuits,1.0
+Cat1|EAR|PCB|E,Supplier electricity,device,supply,Cat1,Boards and passives,1.0
+Cat1|EAR|PCB|P,Chemical process & feedstock,device,supply,Cat1,Boards and passives,1.0
+Cat1|EAR|PCB|H,Industrial heat & fuels,device,supply,Cat1,Boards and passives,1.0
+Cat1|EAR|PCB|O,Other upstream,device,supply,Cat1,Boards and passives,1.0
+Cat1|EAR|PCB|F,Freight,device,supply,Cat1,Boards and passives,1.0
+Cat1|EAR|BAT|E,Supplier electricity,device,supply,Cat1,Battery,1.0
+Cat1|EAR|BAT|P,Chemical process & feedstock,device,supply,Cat1,Battery,1.0
+Cat1|EAR|BAT|H,Industrial heat & fuels,device,supply,Cat1,Battery,1.0
+Cat1|EAR|BAT|O,Other upstream,device,supply,Cat1,Battery,1.0
+Cat1|EAR|BAT|F,Freight,device,supply,Cat1,Battery,1.0
+Cat1|EAR|ENC|A,Aluminium,device,supply,Cat1,Enclosure,1.0
+Cat1|EAR|ENC|E,Supplier electricity,device,supply,Cat1,Enclosure,1.0
+Cat1|EAR|ENC|H,Industrial heat & fuels,device,supply,Cat1,Enclosure,1.0
+Cat1|EAR|ENC|O,Other upstream,device,supply,Cat1,Enclosure,1.0
+Cat1|EAR|ENC|F,Freight,device,supply,Cat1,Enclosure,1.0
+Cat1|EAR|MOD|E,Supplier electricity,device,supply,Cat1,Camera and other modules,1.0
+Cat1|EAR|MOD|P,Chemical process & feedstock,device,supply,Cat1,Camera and other modules,1.0
+Cat1|EAR|MOD|H,Industrial heat & fuels,device,supply,Cat1,Camera and other modules,1.0
+Cat1|EAR|MOD|O,Other upstream,device,supply,Cat1,Camera and other modules,1.0
+Cat1|EAR|MOD|F,Freight,device,supply,Cat1,Camera and other modules,1.0
+Cat1|EAR|ASM|E,Supplier electricity,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|EAR|ASM|H,Industrial heat & fuels,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|EAR|ASM|O,Other upstream,device,supply,Cat1,Final assembly and packaging,1.0
+Cat1|EAR|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
+Cat4|EAR|R,Air freight,device,supply,Cat4+9,Product transport,1.0
+Cat4|EAR|F,Freight,device,supply,Cat4+9,Product transport,1.0
+Cat12|EAR,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat11|Device electricity,Use-phase electricity,kWh,use,Cat11,Electricity for charging and operation,1.0
+Cat6|Business travel (Cat 6),Aviation,USD m net sales,supply,Cat6,Business travel (Cat 6),0.6
+Cat7|Employee commuting and work from home (Cat 7),Commuting,USD m net sales,supply,Cat7,Employee commuting and work from home (Cat 7),0.8
+Cat3|Fuel- and energy-related (Cat 3),Own-energy upstream,USD m net sales,supply,Cat3,Fuel- and energy-related (Cat 3),0.8

@@ -1,0 +1,16 @@
+product,variant,description
+PHN-STD,Smartphone,"Smartphone, standard (supply chain)"
+PHN-PRO,Smartphone,"Smartphone, pro (supply chain)"
+PHN-FOLD,Smartphone,"Smartphone, foldable (supply chain)"
+CMP,Computer,Personal computer (laptops and desktops) (supply chain)
+TAB,Tablet,Tablet (supply chain)
+WCH,Wearable,Smartwatch (supply chain)
+EAR,Wearable,Wireless earbuds (supply chain)
+PHN-STD-U,Smartphone,"Smartphone, standard (use phase and end of life, sales region)"
+PHN-PRO-U,Smartphone,"Smartphone, pro (use phase and end of life, sales region)"
+PHN-FOLD-U,Smartphone,"Smartphone, foldable (use phase and end of life, sales region)"
+CMP-U,Computer,"Personal computer (laptops and desktops) (use phase and end of life, sales region)"
+TAB-U,Tablet,"Tablet (use phase and end of life, sales region)"
+WCH-U,Wearable,"Smartwatch (use phase and end of life, sales region)"
+EAR-U,Wearable,"Wireless earbuds (use phase and end of life, sales region)"
+CORP,Corporate,Corporate operations (per USD m net sales)

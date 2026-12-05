@@ -69,8 +69,12 @@ documented assumption.
 | Case | Industry | Status | Write-up |
 |---|---|---|---|
 | `pharma_major` | Pharmaceuticals and diagnostics | Phases 1-2 written up, 3-5 running | [docs/cases/pharma_major.md](docs/cases/pharma_major.md) |
+| `electronics_major` | Consumer electronics (devices and services) | Phases 1-2 written up, checkpoint | [docs/cases/electronics_major.md](docs/cases/electronics_major.md) |
 | aviation | Aircraft manufacturing | planned | |
-| consumer electronics | Devices | planned | |
+
+Inputs that are not company-specific (emission factors, grid factors, sector pathways, measure
+definitions) live once in `data/` and are shared by all cases, so the same sector gets the same
+numbers in every case.
 
 The cases are illustrations of the method, not assessments of any company's climate performance.
 
@@ -86,9 +90,12 @@ What to rethink per industry is in [docs/transfer_guide.md](docs/transfer_guide.
 
 ```
 src/sipd/                 engine
-cases/pharma_major        transfer case 1
+data/                     shared inputs: Type II factors, Type III pathways, Type IV measures
+cases/pharma_major        transfer case 1 (generated inputs)
+cases/electronics_major   transfer case 2 (generated inputs)
 cases/_template           runnable template with dummy data
-scripts/                  case builders and report scripts
+scripts/<case>/           case builder and report scripts, one folder per case
+scripts/shared_inputs.py  reader for data/
 tests/                    engine tests
 docs/                     method, transfer guide, validation
 ```

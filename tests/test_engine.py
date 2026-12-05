@@ -75,6 +75,25 @@ def test_pharma_phases_3_to_5_run_and_active_below_passive():
     assert res.priority["alpha"].max() <= 1.0
 
 
+def test_electronics_case_matches_reported_inventory():
+    res = sipd.run(ROOT / "cases" / "electronics_major")
+    assert res.base_total / 1e9 == pytest.approx(15.28, rel=0.01)
+    acts = res.case.tables["activities.csv"].set_index("activity")["scope3_category"]
+    by_cat = res.base.groupby(res.base["activity"].map(acts))["emissions"].sum() / 1e9
+    assert by_cat["Cat1"] == pytest.approx(8.2, rel=0.01)
+    assert by_cat["Cat11"] == pytest.approx(4.1, rel=0.01)
+
+
+def test_cases_share_grid_factors():
+    """Shared library: the same region gets the same use-phase grid factor in every case."""
+    grids = []
+    for case in ("pharma_major", "electronics_major"):
+        t2 = pd.read_csv(ROOT / "cases" / case / "type2_factors.csv")
+        g = t2[t2["unit"] == "kg CO2e/kWh"].set_index("region")["specific_ef"]
+        grids.append(g.sort_index())
+    pd.testing.assert_series_equal(grids[0], grids[1], check_names=False)
+
+
 def test_elasticity_dampens_growth(tmp_path):
     case_dir = tmp_path / "c"
     shutil.copytree(TEMPLATE, case_dir)
