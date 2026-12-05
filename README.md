@@ -16,9 +16,24 @@ It then checks the results against SBTi-style targets, classifies every scenario
 feasibility, and ranks sourcing measures by reduction potential, procurement leverage and
 technology readiness.
 
-The method comes from my dissertation (Fugger, 2026), where it was developed for automotive OEMs.
-This repository turns it into an industry-agnostic Python engine and tests how far it transfers to
-other industries, using only public data.
+The method comes from my dissertation (Fugger, 2026), where I developed it for automotive OEMs.
+This repository is my further development of that work. It turns the method into an
+industry-agnostic Python engine, tests how far it transfers to other industries using only public
+data, and extends it where the transfer cases showed gaps:
+
+- a shared input library, so the same sector, region or commodity gets the same factors, pathways
+  and measures in every case
+- SBTi Corporate Net-Zero Standard V2 targets next to the V1 approach
+- time-varying and relative Type IV measures, e.g. suppliers on a science-based trajectory
+- hotspot screening on active instead of frozen base-year emissions, for companies whose base year
+  already contains measures
+- a split of the attribution ratio ρ into measures in place before and after the base year
+- robust measure planning: a linear programme that chooses coverage plans across all scenario
+  combinations (minimum cost under a target, and a Pareto front of budget against worst-case
+  emissions)
+
+The extensions are mine and not part of the dissertation. Where the code follows the dissertation,
+[docs/method.md](docs/method.md) maps each equation to the code.
 
 ## Quickstart
 
@@ -102,11 +117,21 @@ docs/                     method, transfer guide, validation
 
 ## Citation
 
-If you use this code, please cite the dissertation:
+If you refer to the method or this repository, please cite the dissertation:
 
 > Fugger, T. (2026). *Sector-integrated Portfolio Decarbonisation for Automotive OEMs*.
 > Dissertation, Technische Universität Braunschweig. Vulkan Verlag, Essen. ISBN 978-3-8027-8423-1.
 
+and, for the extensions and transfer cases, this repository:
+
+> Fugger, T. (2026). *sipd: Sector-integrated Portfolio Decarbonisation, an industry-agnostic
+> further development* (version 0.1.0). Software and case studies.
+
 ## Licence
 
-Code: MIT. Case data are derived from public sources named in the build scripts.
+No licence. © 2026 Thomas Fugger, all rights reserved. You may read the code and documentation
+here, but you may not copy, modify, distribute or use them without my written permission. Please
+get in touch if you want to use the work.
+
+Case data are derived from public sources named in the build scripts; those sources keep their own
+terms.

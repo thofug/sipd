@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Sector-integrated Portfolio Decarbonisation: project product-portfolio emissions under coupled-sector pathways and separate market-driven from company-attributable reductions."
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = { text = "All rights reserved" }
 authors = [{ name = "Thomas Fugger" }]
 dependencies = ["pandas>=2.0", "numpy>=1.24", "pyyaml>=6.0", "matplotlib>=3.7", "scipy>=1.10"]
 keywords = ["scope 3", "decarbonisation", "prospective LCA", "SBTi", "carbon management", "sector pathways"]

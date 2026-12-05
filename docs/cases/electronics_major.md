@@ -1,5 +1,8 @@
 # Case 2: Consumer electronics major
 
+*Part of the author's further development of the SIPD method beyond the dissertation (Fugger,
+2026, TU Braunschweig). See the [README](../../README.md) for what is new and how to cite.*
+
 **Status:** Phases 1 to 5 done. The checkpoint answers after Phase 2 changed the base-year
 convention; the Phase 1 and 2 sections below reflect them. Company inputs are rounded to two
 significant figures; numbers below are banded or rounded on purpose.

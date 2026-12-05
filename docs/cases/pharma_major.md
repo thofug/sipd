@@ -1,5 +1,8 @@
 # Case 1: Pharma & diagnostics major (Phases 1 and 2)
 
+*Part of the author's further development of the SIPD method beyond the dissertation (Fugger,
+2026, TU Braunschweig). See the [README](../../README.md) for what is new and how to cite.*
+
 **Status:** Phases 1 and 2 written up below. Phases 3 to 5 are implemented in the case files
 (`pathways.csv`, `measures.csv`, `commitments.csv`) and run, but not yet written up here.
 Company inputs are rounded to two significant figures; numbers below are banded on purpose.

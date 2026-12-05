@@ -1,5 +1,10 @@
 # Method: from equations to code
 
+This repository is the author's further development of the method beyond the dissertation:
+Fugger, T. (2026). *Sector-integrated Portfolio Decarbonisation for Automotive OEMs*. Dissertation,
+Technische Universität Braunschweig. Vulkan Verlag, Essen. ISBN 978-3-8027-8423-1. The tables map
+the dissertation's equations to the code; the last section lists what goes beyond them.
+
 Equation numbers refer to the framework chapter of Fugger (2026). All emission factors in the
 code are gross factors (specific factor x utilisation factor), i.e. per unit of activity in the
 finished product.
@@ -71,3 +76,14 @@ the contracted quantity that the product volumes imply.
 
 `evaluation.decomposition` additionally reports the portfolio effect (base year minus frozen-factor
 emissions in the target year).
+
+## Extensions beyond the dissertation
+
+| Extension | Purpose | Code |
+|---|---|---|
+| Shared input library | same factors, pathways and measures for a sector in every case | `data/`, `scripts/shared_inputs.py` |
+| CNZS V2 targets (`linear_residual`) | SBTi Corporate Net-Zero Standard V2 next to V1 | `accounting.targets` |
+| Relative and time-varying Type IV measures | factor ratios and supplier trajectories with a floor | `factors.measure_values` |
+| Hotspot screening on active emissions | base years that already contain measures | `hotspot.basis` in `case.yaml` |
+| Split of ρ into measures before and after the base year | early movers | case report scripts |
+| Robust measure planning (LP) | minimum worst-case cost under a target; Pareto front of budget against worst-case emissions | `optimise.py`, `scripts/optimise_common.py` |

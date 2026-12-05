@@ -4,7 +4,8 @@
 `sipd` is an industry-agnostic Python implementation of the Sector-integrated Portfolio
 Decarbonisation (SIPD) framework from Thomas Fugger's dissertation (TU Braunschweig, 2026).
 Goal of the repo: show how the method transfers to industries beyond automotive, using only
-public data. Owner: Thomas Fugger. Repo is private until he decides otherwise.
+public data. Owner: Thomas Fugger. The repo is public; it is the author's further development of the dissertation.
+No licence (all rights reserved): do not add a licence file or licence headers.
 
 ## Hard rules
 - **No dissertation data in this repo.** No tables, numbers, figures or case data from the
