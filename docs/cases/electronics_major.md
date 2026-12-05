@@ -437,7 +437,9 @@ Tables: `results/electronics_major/phase5_sensitivities.csv` and
 
 This section goes beyond the dissertation method. It uses the Phase 2 to 4 results as data for a
 linear programme that chooses the coverage plan α per measure, region and year (2026 onwards).
-Code: `src/sipd/optimise.py`; run: `python scripts/electronics_major/optimise.py`.
+Code: `src/sipd/optimise.py` and the runner shared with case 1, `scripts/optimise_common.py`;
+run: `python scripts/electronics_major/optimise.py`. The same model runs on case 1, see
+[the pharma write-up](pharma_major.md#extension-robust-measure-planning) for results and a comparison.
 
 **Model.** A relative measure with factor ratio q and coverage α lowers active emissions by
 α · Σ max(e_passive − q · e_frozen, 0) per sector and region, which is eq. 4-30 including the

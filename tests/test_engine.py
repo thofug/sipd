@@ -132,3 +132,26 @@ def test_optimise_reproduces_engine_and_finds_robust_plan():
     x, ev = op.min_cost(pr, 2030, 12.5e9)
     assert ev["e_active"].max() <= 12.5e9 * (1 + 1e-6)
     assert op.min_cost(pr, 2030, 9.5e9) is None
+
+
+def test_optimise_handles_time_varying_ratios_and_shared_sectors():
+    """Pharma: SBT ratios fall over time, two measures share a sector; optimal plan meets the target in the engine."""
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import optimise_common as oc
+    from sipd import optimise as op
+    from sipd.factors import measure_values
+    ids = ["SBT-E", "SBT-H", "SBT-P", "SBT-F", "SBT-M", "SBT-O", "MODAL", "LCC", "CIRC", "EFF", "CEP-RE"]
+    case = oc.with_library_measures(sipd.load_case(ROOT / "cases" / "pharma_major"), ids)
+    res = sipd.run(sipd.load_case(ROOT / "cases" / "pharma_major"))
+    vals = measure_values(case, list(range(2026, 2031)))
+    sched = commitment_schedule(case)
+    a0 = {(r.measure, r.region): r.share for r in sched[sched["year"] == 2025].itertuples()}
+    pr = op.build(res.detail, vals[vals["measure"].isin(ids)], oc.si.measure_costs(ids), a0, oc.REGIONS, 2030)
+    ev = op.evaluate(pr, op.plan_array(pr, sched.rename(columns={"share": "alpha"}), 2030), 2030)
+    eng = res.totals[res.totals["year"] == 2030].set_index(op.OMEGA)["e_active"]
+    assert (ev.set_index(op.OMEGA)["e_active"] - eng).abs().max() < 1e3
+    x, _ = op.min_cost(pr, 2030, 4.5e9)
+    plan = op.plan_frame(pr, x, 2030)
+    rr = oc.engine_with_plan(ROOT / "cases" / "pharma_major", plan)
+    assert rr.totals[rr.totals["year"] == 2030]["e_active"].max() <= 4.5e9 * (1 + 1e-6)

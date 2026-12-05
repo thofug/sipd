@@ -65,7 +65,10 @@ def build(detail: pd.DataFrame, measures: pd.DataFrame, costs: pd.DataFrame, bas
           regions: list[str], last_year: int) -> Problem:
     """Coefficients from ``Results.detail``.
 
-    ``measures``: measure, sector, specific_ef, basis (relative only, constant ratio).
+    ``measures``: relative measures, either one row per measure with a constant ratio
+    (measure, sector, specific_ef, basis) or the long table of ``sipd.factors.measure_values``
+    (measure, sector, region, year, basis, value) for ratios that change over time, e.g. a
+    supplier on a science-based trajectory.
     ``costs``: measure, cost_usd_per_t, max_share, ramp_per_year.
     ``base_alpha``: {(measure, region): coverage in the base year}, missing = 0.
     """
@@ -73,28 +76,36 @@ def build(detail: pd.DataFrame, measures: pd.DataFrame, costs: pd.DataFrame, bas
         raise ValueError("optimise supports relative measures only")
     base_year = int(detail["year"].min())
     years = list(range(base_year + 1, last_year + 1))
-    d = detail[detail["year"].between(base_year, last_year)]
+    ids = list(dict.fromkeys(measures["measure"]))
+    if "year" not in measures:
+        measures = (measures.drop_duplicates("measure").drop(columns=["region", "year"], errors="ignore")
+                    .merge(pd.DataFrame({"region": regions}), how="cross")
+                    .merge(pd.DataFrame({"year": years}), how="cross")
+                    .assign(value=lambda m: m["specific_ef"].astype(float)))
+    ratio = measures.set_index(["measure", "region", "year"])["value"].astype(float).sort_index()
+    d = detail[detail["year"].between(base_year + 1, last_year)]
     scen = sorted(d[OMEGA].drop_duplicates().itertuples(index=False, name=None))
-    keys = [(m, r) for m in measures["measure"] for r in regions]
+    keys = [(m, r) for m in ids for r in regions]
     sector = dict(zip(measures["measure"], measures["sector"]))
-    ratio = dict(zip(measures["measure"], measures["specific_ef"].astype(float)))
     cost = costs.set_index("measure")
     R = np.zeros((len(scen), len(keys), len(years)))
     V = np.zeros_like(R)
     yi = {y: i for i, y in enumerate(years)}
     si = {s: i for i, s in enumerate(scen)}
     for k, (m, r) in enumerate(keys):
-        q = d[(d["sector"] == sector[m]) & (d["region"] == r) & (d["year"] > base_year)]
-        red = np.maximum(q["e_passive"] - ratio[m] * q["e_frozen"], 0.0)
-        vol = q["e_frozen"] * (1 - ratio[m]) / 1000 * float(cost.at[m, "cost_usd_per_t"])
-        g = pd.DataFrame({"s": list(zip(q[OMEGA[0]], q[OMEGA[1]])), "y": q["year"], "red": red, "vol": vol})
-        g = g.groupby(["s", "y"])[["red", "vol"]].sum()
-        for (s, y), row in g.iterrows():
-            R[si[s], k, yi[y]] = row["red"]
-            V[si[s], k, yi[y]] = row["vol"]
+        q = d[(d["sector"] == sector[m]) & (d["region"] == r)]
+        if q.empty:
+            continue
+        rt = ratio.loc[m, r].reindex(q["year"]).to_numpy()
+        red = np.maximum(q["e_passive"].to_numpy() - rt * q["e_frozen"].to_numpy(), 0.0)
+        vol = q["e_frozen"].to_numpy() * (1 - rt) / 1000 * float(cost.at[m, "cost_usd_per_t"])
+        g = pd.DataFrame({"p": q[OMEGA[0]].to_numpy(), "s": q[OMEGA[1]].to_numpy(), "y": q["year"].to_numpy(),
+                          "red": red, "vol": vol}).groupby(["p", "s", "y"])[["red", "vol"]].sum()
+        for (p, s, y), row in g.iterrows():
+            R[si[(p, s)], k, yi[y]] = row["red"]
+            V[si[(p, s)], k, yi[y]] = row["vol"]
     P = np.zeros((len(scen), len(years)))
-    pt = d[d["year"] > base_year].groupby(OMEGA + ["year"])["e_passive"].sum()
-    for (p, s, y), v in pt.items():
+    for (p, s, y), v in d.groupby(OMEGA + ["year"])["e_passive"].sum().items():
         P[si[(p, s)], yi[y]] = v
     a0 = np.array([base_alpha.get(k, 0.0) for k in keys])
     ub = np.maximum(np.array([float(cost.at[m, "max_share"]) for m, _ in keys]), a0)
@@ -199,10 +210,20 @@ def plan_frame(pr: Problem, x: np.ndarray, T: int) -> pd.DataFrame:
 
 
 def plan_array(pr: Problem, alpha: pd.DataFrame, T: int) -> np.ndarray:
-    """Plan x[key, year] from a long table with measure, region, year, alpha (missing = 0)."""
+    """Plan x[key, year] from a long table with measure, region, year, alpha (missing = 0).
+
+    Where the measures of one sector and region sum above 1, they are scaled down to 1 as in the
+    engine (eq. 4-30 needs total coverage <= 1)."""
     nt = T - pr.base_year
     a = alpha.set_index(["measure", "region", "year"])["alpha"]
-    return np.array([[float(a.get((m, r, y), 0.0)) for y in pr.years[:nt]] for m, r in pr.keys])
+    x = np.array([[min(float(a.get((m, r, y), 0.0)), 1.0) for y in pr.years[:nt]] for m, r in pr.keys])
+    groups: dict[tuple[str, str], list[int]] = {}
+    for k, (m, r) in enumerate(pr.keys):
+        groups.setdefault((pr.sector[m], r), []).append(k)
+    for ks in groups.values():
+        tot = x[ks].sum(axis=0)
+        x[ks] = np.where(tot > 1, x[ks] / np.maximum(tot, 1e-12), x[ks])
+    return x
 
 
 def min_cost(pr: Problem, T: int, target: float):

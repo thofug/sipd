@@ -189,3 +189,124 @@ Pathways for supplier and customer electricity (regional), industrial heat, chem
 steel and cement, and waste; bundling into three consistent scenario sets; Type IV measures
 (supplier renewable electricity, green steam at contract manufacturers, solvent recovery, low-carbon
 logistics, instrument efficiency) with the supplier-SBT coverage as α.
+
+## Extension: robust measure planning
+
+This section goes beyond the dissertation method and runs ahead of the Phase 3 to 5 write-up. It
+uses the same model as case 2 (see the electronics write-up for the formulation):
+`src/sipd/optimise.py`, run with `python scripts/pharma_major/optimise.py`. Both cases share one
+runner (`scripts/optimise_common.py`), one measure library and one cost library.
+
+**What differs from case 2.**
+- The supplier SBT measures have a factor ratio that falls each year (1.5 °C trajectory with a
+  floor). The model uses the engine's ratio per year, so an SBT measure counts only where its
+  trajectory beats the pathway (crossover).
+- Two sectors carry two measures each (freight: SBT-F and air-to-sea shift; steel and cement:
+  SBT-M and low-carbon materials). The optimiser keeps their joint coverage at or below 100 %.
+  The published plan exceeds 100 % after 2030; the engine rescales it per activity after the
+  crossover check, the LP before it. This explains the only gap between LP and engine: 0.03 Mt
+  in 2045 for the published plan. Optimal plans match the engine exactly.
+- Candidates come from the shared library: the supplier renewable electricity programme of case 2
+  (CEP-RE) and the four candidates defined there (chemicals, heat, freight, other upstream).
+- Costs per measure are in `data/type4/measure_costs.csv`. All are `ASSUMPTION`. SBT costs stand
+  for engagement plus partial pass-through of supplier abatement (15 to 30 USD per t). Because SBT
+  ratios start at 1, early SBT coverage costs little in this cost basis.
+
+**Scenarios and targets.** 9 combinations (3 portfolios × 3 pathways). Targets: CNZS V2 2030 with
+net zero in 2045 (about 4.0 Mt) and 2050 (about 4.2 Mt), and the company 2045 goal (about 0.6 Mt).
+
+### Variant 1: robust minimum cost
+
+| Run (target year 2030 unless stated) | Robust? | Worst-case cost, USD bn | Best reachable worst case, Mt |
+|---|---|---:|---:|
+| Published plan (for comparison) | no, 5.0 Mt (Obesity breakthrough, current policies) | 0.12 | |
+| Existing measures, CNZS V2 NZ 2045 | no | | 4.65 |
+| Existing measures, CNZS V2 NZ 2050 | no | | 4.65 |
+| With candidates, CNZS V2 NZ 2045 | yes | 0.24 | |
+| With candidates, CNZS V2 NZ 2050 | yes | 0.16 | |
+| Without SBT programme, CNZS V2 NZ 2045 | no | | 6.3 |
+| Without SBT programme, with candidates, NZ 2045 | no | | 4.02 |
+| 2045 company goal, existing measures | no | | 3.0 |
+| 2045 company goal, with candidates | no | | 2.7 |
+| 2045 company goal, with candidates, Net-Zero pathways only | no | | 2.0 |
+
+Holding the 2025 SBT coverage costs 0.07 bn over 2026 to 2030 and 1.1 bn over 2026 to 2045. The
+worst case is always Obesity breakthrough under current policies.
+
+Robust plan for CNZS V2 NZ 2045 (with candidates), mean coverage over the three regions:
+
+| Measure | 2025 | 2027 | 2030 | Published plan 2030 |
+|---|---:|---:|---:|---:|
+| SBT-E | 0.49 | 0.49 | 0.49 | 0.72 |
+| SBT-H | 0.49 | 0.58 | 0.82 | 0.72 |
+| SBT-P | 0.49 | 0.64 | 0.88 | 0.72 |
+| SBT-O | 0.49 | 0.52 | 0.76 | 0.72 |
+| SBT-F, SBT-M | 0.49 | 0.49 | 0.50 | 0.72 |
+| MODAL | 0 | 0.16 | 0.40 | 0.30 |
+| LCC, CIRC | 0 | 0.20 | 0.50 | 0.30 |
+| EFF | 0 | 0.16 | 0.40 | 0.25 |
+| CEP-RE (candidate) | 0 | 0 | 0.51 | |
+| UPS-LC, HEAT-EL, CHEM-LC, FRT-LC (candidates) | 0 | 0 to 0.06 | 0.10 to 0.24 | |
+
+![Robust plan: measure assignment](pharma_major/opt2_robust_plan.png)
+
+*Fig. O2. Measure assignment of the robust plan (chart type of Fig. 5.8), reference portfolio,
+Net-Zero pathways. Coverage after 2030 held at its 2030 level.*
+
+![Robust plan: active scenarios](pharma_major/opt3_robust_active_fan.png)
+
+*Fig. O3. Active scenarios under the robust plan (chart type of Fig. 5.10). All 9 combinations
+meet CNZS V2 2030 (NZ 2045).*
+
+### Variant 2: Pareto front
+
+![Pareto front](pharma_major/opt1_pareto.png)
+
+*Fig. O1. Worst-case active emissions against worst-case cumulative cost. No counterpart in the
+dissertation; line style and colours of Fig. 5.6.*
+
+- **2030.** The existing measures flatten at 4.65 Mt from about 0.13 bn. The candidates lower the
+  floor to 3.8 Mt from about 0.33 bn. Without the SBT programme the candidates alone reach 4.0 Mt,
+  just above the NZ 2045 target and below the NZ 2050 target.
+- **2045.** The floor is 3.0 Mt with existing measures and 2.7 Mt with candidates, reached from
+  about 1.5 to 1.6 bn over 2026 to 2045. The published plan spends 2.2 bn for a worst case of
+  3.4 Mt. The single-target-year caveat of case 2 applies: the LP ramps up just in time and does
+  not value earlier reductions.
+
+Tables: `results/pharma_major/opt_variant1.csv`, `opt_published_plan.csv`, `opt_pareto.csv`,
+`opt_robust_plan_alpha.csv`, `opt_plan_*.csv`.
+
+### What the optimisation adds
+
+1. **The published plan is not robust, and no budget fixes that with today's levers.** It meets
+   CNZS V2 in the reference case but reaches 5.0 Mt under Obesity breakthrough and current
+   policies. The existing measures cannot go below 4.65 Mt in that scenario.
+2. **The electronics lever transfers.** A supplier renewable electricity programme (CEP-RE from
+   case 2) at about half coverage by 2030 is the largest single addition in the robust plan. It
+   makes CNZS V2 robust for 0.04 to 0.12 bn more than the published plan over five years.
+3. **The optimiser reallocates SBT coverage.** It pushes SBT coverage in chemicals, heat and other
+   upstream above the published plan and leaves electricity, freight and steel at today's level,
+   where direct measures (CEP-RE, modal shift, low-carbon materials) do more per dollar. The
+   published plan spreads SBT coverage evenly.
+4. **The SBT programme matters less once direct levers exist.** Without it and without candidates
+   the floor is 6.3 Mt; with candidates it is 4.0 Mt. The Phase 5 finding that SBT suppliers carry
+   most of the reduction (ρ ≈ 0.6) holds for the published plan, not for every plan.
+5. **The 2045 goal is out of reach in every scenario.** The best worst case is 2.7 Mt against a
+   0.6 Mt goal; under Net-Zero pathways alone 2.0 Mt. Closing that gap needs levers outside the
+   current library, for example process redesign in synthesis or a lower growth path in the
+   high-intensity modalities.
+
+### Comparison with case 2
+
+| | Pharma (case 1) | Electronics (case 2) |
+|---|---|---|
+| Published plan robust for its main 2030 reference? | no (5.0 vs 4.0 Mt) | no for company goal (10.5 vs 9.5), yes for CNZS V2 |
+| Floor with existing measures, 2030 | 4.65 Mt | 10.0 Mt |
+| Robust with candidates? | yes, +0.04 to 0.12 bn vs published plan | yes, +0.1 bn vs published plan |
+| Single point of failure | none: no lever is indispensable once candidates exist | use-phase matching (UCE-RE) |
+| Long-term goal robust? | no, floor 2.7 Mt vs 0.6 | no, floor 10.0 Mt vs 3.8 |
+| Worst-case driver | growth in high-intensity modalities with current policies | premium mix (2030), AI devices (2050) with current policies |
+
+In both cases the near-term reference becomes robust for a small extra budget once the company
+opens levers in the sectors that hold the residual. In both cases the long-term goal depends on the
+pathways, not on the budget.

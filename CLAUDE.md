@@ -31,9 +31,10 @@ public data. Owner: Thomas Fugger. Repo is private until he decides otherwise.
   Company data (sales, units, inventories, coverage, targets) stays in each case's build script.
 - One folder per case, each with its own generated inputs, scripts and write-up:
   - case 1 pharma & diagnostics major: `cases/pharma_major/`, `scripts/pharma_major/`
-    (`build_case.py`, `report_phase12.py`, `sensitivity_sbt.py`), `docs/cases/pharma_major.md`
+    (`build_case.py`, `report_phase12.py`, `sensitivity_sbt.py`, `optimise.py`), `docs/cases/pharma_major.md`
   - case 2 consumer electronics major: `cases/electronics_major/`, `scripts/electronics_major/`
     (`build_case.py`, `report_phase12.py`, `report_phase345.py`, `optimise.py`), `docs/cases/electronics_major.md`
+- `scripts/optimise_common.py`: shared runner for the optimisation; each case's `optimise.py` is a config.
 - Case CSVs are generated; do not edit them by hand, edit the build script or `data/` and rebuild
   every case that uses the changed input.
 
@@ -44,6 +45,7 @@ python scripts/pharma_major/build_case.py && python scripts/pharma_major/report_
 python scripts/electronics_major/build_case.py && python scripts/electronics_major/report_phase12.py
 python scripts/electronics_major/report_phase345.py   # phases 3-5 figures, measure contributions, sensitivities
 python scripts/electronics_major/optimise.py          # robust measure planning (extension), figures opt1-opt3
+python scripts/pharma_major/optimise.py               # same model on case 1
 sipd run cases/pharma_major
 sipd run cases/electronics_major
 pytest
@@ -63,6 +65,12 @@ Case 1 pharma:
   ≈ 1.2 Mt instead of ≈ 0.4 Mt, rho drops to ≈ 0.33. CNZS V2 2030: 1 cat1, 0 cat2, 8 cat3 (was 1/3/5).
   Halving the rate removes about two thirds of the company effect, because a measure only counts
   where it beats the pathway (crossover); under Net-Zero the SBT measures switch off entirely.
+- Robust optimisation (same model as case 2, time-varying SBT ratios, 9 scenarios): published plan worst
+  case 2030 = 5.0 Mt (Obesity / current policies), not robust for CNZS V2. Existing measures: floor 4.65 Mt.
+  With library candidates (CEP-RE from case 2 + 4 candidates): CNZS V2 NZ2045 robust at 0.24 bn (2026-30),
+  CEP-RE ≈ 0.5 is the largest addition; optimiser shifts SBT coverage to chemicals/heat/other upstream.
+  Without SBT programme but with candidates: floor 4.0 Mt. Company 2045 (0.6 Mt) not robust: floor 2.7 Mt,
+  Net-Zero only 2.0 Mt. Comparison table in docs/cases/pharma_major.md.
 
 Case 2 consumer electronics (anonymised US device maker, fiscal 2025): Phases 1-5 done and written up.
 - Checkpoint decisions (Thomas): Type II = gross footprint BEFORE the clean-electricity programmes
@@ -93,7 +101,7 @@ Case 2 consumer electronics (anonymised US device maker, fiscal 2025): Phases 1-
 4. Known weak spot: the split of each USEEIO factor into emitting sectors is an assumption.
    Upgrade path: MRIO structural path decomposition (e.g. EXIOBASE via pymrio).
 5. Case 2 electronics: review the Phase 3-5 write-up and the optimisation section with Thomas; optimisation
-   next: multi-year milestones or cumulative budget, discounting, apply to case 1; possible additions: a measure for
+   next: multi-year milestones or cumulative budget, discounting, two-stage (adaptive) variant; possible additions: a measure for
    chemicals, sensitivity on renewables at zero factor.
 6. Then case 3 (aircraft manufacturer), same phase-by-phase approach with a checkpoint after phases 1-2.
 7. README: update the case table when cases progress.
