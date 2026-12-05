@@ -1,10 +1,11 @@
 # Case 1: Pharma & diagnostics major (Phases 1 and 2)
 
-**Status:** Phase 1 (baseline, hotspots, targets) and Phase 2 (portfolio and activity data) done.
-Phases 3 to 5 follow after review.
+**Status:** Phases 1 and 2 written up below. Phases 3 to 5 are implemented in the case files
+(`pathways.csv`, `measures.csv`, `commitments.csv`) and run, but not yet written up here.
+Company inputs are rounded to two significant figures; numbers below are banded on purpose.
 
-The modelled company is a large European group with a pharmaceuticals division (CHF 47.7 bn sales,
-mostly biologics) and an in-vitro diagnostics division (CHF 13.8 bn). It is anonymised. All
+The modelled company is a large European group with a pharmaceuticals division (sales above
+CHF 40 bn, mostly biologics) and an in-vitro diagnostics division (sales above CHF 10 bn). It is anonymised. All
 company figures come from its public disclosures for 2025. All emission factors are public. Every
 other input is an assumption, listed in `scripts/build_pharma_case.py` and marked there.
 
@@ -38,9 +39,9 @@ chemical plant that makes the reagents. The case makes that link explicit.
 | Minor categories | Intensity per CHF m sales, calibrated to the reported category | Company inventory |
 | Use phase | Annual electricity of the installed instrument base x regional grid factor | Company method; grid factors rounded |
 
-**Calibration check.** Mapping the disclosed spend to USEEIO factors gives 3.79 Mt for category 1
-before any fitting. The company reports 3.82 Mt. The calibration factor is 1.01 for category 1 and
-0.83 for category 2. A public, spend-based reconstruction gets the order of magnitude right, which
+**Calibration check.** Mapping the disclosed spend structure to USEEIO factors reproduces the
+reported category 1 within about 1 % before any fitting. The calibration factor is about 1.0 for
+category 1 and 0.83 for category 2. A public, spend-based reconstruction gets the order of magnitude right, which
 is the precondition for the rest of the case.
 
 ![Scope 3 by category and by coupled sector](pharma_major/fig1_baseline.png)
@@ -74,7 +75,7 @@ Two rule sets apply, and they produce different targets.
 **Validated targets under SBTi V1 (2022 base year).** Long-term: scope 1 to 3 minus 90 % by 2045.
 Near-term (2029): absolute targets only for categories 3, 5, 6 (4 % of scope 3) and 11, 12 (7 %).
 Categories 1, 2 and 4, **87 % of scope 3**, are covered by a supplier engagement target (70 % of
-supplier emissions with science-based targets by 2029; 49 % reached in 2025). There is no absolute
+supplier emissions with science-based targets by 2029; about half reached in 2025). There is no absolute
 near-term target on the bulk of the footprint.
 
 **CNZS V2.0** (published June 2026, usable from February 2027). The base year becomes the latest
@@ -83,14 +84,14 @@ option requires a linear path to at most 10 % residual by the net-zero year:
 
 | Target | Method | 2030 value | Change vs 2025 |
 |---|---|---:|---:|
-| V2 overarching, net zero 2045 | linear to 10 % residual | 4.01 Mt | −22.5 % |
-| V2 overarching, net zero 2050 | linear to 10 % residual | 4.24 Mt | −18.0 % |
-| Company long-term, 2045 | −90 % vs 2022 (6.39 Mt) | 0.64 Mt (2045) | −88 % |
-| V1 cross-sector 1.5 °C, for reference | 4.2 %/a from 2020 | 3.00 Mt | −42 % |
+| V2 overarching, net zero 2045 | linear to 10 % residual | ≈ 4.0 Mt | −22.5 % |
+| V2 overarching, net zero 2050 | linear to 10 % residual | ≈ 4.2 Mt | −18.0 % |
+| Company long-term, 2045 | −90 % vs 2022 | ≈ 0.6 Mt (2045) | ≈ −88 % |
+| V1 cross-sector 1.5 °C, for reference | 4.2 %/a from 2020 | ≈ 3.0 Mt | −42 % |
 
 Two observations for the evaluation in Phase 5:
 
-1. **The 2022 base year flatters progress.** Scope 3 fell 19 % from 2022 to 2025. The company
+1. **The 2022 base year flatters progress.** Scope 3 fell by almost a fifth from 2022 to 2025. The company
    attributes recent declines to shifts in spend profile and lower capital spend; 2022 most likely
    also still carried pandemic-era diagnostics volumes (our inference). Under V2 the base year resets
    to 2025, and that headroom disappears.
@@ -104,14 +105,35 @@ Products are modelled as sales in CHF m at constant 2025 prices:
 
 | Product | 2025 sales | Supply-chain spend intensity |
 |---|---:|---|
-| Biologics | CHF 41.9 bn | 0.9 x pharma average |
-| Small molecules | CHF 5.7 bn | 1.6 x (outsourced API synthesis) |
+| Biologics | ≈ 88 % of pharma sales | 0.9 x pharma average |
+| Small molecules | ≈ 12 % of pharma sales | 1.6 x (outsourced API synthesis) |
 | Peptides & oligonucleotides | 0 | 2.5 x (very high material use per kg API) |
-| Diagnostics | CHF 13.8 bn | division average (instruments, reagents, plastics) |
+| Diagnostics | > CHF 10 bn | division average (instruments, reagents, plastics) |
 | Installed instrument base | proxy for use phase | annual kWh per CHF m diagnostics sales |
 
 Supply-chain activities are allocated to the region where spend occurs (Europe 58 %, North America
 34 %, Asia & RoW 9 %); the use phase to the region where instruments are installed.
+
+### Spend elasticity
+
+Spend does not grow one-to-one with sales. Direct, volume-driven purchases (API, media,
+consumables, contract manufacturing) scale with output. Overhead categories (general and
+administrative services, IT, marketing) grow more slowly as the company gets larger: the same
+finance system or advertising agency serves more revenue. The case therefore lets each activity
+grow with (sales ratio)^ε instead of linearly:
+
+| Spend category | ε | Reasoning |
+|---|---:|---|
+| Supply chain, freight, waste | 1.0 | volume-driven |
+| R&D | 0.9 | grows with the pipeline, partly platform costs |
+| Engineering & facilities (capex) | 0.8 | capacity additions are lumpy, sites are shared |
+| Marketing & sales, IT | 0.7 | partly fixed per market and per system |
+| G&A, business travel | 0.6 | largely fixed overhead |
+
+Weighted over the spend mix this gives an overall elasticity of about 0.85. Two caveats: the
+company's own spend-to-sales ratio did not fall in recent years, so the data do not prove
+economies of scale; and the elasticities are assumptions. Setting all ε to 1 raises
+frozen-factor emissions in 2030 by about 2 % in the reference scenario.
 
 Three portfolio scenarios, anchored on company guidance (pharma growth through 2030 with launches
 offsetting generic erosion, diagnostics mid-to-high single-digit growth ambition, an obesity
@@ -127,13 +149,13 @@ pipeline of injectable peptides and an oral small molecule):
 
 ### What the portfolio alone does to emissions
 
-With every emission factor frozen at 2025 values, scope 3 in 2030 reaches 5.6 Mt (Erosion),
-6.6 Mt (Reference) or 7.3 Mt (Obesity breakthrough). The V2 target for 2030 is 4.0 to 4.2 Mt.
+With every emission factor frozen at 2025 values, scope 3 in 2030 reaches about 5.6 Mt (Erosion),
+6.5 Mt (Reference) or 7.1 Mt (Obesity breakthrough). The V2 target for 2030 is 4.0 to 4.2 Mt.
 
 ![Frozen-factor emissions against targets](pharma_major/fig4_frozen_vs_targets.png)
 
-The gap that sector pathways and supplier measures must close by 2030 is therefore 1.4 to 3.3 Mt,
-or 25 to 45 % of frozen-factor emissions. Growth, not the base year, is the main problem.
+The gap that sector pathways and supplier measures must close by 2030 is therefore 1.4 to 3.2 Mt,
+or 24 to 44 % of frozen-factor emissions. Growth, not the base year, is the main problem.
 The obesity scenario adds emissions twice over: more sales, and a shift to modalities with far
 higher material and solvent use per unit of revenue.
 

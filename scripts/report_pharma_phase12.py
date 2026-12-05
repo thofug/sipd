@@ -56,7 +56,7 @@ def main() -> None:
     for ax in axes:
         ax.set_xlabel("Mt CO$_2$e (2025)", fontsize=8, color=INK)
         style(ax)
-    fig.suptitle("Scope 3 base year 2025: 5.18 Mt CO$_2$e", fontsize=11, color=INK, x=0.01, ha="left")
+    fig.suptitle("Scope 3 base year 2025: ≈ 5 Mt CO$_2$e", fontsize=11, color=INK, x=0.01, ha="left")
     fig.tight_layout()
     fig.savefig(OUT / "fig1_baseline.png", dpi=200)
     plt.close(fig)

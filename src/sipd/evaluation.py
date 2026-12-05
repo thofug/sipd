@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from .case import Case
-from .factors import measure_factors
+from .factors import measure_values
 
 
 def feasibility(tot: pd.DataFrame, targets: pd.DataFrame) -> pd.DataFrame:
@@ -63,9 +63,12 @@ def prioritisation(case: Case, detail: pd.DataFrame, alpha: pd.DataFrame, dynami
     """
     d = detail[(detail["year"] == year) & (detail["portfolio_scenario"] == portfolio_scenario)
                & (detail["pathway_scenario"] == pathway_scenario) & (detail["sector"].isin(dynamic_sectors))]
-    best = measure_factors(case).groupby(["sector", "region"], as_index=False)["ef4"].min()
-    best = best.rename(columns={"ef4": "ef4_best"})
-    d = d.merge(best, on=["sector", "region"], how="left")
+    mv = measure_values(case, [year])
+    acts = d[["activity", "sector", "region", "ef2"]].drop_duplicates(["activity", "region"])
+    cand = acts.merge(mv, on=["sector", "region"])
+    cand["ef4"] = np.where(cand["basis"] == "relative", cand["ef2"] * cand["value"], cand["value"])
+    best = cand.groupby(["activity", "region"], as_index=False)["ef4"].min().rename(columns={"ef4": "ef4_best"})
+    d = d.merge(best, on=["activity", "region"], how="left")
     d["pot"] = d["amount"] * np.clip(d["ef3"] - d["ef4_best"].fillna(d["ef3"]), 0, None)
     d["committed"] = d["e_passive"] - d["e_active"]
     g = d.groupby(["sector", "region"], as_index=False).agg(
@@ -74,7 +77,7 @@ def prioritisation(case: Case, detail: pd.DataFrame, alpha: pd.DataFrame, dynami
     a = alpha[(alpha["year"] == year) & (alpha["portfolio_scenario"] == portfolio_scenario)
               & (alpha["pathway_scenario"] == pathway_scenario)]
     g = g.merge(a.groupby(["sector", "region"], as_index=False)["alpha"].sum(), on=["sector", "region"], how="left")
-    g["alpha"] = g["alpha"].fillna(0.0)
+    g["alpha"] = g["alpha"].fillna(0.0).clip(upper=1.0)
     if case.has("priority_inputs.csv"):
         g = g.merge(case.tables["priority_inputs.csv"], on=["sector", "region"], how="left")
     else:

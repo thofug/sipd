@@ -1,9 +1,11 @@
 """Build the pharma & diagnostics case (Phase 1 and Phase 2 inputs).
 
 Modelled company: a large European pharmaceuticals and diagnostics group (anonymised).
-Inputs are public company disclosures for reporting year 2025 (sales by division and
-product, procurement spend by category and region, scope 3 inventory by category) and
-public emission factors. Everything else is an explicit assumption, marked ASSUMPTION.
+Company inputs are derived from public disclosures for reporting year 2025 (sales by division,
+procurement spend structure, scope 3 inventory by category) and deliberately ROUNDED to two
+significant figures so that the case illustrates the method without reproducing one company's
+accounts. Emission factors and pathways are public. Everything else is an explicit assumption,
+marked ASSUMPTION.
 
 Why the case looks different from a materials-heavy manufacturer
 ------------------------------------------------------------------
@@ -31,29 +33,28 @@ REGIONS = ["Europe", "North America", "Asia & RoW"]
 # ----------------------------------------------------------------------------------------
 # 1. Reported base-year data (2025, public disclosures)
 # ----------------------------------------------------------------------------------------
-SALES_2025 = {"pharma": 47_669, "dx": 13_847}                 # CHF m
-# Small-molecule share of pharma sales: small molecules among the top-20 products sum to
-# CHF 4.1 bn; ASSUMPTION: 40 % of the remaining CHF 3.9 bn are small molecules -> ~12 %.
+SALES_2025 = {"pharma": 48_000, "dx": 14_000}                 # CHF m, rounded
+# Small-molecule share of pharma sales, estimated from product-level disclosures. ASSUMPTION.
 SM_SHARE_2025 = 0.12
-DX_SALES_REGION = {"Europe": 4_965, "North America": 4_444, "Asia & RoW": 3_386 + 1_052}
-# Procurement spend 2023: CHF 19.4 bn on CHF 58.7 bn sales; by region and category
-SPEND_RATIO = 19.4 / 58.7                                     # CHF spend per CHF sales
-SPEND_REGION = {"Europe": 11.2, "North America": 6.5, "Asia & RoW": 1.2 + 0.5}
-# Reported scope 3 inventory 2025 [t CO2e]; categories 1, 2 and 4 exclude a listed subsidiary
+DX_SALES_REGION = {"Europe": 5_000, "North America": 4_500, "Asia & RoW": 4_500}   # rounded
+# Procurement spend relative to sales and by region (rounded)
+SPEND_RATIO = 0.33                                            # CHF spend per CHF sales
+SPEND_REGION = {"Europe": 0.58, "North America": 0.34, "Asia & RoW": 0.08}
+# Scope 3 inventory 2025 [t CO2e], rounded to two significant figures
 SCOPE3_2025 = {
-    "Cat1": 3_824_588, "Cat2": 465_796, "Cat3": 69_600, "Cat4": 234_012, "Cat5": 38_436,
-    "Cat6": 109_402, "Cat7": 44_647, "Cat9": 2_448, "Cat11": 187_801, "Cat12": 170_147,
-    "Cat15": 28_237,
+    "Cat1": 3_800_000, "Cat2": 470_000, "Cat3": 70_000, "Cat4": 230_000, "Cat5": 38_000,
+    "Cat6": 110_000, "Cat7": 45_000, "Cat9": 2_400, "Cat11": 190_000, "Cat12": 170_000,
+    "Cat15": 28_000,
 }
-SCOPE3_2022 = 6_385_000   # target base year (total scope 1-3 6,707 kt minus scope 1+2 322 kt)
+SCOPE3_2022 = 6_400_000   # scope 3 in the target base year 2022, rounded
 
 # ----------------------------------------------------------------------------------------
 # 2. Spend structure (ASSUMPTIONS anchored on the reported category split)
 # ----------------------------------------------------------------------------------------
-# Reported 2023 category split: R&D 17.6 %, supply chain 32.6 %, engineering & facilities
-# 13.5 %, G&A 17.1 %, marketing & sales 8.8 %, IT 10.4 %. Reported 2020 division split of
-# spend: pharma 65 %, diagnostics 35 %. ASSUMPTION: division-specific category mix that
-# reproduces the reported group mix (pharma more R&D, diagnostics more supply chain).
+# Disclosed group spend mix (rounded): R&D ~18 %, supply chain ~33 %, engineering & facilities
+# ~13 %, G&A ~17 %, marketing & sales ~9 %, IT ~10 %; division split ~65/35.
+# ASSUMPTION: division-specific category mix that reproduces the group mix
+# (pharma more R&D, diagnostics more supply chain).
 CATEGORY_MIX = {
     "pharma": {"RnD": 0.22, "SupplyChain": 0.27, "EngFac": 0.14, "GandA": 0.17, "MandS": 0.09, "IT": 0.11},
     "dx":     {"RnD": 0.09, "SupplyChain": 0.43, "EngFac": 0.13, "GandA": 0.17, "MandS": 0.08, "IT": 0.10},
@@ -189,6 +190,91 @@ MODALITY_SHARE = {  # (small molecule, peptide) share of pharma sales at each wa
     "Erosion":              [(.12, .00), (.13, .01), (.14, .02), (.14, .02), (.14, .02), (.14, .02)],
 }
 
+# Spend elasticity: activity grows with (sales_t / sales_2025)^elasticity. ASSUMPTION.
+# Direct, volume-driven spend scales one-to-one with sales; overhead spend grows slower
+# (operating leverage). Weighted over the spend mix this gives about 0.85.
+ELASTICITY = {"SupplyChain": 1.0, "RnD": 0.9, "EngFac": 0.8, "GandA": 0.6, "MandS": 0.7, "IT": 0.7,
+              "Cat4": 1.0, "Cat9": 1.0, "Cat5": 1.0, "Cat12": 1.0, "Cat6": 0.6, "Cat3": 0.8,
+              "Cat7": 0.8, "Cat15": 0.8}
+
+# ----------------------------------------------------------------------------------------
+# 4. Phase 3: sector pathways (fraction of the 2025 factor), three bundled scenario sets
+#    named after the IEA WEO 2025 scenarios they are anchored on:
+#    "Net-Zero" (NZE), "Stated policies" (STEPS), "Current policies" (CPS).
+#    Anchors (public): power sector net zero in advanced economies by 2035 and globally by
+#    2040 (NZE); global grid intensity -3.7 %/a to 2030 (IEA Electricity 2026); renewables
+#    share >50 % by 2035, two thirds by 2050 (STEPS); EU power emissions -11 %/a (near term);
+#    light-industry emissions -6 %/a to 2030 in NZE vs -1.6 %/a in the past decade;
+#    chemicals -18 % by 2030 vs 2022 and 93 % near-zero production by 2050 (NZE), intensity
+#    flat at ~1.3 t/t in recent years; industry -95 % by 2050 (NZE); energy CO2 flat ~40 Gt
+#    to 2050 (CPS), 35 Gt mid-2030s and <30 Gt 2050 (STEPS), halved by 2035 (NZE).
+#    Translation of these anchors into regional fractions: ASSUMPTION (author construction).
+# ----------------------------------------------------------------------------------------
+PW_YEARS = [2025, 2030, 2035, 2040, 2045, 2050]
+ELEC = {  # region-specific; floor ~0.06 = life-cycle emissions of wind/solar vs today's grid
+    ("Net-Zero", "Europe"):                 [1, .35, .06, .06, .06, .06],
+    ("Net-Zero", "North America"):          [1, .45, .08, .06, .06, .06],
+    ("Net-Zero", "Asia & RoW"):             [1, .60, .30, .06, .06, .06],
+    ("Stated policies", "Europe"):          [1, .60, .40, .28, .20, .15],
+    ("Stated policies", "North America"):   [1, .88, .75, .62, .52, .45],
+    ("Stated policies", "Asia & RoW"):      [1, .85, .72, .60, .50, .42],
+    ("Current policies", "Europe"):         [1, .70, .55, .45, .40, .35],
+    ("Current policies", "North America"):  [1, .95, .88, .80, .75, .70],
+    ("Current policies", "Asia & RoW"):     [1, .92, .85, .77, .70, .65],
+}
+GLOBAL_PW = {  # applied to all regions
+    ("Industrial heat & fuels", "Net-Zero"):         [1, .73, .50, .30, .15, .08],
+    ("Industrial heat & fuels", "Stated policies"):  [1, .92, .85, .79, .73, .67],
+    ("Industrial heat & fuels", "Current policies"): [1, .95, .90, .86, .82, .78],
+    ("Chemical process & feedstock", "Net-Zero"):         [1, .88, .69, .49, .27, .05],
+    ("Chemical process & feedstock", "Stated policies"):  [1, .97, .93, .88, .82, .75],
+    ("Chemical process & feedstock", "Current policies"): [1, 1.0, .98, .95, .92, .90],
+    ("Freight", "Net-Zero"):         [1, .85, .65, .45, .25, .10],
+    ("Freight", "Stated policies"):  [1, .96, .92, .85, .78, .70],
+    ("Freight", "Current policies"): [1, .99, .97, .93, .89, .85],
+    ("Steel & cement", "Net-Zero"):         [1, .80, .60, .40, .20, .07],
+    ("Steel & cement", "Stated policies"):  [1, .95, .90, .85, .78, .72],
+    ("Steel & cement", "Current policies"): [1, .98, .96, .93, .89, .85],
+    ("Waste treatment", "Net-Zero"):         [1, .90, .75, .60, .50, .40],
+    ("Waste treatment", "Stated policies"):  [1, .98, .95, .92, .88, .85],
+    ("Waste treatment", "Current policies"): [1, 1.0, 1.0, .98, .97, .95],
+    ("Other upstream", "Net-Zero"):         [1, .75, .50, .30, .15, .05],
+    ("Other upstream", "Stated policies"):  [1, .96, .92, .88, .83, .78],
+    ("Other upstream", "Current policies"): [1, 1.0, 1.0, 1.0, 1.0, 1.0],
+}
+
+# Type IV measures, relative to the 2025 (Type II) factor of each activity. ASSUMPTIONS.
+# Supplier SBT programme: suppliers with science-based targets deliver 1.5 C-aligned scope 1
+# reductions (-4.2 %/a), switch to renewable electricity fast, and cut their own scope 3 at
+# the well-below-2 C rate (-2.5 %/a). Coverage alpha = share of supplier emissions with SBTs.
+MEASURES = [
+    # measure, sector, technology, ratio at reference year, annual reduction, floor
+    ("SBT-E", "Supplier electricity", "SBT suppliers: renewable electricity", 1.0, 0.15, 0.06),
+    ("SBT-H", "Industrial heat & fuels", "SBT suppliers: 1.5 C scope 1 trajectory", 1.0, 0.042, 0.10),
+    ("SBT-P", "Chemical process & feedstock", "SBT suppliers: 1.5 C scope 1 trajectory", 1.0, 0.042, 0.10),
+    ("SBT-F", "Freight", "SBT logistics providers: 1.5 C trajectory", 1.0, 0.042, 0.10),
+    ("SBT-M", "Steel & cement", "SBT suppliers: 1.5 C trajectory", 1.0, 0.042, 0.10),
+    ("SBT-O", "Other upstream", "SBT suppliers: own scope 3 at WB2C rate", 1.0, 0.025, 0.10),
+    ("MODAL", "Freight", "Air-to-sea modal shift", 0.40, 0.0, 0.0),
+    ("LCC", "Steel & cement", "Low-carbon concrete and steel in capital projects", 0.60, 0.0, 0.0),
+    ("CIRC", "Waste treatment", "Solvent recovery and recyclable packaging", 0.70, 0.0, 0.0),
+    ("EFF", "Use-phase electricity", "Next-generation instruments, -30 % energy", 0.70, 0.0, 0.0),
+]
+SBT_COVERAGE = [(2025, .49), (2029, .70), (2035, .85), (2040, .90), (2050, .90)]  # 2025 and 2029 disclosed (rounded)
+RAMPS = {  # coverage share of the other measures, waypoints
+    "MODAL": [(2026, .05), (2030, .30), (2035, .50), (2050, .50)],
+    "LCC":   [(2026, .05), (2030, .30), (2035, .60), (2050, .80)],
+    "CIRC":  [(2026, .05), (2030, .30), (2035, .50), (2050, .70)],
+    "EFF":   [(2026, .02), (2030, .25), (2035, .70), (2040, .90), (2050, .90)],
+}
+SBT_SECTORS = {"SBT-E", "SBT-H", "SBT-P", "SBT-F", "SBT-M", "SBT-O"}
+# procurement leverage L and technology readiness R per sector (Asia & RoW: lower leverage)
+PRIORITY = {
+    "Supplier electricity": (0.6, 0.9), "Industrial heat & fuels": (0.5, 0.6),
+    "Chemical process & feedstock": (0.3, 0.4), "Freight": (0.7, 0.7), "Steel & cement": (0.4, 0.5),
+    "Waste treatment": (0.6, 0.7), "Use-phase electricity": (0.5, 0.8), "Other upstream": (0.2, 0.3),
+}
+
 TARGETS = [
     # Company's validated SBTi V1 set (2022 base year), expressed for the modelled scope 3
     {"name": "Company 2045 (-90% vs 2022)", "horizon": "long-term", "method": "absolute",
@@ -252,10 +338,10 @@ def main() -> None:
                     act = f"{scope_cat}|{cat}|{code}|{src}"
                     bom.append((p, act, spend * share * 1e6))                 # CHF per CHF m sales
                     acts.append((act, SOURCE_SECTOR[src], "CHF", "supply", scope_cat, cat, code,
-                                 USEEIO[code][0]))
+                                 USEEIO[code][0], ELASTICITY[cat]))
                     t2.append((act, USEEIO[code][1] * s * CHF_TO_USD2022))
     acts = pd.DataFrame(acts, columns=["activity", "sector", "unit", "stage", "scope3_category",
-                                       "spend_category", "naics", "commodity"]).drop_duplicates("activity")
+                                       "spend_category", "naics", "commodity", "elasticity"]).drop_duplicates("activity")
     bom = pd.DataFrame(bom, columns=["product", "activity", "amount"]).groupby(
         ["product", "activity"], as_index=False)["amount"].sum()
     t2 = pd.DataFrame(t2, columns=["activity", "ef"]).drop_duplicates("activity")
@@ -273,7 +359,7 @@ def main() -> None:
     extra_acts, extra_bom, extra_t2 = [], [], []
     for cat, (label, sector, weight) in MINOR.items():
         act = f"{cat}|{label}"
-        extra_acts.append((act, sector, "CHF m sales", "supply", cat, "", "", label))
+        extra_acts.append((act, sector, "CHF m sales", "supply", cat, "", "", label, ELASTICITY[cat]))
         denom = sum(weight["dx" if p == "DX" else "pharma"] * sales_unit[p] for p in sales_unit)
         ef = SCOPE3_2025[cat] * 1e3 / denom
         for p in sales_unit:
@@ -285,7 +371,7 @@ def main() -> None:
     # ---- use phase: annual electricity of installed diagnostic instruments (Cat 11) -------
     kwh_per_chfm = SCOPE3_2025["Cat11"] * 1e3 / sum(DX_SALES_REGION[r] * GRID_2025[r] for r in REGIONS)
     extra_acts.append(("Cat11|Instrument electricity", "Use-phase electricity", "kWh", "use", "Cat11", "", "",
-                       "Electricity of installed diagnostic instruments"))
+                       "Electricity of installed diagnostic instruments", 1.0))
     use = pd.DataFrame([("DX-IB", "Cat11|Instrument electricity", kwh_per_chfm, 1, 1.0)],
                        columns=["product", "activity", "intensity", "lifetime_service", "utility_factor"])
 
@@ -324,6 +410,32 @@ def main() -> None:
             for r in REGIONS:              # use phase: where the instruments are installed
                 rows.append((scen, r, y, "DX-IB", dx[i] * dx_share[r]))
     w(pd.DataFrame(rows, columns=["portfolio_scenario", "region", "year", "product", "volume"]), "volumes.csv")
+
+    # ---- Phase 3: pathways, measures, commitments, priority inputs --------------------------
+    pw = []
+    for (scen, reg), vals in ELEC.items():
+        for sec in ("Supplier electricity", "Use-phase electricity"):
+            pw += [(sec, scen, y, v, reg) for y, v in zip(PW_YEARS, vals)]
+    for (sec, scen), vals in GLOBAL_PW.items():
+        pw += [(sec, scen, y, v, "*") for y, v in zip(PW_YEARS, vals)]
+    w(pd.DataFrame(pw, columns=["sector", "pathway_scenario", "year", "fraction", "region"]), "pathways.csv")
+
+    ms = [(m, sec, r, tech, ratio, "relative", red, 2025, floor)
+          for m, sec, tech, ratio, red, floor in MEASURES for r in REGIONS]
+    w(pd.DataFrame(ms, columns=["measure", "sector", "region", "technology", "specific_ef", "basis",
+                                "annual_reduction", "reference_year", "floor_share"]), "measures.csv")
+
+    cm = []
+    for m in SBT_SECTORS:
+        for r in REGIONS:
+            cm += [(m, r, y, y, None, s) for y, s in SBT_COVERAGE]
+    for m, pts in RAMPS.items():
+        for r in REGIONS:
+            cm += [(m, r, y, y, None, s) for y, s in pts]
+    w(pd.DataFrame(cm, columns=["measure", "region", "year_start", "year_end", "quantity", "share"]), "commitments.csv")
+
+    pr = [(s, r, l * (0.6 if r == "Asia & RoW" else 1.0), rd) for s, (l, rd) in PRIORITY.items() for r in REGIONS]
+    w(pd.DataFrame(pr, columns=["sector", "region", "leverage", "readiness"]), "priority_inputs.csv")
 
     # calibration report
     rep = pd.DataFrame({"category": list(calib), "factor": list(calib.values()),

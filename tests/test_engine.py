@@ -62,7 +62,26 @@ def test_alpha_capped_at_one(tmp_path):
 
 def test_pharma_case_matches_reported_inventory():
     res = sipd.run(ROOT / "cases" / "pharma_major")
-    assert res.base_total / 1e9 == pytest.approx(5.175, rel=0.001)
+    assert res.base_total / 1e9 == pytest.approx(5.15, rel=0.01)
     near = res.targets[res.targets["method"] == "linear_residual"].set_index("ambition")["contraction"]
     assert near["CNZS V2 overarching, NZ 2045"] == pytest.approx(0.225)
     assert near["CNZS V2 overarching, NZ 2050"] == pytest.approx(0.18)
+
+
+def test_pharma_phases_3_to_5_run_and_active_below_passive():
+    res = sipd.run(ROOT / "cases" / "pharma_major")
+    assert set(res.case.pathway_scenarios) == {"Net-Zero", "Stated policies", "Current policies"}
+    assert (res.totals["e_active"] <= res.totals["e_passive"] + 1e-6).all()
+    assert res.priority["alpha"].max() <= 1.0
+
+
+def test_elasticity_dampens_growth(tmp_path):
+    case_dir = tmp_path / "c"
+    shutil.copytree(TEMPLATE, case_dir)
+    acts = pd.read_csv(case_dir / "activities.csv")
+    base = sipd.run(case_dir).totals
+    acts["elasticity"] = 0.5
+    acts.to_csv(case_dir / "activities.csv", index=False)
+    damped = sipd.run(case_dir).totals
+    key = (damped["year"] == 2050) & (damped["portfolio_scenario"] == "Fast")
+    assert damped.loc[key, "e_frozen"].sum() < base.loc[key, "e_frozen"].sum()

@@ -79,7 +79,22 @@ def activity_data(case: Case, volumes: pd.DataFrame | None = None) -> pd.DataFra
         volumes = project_volumes(case)
     per_unit = unit_activities(case)
     ad = volumes.merge(per_unit, on="product")
-    ad["amount"] = ad["amount"] * ad["volume"]
+    acts = case.tables["activities.csv"]
+    if "elasticity" in acts.columns:
+        # Activity grows with volume^elasticity relative to the base year, e.g. indirect spend
+        # that does not scale one-to-one with sales. Products without base-year volume scale
+        # linearly.
+        eps = ad["activity"].map(acts.set_index("activity")["elasticity"]).fillna(1.0).astype(float)
+        v0 = volumes[volumes["year"] == case.base_year].set_index(
+            ["portfolio_scenario", "region", "product"])["volume"]
+        base = pd.Series(list(zip(ad["portfolio_scenario"], ad["region"], ad["product"]))).map(v0).to_numpy()
+        base = np.nan_to_num(base.astype(float))
+        vol = ad["volume"].to_numpy(dtype=float)
+        with np.errstate(divide="ignore", invalid="ignore"):
+            scaled = np.where(base > 0, base * np.power(np.where(base > 0, vol / base, 1.0), eps), vol)
+        ad["amount"] = ad["amount"] * scaled
+    else:
+        ad["amount"] = ad["amount"] * ad["volume"]
     return ad[["portfolio_scenario", "region", "year", "product", "activity", "sector", "stage", "amount"]]
 
 

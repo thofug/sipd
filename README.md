@@ -68,7 +68,7 @@ documented assumption.
 
 | Case | Industry | Status | Write-up |
 |---|---|---|---|
-| `pharma_major` | Pharmaceuticals and diagnostics | Phases 1 and 2 | [docs/cases/pharma_major.md](docs/cases/pharma_major.md) |
+| `pharma_major` | Pharmaceuticals and diagnostics | Phases 1-2 written up, 3-5 running | [docs/cases/pharma_major.md](docs/cases/pharma_major.md) |
 | aviation | Aircraft manufacturing | planned | |
 | consumer electronics | Devices | planned | |
 
