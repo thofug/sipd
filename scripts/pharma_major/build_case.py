@@ -19,16 +19,21 @@ SIPD normally uses (kg steel per product) does not exist here. The case therefor
   (supplier electricity, industrial heat, chemical process, ...). This split is what
   links spend to sector pathways in Phase 3.
 
-Usage:  python scripts/build_pharma_case.py
+Usage:  python scripts/pharma_major/build_case.py
 """
 from __future__ import annotations
 
 from pathlib import Path
 
+import sys
+
 import pandas as pd
 
-CASE = Path(__file__).resolve().parents[1] / "cases" / "pharma_major"
-REGIONS = ["Europe", "North America", "Asia & RoW"]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from shared_inputs import ELASTICITY, GRID_2025, REGIONS, SECTOR as SOURCE_SECTOR  # noqa: E402
+from shared_inputs import SECTOR_SPLIT as SOURCE_SPLIT, USEEIO, measures, pathways  # noqa: E402
+
+CASE = Path(__file__).resolve().parents[2] / "cases" / "pharma_major"
 
 # ----------------------------------------------------------------------------------------
 # 1. Reported base-year data (2025, public disclosures)
@@ -83,76 +88,11 @@ COMMODITY_MIX = {
 # Engineering & facilities: capital goods (Cat 2) except facility services (Cat 1)
 CAT2_CODES = {"236220", "333249", "333415"}
 
-# US EPA Supply Chain GHG Emission Factors v1.3 (USEEIO), kg CO2e per 2022 USD,
-# purchaser price incl. margins.
-USEEIO = {
-    "325412": ("Pharmaceutical preparation manufacturing", 0.099),
-    "325414": ("Biological product manufacturing", 0.150),
-    "325413": ("In-vitro diagnostic substance manufacturing", 0.183),
-    "325199": ("All other basic organic chemical manufacturing", 1.184),
-    "325998": ("All other miscellaneous chemical product manufacturing", 0.500),
-    "326199": ("All other plastics product manufacturing", 0.371),
-    "327213": ("Glass container manufacturing", 0.597),
-    "322212": ("Folding paperboard box manufacturing", 0.479),
-    "334516": ("Analytical laboratory instrument manufacturing", 0.102),
-    "334510": ("Electromedical apparatus manufacturing", 0.135),
-    "541714": ("R&D in biotechnology", 0.156),
-    "541380": ("Testing laboratories", 0.103),
-    "621511": ("Medical laboratories", 0.092),
-    "236220": ("Commercial and institutional building construction", 0.224),
-    "333249": ("Other industrial machinery manufacturing", 0.185),
-    "333415": ("HVAC and refrigeration equipment manufacturing", 0.184),
-    "561210": ("Facilities support services", 0.199),
-    "541611": ("Management consulting services", 0.078),
-    "561110": ("Office administrative services", 0.100),
-    "561320": ("Temporary help services", 0.051),
-    "721110": ("Hotels and motels", 0.145),
-    "541810": ("Advertising agencies", 0.085),
-    "541613": ("Marketing consulting services", 0.078),
-    "541512": ("Computer systems design services", 0.089),
-    "541511": ("Custom computer programming services", 0.084),
-    "518210": ("Data processing and hosting", 0.093),
-}
+# Type II factors (USEEIO v1.3, kg CO2e per 2022 USD) and their coupled-sector split come from
+# the shared library: data/type2/useeio_v13.csv and data/type2/useeio_sector_split.csv.
 CHF_TO_USD2022 = 1.09  # ASSUMPTION: 2025 CHF -> 2025 USD (~1.20) deflated to 2022 USD (~0.91)
 
-# Where the emissions of each commodity physically occur (coupled sector). ASSUMPTION,
-# informed by energy and process emission structures of the respective industries.
-# E = supplier electricity, H = industrial heat & fuels, P = chemical process & feedstock,
-# F = freight, M = steel & cement, O = other (agriculture, mining, residual)
-SOURCE_SPLIT = {
-    "325199": dict(E=.25, H=.40, P=.30, F=.05),
-    "325998": dict(E=.30, H=.35, P=.25, F=.05, O=.05),
-    "325412": dict(E=.45, H=.30, P=.15, F=.05, O=.05),
-    "325414": dict(E=.45, H=.30, P=.10, F=.05, O=.10),
-    "325413": dict(E=.40, H=.30, P=.15, F=.05, O=.10),
-    "326199": dict(E=.35, H=.20, P=.35, F=.05, O=.05),
-    "327213": dict(E=.25, H=.55, P=.10, F=.05, O=.05),
-    "322212": dict(E=.30, H=.40, P=.05, F=.05, O=.20),
-    "334516": dict(E=.55, H=.15, P=.15, F=.05, O=.10),
-    "334510": dict(E=.55, H=.15, P=.15, F=.05, O=.10),
-    "541714": dict(E=.50, H=.15, P=.10, F=.05, O=.20),
-    "541380": dict(E=.50, H=.15, P=.10, F=.05, O=.20),
-    "621511": dict(E=.50, H=.15, P=.10, F=.05, O=.20),
-    "236220": dict(E=.15, H=.15, M=.50, F=.10, O=.10),
-    "333249": dict(E=.40, H=.20, M=.25, F=.05, O=.10),
-    "333415": dict(E=.40, H=.20, M=.25, F=.05, O=.10),
-    "561210": dict(E=.55, H=.15, F=.05, O=.25),
-    "541611": dict(E=.55, H=.15, F=.05, O=.25),
-    "561110": dict(E=.55, H=.15, F=.05, O=.25),
-    "561320": dict(E=.55, H=.15, F=.05, O=.25),
-    "721110": dict(E=.40, H=.25, O=.35),
-    "541810": dict(E=.55, H=.15, F=.05, O=.25),
-    "541613": dict(E=.55, H=.15, F=.05, O=.25),
-    "541512": dict(E=.55, H=.15, F=.05, O=.25),
-    "541511": dict(E=.55, H=.15, F=.05, O=.25),
-    "518210": dict(E=.65, H=.10, F=.05, O=.20),
-}
-SOURCE_SECTOR = {"E": "Supplier electricity", "H": "Industrial heat & fuels", "P": "Chemical process & feedstock",
-                 "F": "Freight", "M": "Steel & cement", "O": "Other upstream"}
-
-# Grid intensity for the installed base of diagnostic instruments (kg CO2e/kWh, 2025).
-# ASSUMPTION: rounded regional averages (EU ~0.25, US/Canada ~0.36, Asia-Pacific/LatAm mix ~0.50)
-GRID_2025 = {"Europe": 0.25, "North America": 0.36, "Asia & RoW": 0.50}
+# Grid intensity for the installed base of diagnostic instruments: data/type2/grid_2025.csv (shared).
 
 # Smaller categories: intensity per CHF m of sales, calibrated to the reported values.
 # ASSUMPTION: diagnostics ships heavier, temperature-controlled goods -> 2x freight intensity.
@@ -190,12 +130,9 @@ MODALITY_SHARE = {  # (small molecule, peptide) share of pharma sales at each wa
     "Erosion":              [(.12, .00), (.13, .01), (.14, .02), (.14, .02), (.14, .02), (.14, .02)],
 }
 
-# Spend elasticity: activity grows with (sales_t / sales_2025)^elasticity. ASSUMPTION.
-# Direct, volume-driven spend scales one-to-one with sales; overhead spend grows slower
-# (operating leverage). Weighted over the spend mix this gives about 0.85.
-ELASTICITY = {"SupplyChain": 1.0, "RnD": 0.9, "EngFac": 0.8, "GandA": 0.6, "MandS": 0.7, "IT": 0.7,
-              "Cat4": 1.0, "Cat9": 1.0, "Cat5": 1.0, "Cat12": 1.0, "Cat6": 0.6, "Cat3": 0.8,
-              "Cat7": 0.8, "Cat15": 0.8}
+# Spend elasticity: activity grows with (sales_t / sales_2025)^elasticity. ASSUMPTION, shared
+# defaults in data/elasticity.csv. Direct, volume-driven spend scales one-to-one with sales;
+# overhead spend grows slower (operating leverage). Weighted over the spend mix about 0.85.
 
 # ----------------------------------------------------------------------------------------
 # 4. Phase 3: sector pathways (fraction of the 2025 factor), three bundled scenario sets
@@ -210,56 +147,16 @@ ELASTICITY = {"SupplyChain": 1.0, "RnD": 0.9, "EngFac": 0.8, "GandA": 0.6, "Mand
 #    to 2050 (CPS), 35 Gt mid-2030s and <30 Gt 2050 (STEPS), halved by 2035 (NZE).
 #    Translation of these anchors into regional fractions: ASSUMPTION (author construction).
 # ----------------------------------------------------------------------------------------
-PW_YEARS = [2025, 2030, 2035, 2040, 2045, 2050]
-ELEC = {  # region-specific; floor ~0.06 = life-cycle emissions of wind/solar vs today's grid
-    ("Net-Zero", "Europe"):                 [1, .35, .06, .06, .06, .06],
-    ("Net-Zero", "North America"):          [1, .45, .08, .06, .06, .06],
-    ("Net-Zero", "Asia & RoW"):             [1, .60, .30, .06, .06, .06],
-    ("Stated policies", "Europe"):          [1, .60, .40, .28, .20, .15],
-    ("Stated policies", "North America"):   [1, .88, .75, .62, .52, .45],
-    ("Stated policies", "Asia & RoW"):      [1, .85, .72, .60, .50, .42],
-    ("Current policies", "Europe"):         [1, .70, .55, .45, .40, .35],
-    ("Current policies", "North America"):  [1, .95, .88, .80, .75, .70],
-    ("Current policies", "Asia & RoW"):     [1, .92, .85, .77, .70, .65],
-}
-GLOBAL_PW = {  # applied to all regions
-    ("Industrial heat & fuels", "Net-Zero"):         [1, .73, .50, .30, .15, .08],
-    ("Industrial heat & fuels", "Stated policies"):  [1, .92, .85, .79, .73, .67],
-    ("Industrial heat & fuels", "Current policies"): [1, .95, .90, .86, .82, .78],
-    ("Chemical process & feedstock", "Net-Zero"):         [1, .88, .69, .49, .27, .05],
-    ("Chemical process & feedstock", "Stated policies"):  [1, .97, .93, .88, .82, .75],
-    ("Chemical process & feedstock", "Current policies"): [1, 1.0, .98, .95, .92, .90],
-    ("Freight", "Net-Zero"):         [1, .85, .65, .45, .25, .10],
-    ("Freight", "Stated policies"):  [1, .96, .92, .85, .78, .70],
-    ("Freight", "Current policies"): [1, .99, .97, .93, .89, .85],
-    ("Steel & cement", "Net-Zero"):         [1, .80, .60, .40, .20, .07],
-    ("Steel & cement", "Stated policies"):  [1, .95, .90, .85, .78, .72],
-    ("Steel & cement", "Current policies"): [1, .98, .96, .93, .89, .85],
-    ("Waste treatment", "Net-Zero"):         [1, .90, .75, .60, .50, .40],
-    ("Waste treatment", "Stated policies"):  [1, .98, .95, .92, .88, .85],
-    ("Waste treatment", "Current policies"): [1, 1.0, 1.0, .98, .97, .95],
-    ("Other upstream", "Net-Zero"):         [1, .75, .50, .30, .15, .05],
-    ("Other upstream", "Stated policies"):  [1, .96, .92, .88, .83, .78],
-    ("Other upstream", "Current policies"): [1, 1.0, 1.0, 1.0, 1.0, 1.0],
-}
+# Pathway fractions (region-specific for electricity, global otherwise): data/type3/pathways.csv.
+PW_SECTORS = ["Supplier electricity", "Use-phase electricity", "Industrial heat & fuels",
+              "Chemical process & feedstock", "Freight", "Steel & cement", "Waste treatment", "Other upstream"]
 
 # Type IV measures, relative to the 2025 (Type II) factor of each activity. ASSUMPTIONS.
 # Supplier SBT programme: suppliers with science-based targets deliver 1.5 C-aligned scope 1
 # reductions (-4.2 %/a), switch to renewable electricity fast, and cut their own scope 3 at
 # the well-below-2 C rate (-2.5 %/a). Coverage alpha = share of supplier emissions with SBTs.
-MEASURES = [
-    # measure, sector, technology, ratio at reference year, annual reduction, floor
-    ("SBT-E", "Supplier electricity", "SBT suppliers: renewable electricity", 1.0, 0.15, 0.06),
-    ("SBT-H", "Industrial heat & fuels", "SBT suppliers: 1.5 C scope 1 trajectory", 1.0, 0.042, 0.10),
-    ("SBT-P", "Chemical process & feedstock", "SBT suppliers: 1.5 C scope 1 trajectory", 1.0, 0.042, 0.10),
-    ("SBT-F", "Freight", "SBT logistics providers: 1.5 C trajectory", 1.0, 0.042, 0.10),
-    ("SBT-M", "Steel & cement", "SBT suppliers: 1.5 C trajectory", 1.0, 0.042, 0.10),
-    ("SBT-O", "Other upstream", "SBT suppliers: own scope 3 at WB2C rate", 1.0, 0.025, 0.10),
-    ("MODAL", "Freight", "Air-to-sea modal shift", 0.40, 0.0, 0.0),
-    ("LCC", "Steel & cement", "Low-carbon concrete and steel in capital projects", 0.60, 0.0, 0.0),
-    ("CIRC", "Waste treatment", "Solvent recovery and recyclable packaging", 0.70, 0.0, 0.0),
-    ("EFF", "Use-phase electricity", "Next-generation instruments, -30 % energy", 0.70, 0.0, 0.0),
-]
+# Measure definitions: data/type4/measures.csv (shared library).
+MEASURES = ["SBT-E", "SBT-H", "SBT-P", "SBT-F", "SBT-M", "SBT-O", "MODAL", "LCC", "CIRC", "EFF"]
 SBT_COVERAGE = [(2025, .49), (2029, .70), (2035, .85), (2040, .90), (2050, .90)]  # 2025 and 2029 disclosed (rounded)
 RAMPS = {  # coverage share of the other measures, waypoints
     "MODAL": [(2026, .05), (2030, .30), (2035, .50), (2050, .50)],
@@ -267,7 +164,7 @@ RAMPS = {  # coverage share of the other measures, waypoints
     "CIRC":  [(2026, .05), (2030, .30), (2035, .50), (2050, .70)],
     "EFF":   [(2026, .02), (2030, .25), (2035, .70), (2040, .90), (2050, .90)],
 }
-SBT_SECTORS = {"SBT-E", "SBT-H", "SBT-P", "SBT-F", "SBT-M", "SBT-O"}
+SBT_SECTORS = ["SBT-E", "SBT-H", "SBT-P", "SBT-F", "SBT-M", "SBT-O"]  # list: deterministic row order
 # procurement leverage L and technology readiness R per sector (Asia & RoW: lower leverage)
 PRIORITY = {
     "Supplier electricity": (0.6, 0.9), "Industrial heat & fuels": (0.5, 0.6),
@@ -412,18 +309,8 @@ def main() -> None:
     w(pd.DataFrame(rows, columns=["portfolio_scenario", "region", "year", "product", "volume"]), "volumes.csv")
 
     # ---- Phase 3: pathways, measures, commitments, priority inputs --------------------------
-    pw = []
-    for (scen, reg), vals in ELEC.items():
-        for sec in ("Supplier electricity", "Use-phase electricity"):
-            pw += [(sec, scen, y, v, reg) for y, v in zip(PW_YEARS, vals)]
-    for (sec, scen), vals in GLOBAL_PW.items():
-        pw += [(sec, scen, y, v, "*") for y, v in zip(PW_YEARS, vals)]
-    w(pd.DataFrame(pw, columns=["sector", "pathway_scenario", "year", "fraction", "region"]), "pathways.csv")
-
-    ms = [(m, sec, r, tech, ratio, "relative", red, 2025, floor)
-          for m, sec, tech, ratio, red, floor in MEASURES for r in REGIONS]
-    w(pd.DataFrame(ms, columns=["measure", "sector", "region", "technology", "specific_ef", "basis",
-                                "annual_reduction", "reference_year", "floor_share"]), "measures.csv")
+    w(pathways(PW_SECTORS), "pathways.csv")
+    w(measures(MEASURES), "measures.csv")
 
     cm = []
     for m in SBT_SECTORS:

@@ -1,0 +1,11 @@
+measure,sector,technology,specific_ef,basis,annual_reduction,reference_year,floor_share
+SBT-E,Supplier electricity,SBT suppliers: renewable electricity,1.0,relative,0.15,2025,0.06
+SBT-H,Industrial heat & fuels,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-P,Chemical process & feedstock,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-F,Freight,SBT logistics providers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-M,Steel & cement,SBT suppliers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-O,Other upstream,SBT suppliers: own scope 3 at WB2C rate,1.0,relative,0.025,2025,0.1
+MODAL,Freight,Air-to-sea modal shift,0.4,relative,0.0,2025,0.0
+LCC,Steel & cement,Low-carbon concrete and steel in capital projects,0.6,relative,0.0,2025,0.0
+CIRC,Waste treatment,Solvent recovery and recyclable packaging,0.7,relative,0.0,2025,0.0
+EFF,Use-phase electricity,"Next-generation instruments, -30 % energy",0.7,relative,0.0,2025,0.0

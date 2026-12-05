@@ -1,4 +1,4 @@
-# Pharma & diagnostics major (anonymised). Built by scripts/build_pharma_case.py from public
+# Pharma & diagnostics major (anonymised). Built by scripts/pharma_major/build_case.py from public
 # company disclosures (reporting year 2025, rounded) and public emission factors and pathways.
 name: Pharma & diagnostics major
 industry: pharmaceuticals and in-vitro diagnostics

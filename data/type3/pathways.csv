@@ -1,0 +1,217 @@
+sector,pathway_scenario,region,year,fraction
+Supplier electricity,Net-Zero,Europe,2025,1.0
+Supplier electricity,Net-Zero,Europe,2030,0.35
+Supplier electricity,Net-Zero,Europe,2035,0.06
+Supplier electricity,Net-Zero,Europe,2040,0.06
+Supplier electricity,Net-Zero,Europe,2045,0.06
+Supplier electricity,Net-Zero,Europe,2050,0.06
+Use-phase electricity,Net-Zero,Europe,2025,1.0
+Use-phase electricity,Net-Zero,Europe,2030,0.35
+Use-phase electricity,Net-Zero,Europe,2035,0.06
+Use-phase electricity,Net-Zero,Europe,2040,0.06
+Use-phase electricity,Net-Zero,Europe,2045,0.06
+Use-phase electricity,Net-Zero,Europe,2050,0.06
+Supplier electricity,Net-Zero,North America,2025,1.0
+Supplier electricity,Net-Zero,North America,2030,0.45
+Supplier electricity,Net-Zero,North America,2035,0.08
+Supplier electricity,Net-Zero,North America,2040,0.06
+Supplier electricity,Net-Zero,North America,2045,0.06
+Supplier electricity,Net-Zero,North America,2050,0.06
+Use-phase electricity,Net-Zero,North America,2025,1.0
+Use-phase electricity,Net-Zero,North America,2030,0.45
+Use-phase electricity,Net-Zero,North America,2035,0.08
+Use-phase electricity,Net-Zero,North America,2040,0.06
+Use-phase electricity,Net-Zero,North America,2045,0.06
+Use-phase electricity,Net-Zero,North America,2050,0.06
+Supplier electricity,Net-Zero,Asia & RoW,2025,1.0
+Supplier electricity,Net-Zero,Asia & RoW,2030,0.6
+Supplier electricity,Net-Zero,Asia & RoW,2035,0.3
+Supplier electricity,Net-Zero,Asia & RoW,2040,0.06
+Supplier electricity,Net-Zero,Asia & RoW,2045,0.06
+Supplier electricity,Net-Zero,Asia & RoW,2050,0.06
+Use-phase electricity,Net-Zero,Asia & RoW,2025,1.0
+Use-phase electricity,Net-Zero,Asia & RoW,2030,0.6
+Use-phase electricity,Net-Zero,Asia & RoW,2035,0.3
+Use-phase electricity,Net-Zero,Asia & RoW,2040,0.06
+Use-phase electricity,Net-Zero,Asia & RoW,2045,0.06
+Use-phase electricity,Net-Zero,Asia & RoW,2050,0.06
+Supplier electricity,Stated policies,Europe,2025,1.0
+Supplier electricity,Stated policies,Europe,2030,0.6
+Supplier electricity,Stated policies,Europe,2035,0.4
+Supplier electricity,Stated policies,Europe,2040,0.28
+Supplier electricity,Stated policies,Europe,2045,0.2
+Supplier electricity,Stated policies,Europe,2050,0.15
+Use-phase electricity,Stated policies,Europe,2025,1.0
+Use-phase electricity,Stated policies,Europe,2030,0.6
+Use-phase electricity,Stated policies,Europe,2035,0.4
+Use-phase electricity,Stated policies,Europe,2040,0.28
+Use-phase electricity,Stated policies,Europe,2045,0.2
+Use-phase electricity,Stated policies,Europe,2050,0.15
+Supplier electricity,Stated policies,North America,2025,1.0
+Supplier electricity,Stated policies,North America,2030,0.88
+Supplier electricity,Stated policies,North America,2035,0.75
+Supplier electricity,Stated policies,North America,2040,0.62
+Supplier electricity,Stated policies,North America,2045,0.52
+Supplier electricity,Stated policies,North America,2050,0.45
+Use-phase electricity,Stated policies,North America,2025,1.0
+Use-phase electricity,Stated policies,North America,2030,0.88
+Use-phase electricity,Stated policies,North America,2035,0.75
+Use-phase electricity,Stated policies,North America,2040,0.62
+Use-phase electricity,Stated policies,North America,2045,0.52
+Use-phase electricity,Stated policies,North America,2050,0.45
+Supplier electricity,Stated policies,Asia & RoW,2025,1.0
+Supplier electricity,Stated policies,Asia & RoW,2030,0.85
+Supplier electricity,Stated policies,Asia & RoW,2035,0.72
+Supplier electricity,Stated policies,Asia & RoW,2040,0.6
+Supplier electricity,Stated policies,Asia & RoW,2045,0.5
+Supplier electricity,Stated policies,Asia & RoW,2050,0.42
+Use-phase electricity,Stated policies,Asia & RoW,2025,1.0
+Use-phase electricity,Stated policies,Asia & RoW,2030,0.85
+Use-phase electricity,Stated policies,Asia & RoW,2035,0.72
+Use-phase electricity,Stated policies,Asia & RoW,2040,0.6
+Use-phase electricity,Stated policies,Asia & RoW,2045,0.5
+Use-phase electricity,Stated policies,Asia & RoW,2050,0.42
+Supplier electricity,Current policies,Europe,2025,1.0
+Supplier electricity,Current policies,Europe,2030,0.7
+Supplier electricity,Current policies,Europe,2035,0.55
+Supplier electricity,Current policies,Europe,2040,0.45
+Supplier electricity,Current policies,Europe,2045,0.4
+Supplier electricity,Current policies,Europe,2050,0.35
+Use-phase electricity,Current policies,Europe,2025,1.0
+Use-phase electricity,Current policies,Europe,2030,0.7
+Use-phase electricity,Current policies,Europe,2035,0.55
+Use-phase electricity,Current policies,Europe,2040,0.45
+Use-phase electricity,Current policies,Europe,2045,0.4
+Use-phase electricity,Current policies,Europe,2050,0.35
+Supplier electricity,Current policies,North America,2025,1.0
+Supplier electricity,Current policies,North America,2030,0.95
+Supplier electricity,Current policies,North America,2035,0.88
+Supplier electricity,Current policies,North America,2040,0.8
+Supplier electricity,Current policies,North America,2045,0.75
+Supplier electricity,Current policies,North America,2050,0.7
+Use-phase electricity,Current policies,North America,2025,1.0
+Use-phase electricity,Current policies,North America,2030,0.95
+Use-phase electricity,Current policies,North America,2035,0.88
+Use-phase electricity,Current policies,North America,2040,0.8
+Use-phase electricity,Current policies,North America,2045,0.75
+Use-phase electricity,Current policies,North America,2050,0.7
+Supplier electricity,Current policies,Asia & RoW,2025,1.0
+Supplier electricity,Current policies,Asia & RoW,2030,0.92
+Supplier electricity,Current policies,Asia & RoW,2035,0.85
+Supplier electricity,Current policies,Asia & RoW,2040,0.77
+Supplier electricity,Current policies,Asia & RoW,2045,0.7
+Supplier electricity,Current policies,Asia & RoW,2050,0.65
+Use-phase electricity,Current policies,Asia & RoW,2025,1.0
+Use-phase electricity,Current policies,Asia & RoW,2030,0.92
+Use-phase electricity,Current policies,Asia & RoW,2035,0.85
+Use-phase electricity,Current policies,Asia & RoW,2040,0.77
+Use-phase electricity,Current policies,Asia & RoW,2045,0.7
+Use-phase electricity,Current policies,Asia & RoW,2050,0.65
+Industrial heat & fuels,Net-Zero,*,2025,1.0
+Industrial heat & fuels,Net-Zero,*,2030,0.73
+Industrial heat & fuels,Net-Zero,*,2035,0.5
+Industrial heat & fuels,Net-Zero,*,2040,0.3
+Industrial heat & fuels,Net-Zero,*,2045,0.15
+Industrial heat & fuels,Net-Zero,*,2050,0.08
+Industrial heat & fuels,Stated policies,*,2025,1.0
+Industrial heat & fuels,Stated policies,*,2030,0.92
+Industrial heat & fuels,Stated policies,*,2035,0.85
+Industrial heat & fuels,Stated policies,*,2040,0.79
+Industrial heat & fuels,Stated policies,*,2045,0.73
+Industrial heat & fuels,Stated policies,*,2050,0.67
+Industrial heat & fuels,Current policies,*,2025,1.0
+Industrial heat & fuels,Current policies,*,2030,0.95
+Industrial heat & fuels,Current policies,*,2035,0.9
+Industrial heat & fuels,Current policies,*,2040,0.86
+Industrial heat & fuels,Current policies,*,2045,0.82
+Industrial heat & fuels,Current policies,*,2050,0.78
+Chemical process & feedstock,Net-Zero,*,2025,1.0
+Chemical process & feedstock,Net-Zero,*,2030,0.88
+Chemical process & feedstock,Net-Zero,*,2035,0.69
+Chemical process & feedstock,Net-Zero,*,2040,0.49
+Chemical process & feedstock,Net-Zero,*,2045,0.27
+Chemical process & feedstock,Net-Zero,*,2050,0.05
+Chemical process & feedstock,Stated policies,*,2025,1.0
+Chemical process & feedstock,Stated policies,*,2030,0.97
+Chemical process & feedstock,Stated policies,*,2035,0.93
+Chemical process & feedstock,Stated policies,*,2040,0.88
+Chemical process & feedstock,Stated policies,*,2045,0.82
+Chemical process & feedstock,Stated policies,*,2050,0.75
+Chemical process & feedstock,Current policies,*,2025,1.0
+Chemical process & feedstock,Current policies,*,2030,1.0
+Chemical process & feedstock,Current policies,*,2035,0.98
+Chemical process & feedstock,Current policies,*,2040,0.95
+Chemical process & feedstock,Current policies,*,2045,0.92
+Chemical process & feedstock,Current policies,*,2050,0.9
+Freight,Net-Zero,*,2025,1.0
+Freight,Net-Zero,*,2030,0.85
+Freight,Net-Zero,*,2035,0.65
+Freight,Net-Zero,*,2040,0.45
+Freight,Net-Zero,*,2045,0.25
+Freight,Net-Zero,*,2050,0.1
+Freight,Stated policies,*,2025,1.0
+Freight,Stated policies,*,2030,0.96
+Freight,Stated policies,*,2035,0.92
+Freight,Stated policies,*,2040,0.85
+Freight,Stated policies,*,2045,0.78
+Freight,Stated policies,*,2050,0.7
+Freight,Current policies,*,2025,1.0
+Freight,Current policies,*,2030,0.99
+Freight,Current policies,*,2035,0.97
+Freight,Current policies,*,2040,0.93
+Freight,Current policies,*,2045,0.89
+Freight,Current policies,*,2050,0.85
+Steel & cement,Net-Zero,*,2025,1.0
+Steel & cement,Net-Zero,*,2030,0.8
+Steel & cement,Net-Zero,*,2035,0.6
+Steel & cement,Net-Zero,*,2040,0.4
+Steel & cement,Net-Zero,*,2045,0.2
+Steel & cement,Net-Zero,*,2050,0.07
+Steel & cement,Stated policies,*,2025,1.0
+Steel & cement,Stated policies,*,2030,0.95
+Steel & cement,Stated policies,*,2035,0.9
+Steel & cement,Stated policies,*,2040,0.85
+Steel & cement,Stated policies,*,2045,0.78
+Steel & cement,Stated policies,*,2050,0.72
+Steel & cement,Current policies,*,2025,1.0
+Steel & cement,Current policies,*,2030,0.98
+Steel & cement,Current policies,*,2035,0.96
+Steel & cement,Current policies,*,2040,0.93
+Steel & cement,Current policies,*,2045,0.89
+Steel & cement,Current policies,*,2050,0.85
+Waste treatment,Net-Zero,*,2025,1.0
+Waste treatment,Net-Zero,*,2030,0.9
+Waste treatment,Net-Zero,*,2035,0.75
+Waste treatment,Net-Zero,*,2040,0.6
+Waste treatment,Net-Zero,*,2045,0.5
+Waste treatment,Net-Zero,*,2050,0.4
+Waste treatment,Stated policies,*,2025,1.0
+Waste treatment,Stated policies,*,2030,0.98
+Waste treatment,Stated policies,*,2035,0.95
+Waste treatment,Stated policies,*,2040,0.92
+Waste treatment,Stated policies,*,2045,0.88
+Waste treatment,Stated policies,*,2050,0.85
+Waste treatment,Current policies,*,2025,1.0
+Waste treatment,Current policies,*,2030,1.0
+Waste treatment,Current policies,*,2035,1.0
+Waste treatment,Current policies,*,2040,0.98
+Waste treatment,Current policies,*,2045,0.97
+Waste treatment,Current policies,*,2050,0.95
+Other upstream,Net-Zero,*,2025,1.0
+Other upstream,Net-Zero,*,2030,0.75
+Other upstream,Net-Zero,*,2035,0.5
+Other upstream,Net-Zero,*,2040,0.3
+Other upstream,Net-Zero,*,2045,0.15
+Other upstream,Net-Zero,*,2050,0.05
+Other upstream,Stated policies,*,2025,1.0
+Other upstream,Stated policies,*,2030,0.96
+Other upstream,Stated policies,*,2035,0.92
+Other upstream,Stated policies,*,2040,0.88
+Other upstream,Stated policies,*,2045,0.83
+Other upstream,Stated policies,*,2050,0.78
+Other upstream,Current policies,*,2025,1.0
+Other upstream,Current policies,*,2030,1.0
+Other upstream,Current policies,*,2035,1.0
+Other upstream,Current policies,*,2040,1.0
+Other upstream,Current policies,*,2045,1.0
+Other upstream,Current policies,*,2050,1.0

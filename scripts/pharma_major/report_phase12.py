@@ -1,13 +1,13 @@
 """Figures and key numbers for Phase 1 and 2 of the pharma case.
 
-Usage:  python scripts/report_pharma_phase12.py
+Usage:  python scripts/pharma_major/report_phase12.py
 """
 from __future__ import annotations
 
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 import matplotlib  # noqa: E402

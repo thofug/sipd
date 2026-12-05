@@ -5,7 +5,7 @@ Variants scale the annual reduction rate of every SBT-* measure (coverage alpha 
   half    suppliers deliver half of their trajectory
   none    suppliers deliver nothing beyond the sector pathway (bound)
 
-Usage:  python scripts/sensitivity_pharma.py
+Usage:  python scripts/pharma_major/sensitivity_sbt.py
 Writes results/pharma_major/sensitivity_sbt_*.csv and prints the key numbers.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd  # noqa: E402

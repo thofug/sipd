@@ -1,0 +1,27 @@
+naics,commodity,kg_co2e_per_usd2022
+325412,Pharmaceutical preparation manufacturing,0.099
+325414,Biological product manufacturing,0.15
+325413,In-vitro diagnostic substance manufacturing,0.183
+325199,All other basic organic chemical manufacturing,1.184
+325998,All other miscellaneous chemical product manufacturing,0.5
+326199,All other plastics product manufacturing,0.371
+327213,Glass container manufacturing,0.597
+322212,Folding paperboard box manufacturing,0.479
+334516,Analytical laboratory instrument manufacturing,0.102
+334510,Electromedical apparatus manufacturing,0.135
+541714,R&D in biotechnology,0.156
+541380,Testing laboratories,0.103
+621511,Medical laboratories,0.092
+236220,Commercial and institutional building construction,0.224
+333249,Other industrial machinery manufacturing,0.185
+333415,HVAC and refrigeration equipment manufacturing,0.184
+561210,Facilities support services,0.199
+541611,Management consulting services,0.078
+561110,Office administrative services,0.1
+561320,Temporary help services,0.051
+721110,Hotels and motels,0.145
+541810,Advertising agencies,0.085
+541613,Marketing consulting services,0.078
+541512,Computer systems design services,0.089
+541511,Custom computer programming services,0.084
+518210,Data processing and hosting,0.093

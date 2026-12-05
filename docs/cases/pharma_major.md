@@ -7,7 +7,7 @@ Company inputs are rounded to two significant figures; numbers below are banded 
 The modelled company is a large European group with a pharmaceuticals division (sales above
 CHF 40 bn, mostly biologics) and an in-vitro diagnostics division (sales above CHF 10 bn). It is anonymised. All
 company figures come from its public disclosures for 2025. All emission factors are public. Every
-other input is an assumption, listed in `scripts/build_pharma_case.py` and marked there.
+other input is an assumption, listed in `scripts/pharma_major/build_case.py` and marked there.
 
 This is an independent illustration of the SIPD method. It is not an assessment of any company's
 climate performance.

@@ -1,34 +1,4 @@
 measure,region,year_start,year_end,quantity,share
-SBT-H,Europe,2025,2025,,0.49
-SBT-H,Europe,2029,2029,,0.7
-SBT-H,Europe,2035,2035,,0.85
-SBT-H,Europe,2040,2040,,0.9
-SBT-H,Europe,2050,2050,,0.9
-SBT-H,North America,2025,2025,,0.49
-SBT-H,North America,2029,2029,,0.7
-SBT-H,North America,2035,2035,,0.85
-SBT-H,North America,2040,2040,,0.9
-SBT-H,North America,2050,2050,,0.9
-SBT-H,Asia & RoW,2025,2025,,0.49
-SBT-H,Asia & RoW,2029,2029,,0.7
-SBT-H,Asia & RoW,2035,2035,,0.85
-SBT-H,Asia & RoW,2040,2040,,0.9
-SBT-H,Asia & RoW,2050,2050,,0.9
-SBT-O,Europe,2025,2025,,0.49
-SBT-O,Europe,2029,2029,,0.7
-SBT-O,Europe,2035,2035,,0.85
-SBT-O,Europe,2040,2040,,0.9
-SBT-O,Europe,2050,2050,,0.9
-SBT-O,North America,2025,2025,,0.49
-SBT-O,North America,2029,2029,,0.7
-SBT-O,North America,2035,2035,,0.85
-SBT-O,North America,2040,2040,,0.9
-SBT-O,North America,2050,2050,,0.9
-SBT-O,Asia & RoW,2025,2025,,0.49
-SBT-O,Asia & RoW,2029,2029,,0.7
-SBT-O,Asia & RoW,2035,2035,,0.85
-SBT-O,Asia & RoW,2040,2040,,0.9
-SBT-O,Asia & RoW,2050,2050,,0.9
 SBT-E,Europe,2025,2025,,0.49
 SBT-E,Europe,2029,2029,,0.7
 SBT-E,Europe,2035,2035,,0.85
@@ -44,6 +14,36 @@ SBT-E,Asia & RoW,2029,2029,,0.7
 SBT-E,Asia & RoW,2035,2035,,0.85
 SBT-E,Asia & RoW,2040,2040,,0.9
 SBT-E,Asia & RoW,2050,2050,,0.9
+SBT-H,Europe,2025,2025,,0.49
+SBT-H,Europe,2029,2029,,0.7
+SBT-H,Europe,2035,2035,,0.85
+SBT-H,Europe,2040,2040,,0.9
+SBT-H,Europe,2050,2050,,0.9
+SBT-H,North America,2025,2025,,0.49
+SBT-H,North America,2029,2029,,0.7
+SBT-H,North America,2035,2035,,0.85
+SBT-H,North America,2040,2040,,0.9
+SBT-H,North America,2050,2050,,0.9
+SBT-H,Asia & RoW,2025,2025,,0.49
+SBT-H,Asia & RoW,2029,2029,,0.7
+SBT-H,Asia & RoW,2035,2035,,0.85
+SBT-H,Asia & RoW,2040,2040,,0.9
+SBT-H,Asia & RoW,2050,2050,,0.9
+SBT-P,Europe,2025,2025,,0.49
+SBT-P,Europe,2029,2029,,0.7
+SBT-P,Europe,2035,2035,,0.85
+SBT-P,Europe,2040,2040,,0.9
+SBT-P,Europe,2050,2050,,0.9
+SBT-P,North America,2025,2025,,0.49
+SBT-P,North America,2029,2029,,0.7
+SBT-P,North America,2035,2035,,0.85
+SBT-P,North America,2040,2040,,0.9
+SBT-P,North America,2050,2050,,0.9
+SBT-P,Asia & RoW,2025,2025,,0.49
+SBT-P,Asia & RoW,2029,2029,,0.7
+SBT-P,Asia & RoW,2035,2035,,0.85
+SBT-P,Asia & RoW,2040,2040,,0.9
+SBT-P,Asia & RoW,2050,2050,,0.9
 SBT-F,Europe,2025,2025,,0.49
 SBT-F,Europe,2029,2029,,0.7
 SBT-F,Europe,2035,2035,,0.85
@@ -74,21 +74,21 @@ SBT-M,Asia & RoW,2029,2029,,0.7
 SBT-M,Asia & RoW,2035,2035,,0.85
 SBT-M,Asia & RoW,2040,2040,,0.9
 SBT-M,Asia & RoW,2050,2050,,0.9
-SBT-P,Europe,2025,2025,,0.49
-SBT-P,Europe,2029,2029,,0.7
-SBT-P,Europe,2035,2035,,0.85
-SBT-P,Europe,2040,2040,,0.9
-SBT-P,Europe,2050,2050,,0.9
-SBT-P,North America,2025,2025,,0.49
-SBT-P,North America,2029,2029,,0.7
-SBT-P,North America,2035,2035,,0.85
-SBT-P,North America,2040,2040,,0.9
-SBT-P,North America,2050,2050,,0.9
-SBT-P,Asia & RoW,2025,2025,,0.49
-SBT-P,Asia & RoW,2029,2029,,0.7
-SBT-P,Asia & RoW,2035,2035,,0.85
-SBT-P,Asia & RoW,2040,2040,,0.9
-SBT-P,Asia & RoW,2050,2050,,0.9
+SBT-O,Europe,2025,2025,,0.49
+SBT-O,Europe,2029,2029,,0.7
+SBT-O,Europe,2035,2035,,0.85
+SBT-O,Europe,2040,2040,,0.9
+SBT-O,Europe,2050,2050,,0.9
+SBT-O,North America,2025,2025,,0.49
+SBT-O,North America,2029,2029,,0.7
+SBT-O,North America,2035,2035,,0.85
+SBT-O,North America,2040,2040,,0.9
+SBT-O,North America,2050,2050,,0.9
+SBT-O,Asia & RoW,2025,2025,,0.49
+SBT-O,Asia & RoW,2029,2029,,0.7
+SBT-O,Asia & RoW,2035,2035,,0.85
+SBT-O,Asia & RoW,2040,2040,,0.9
+SBT-O,Asia & RoW,2050,2050,,0.9
 MODAL,Europe,2026,2026,,0.05
 MODAL,Europe,2030,2030,,0.3
 MODAL,Europe,2035,2035,,0.5
