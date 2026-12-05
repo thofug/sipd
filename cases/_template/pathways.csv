@@ -1,0 +1,13 @@
+sector,pathway_scenario,year,fraction
+Electricity,Net-Zero,2025,1.00
+Electricity,Net-Zero,2035,0.25
+Electricity,Net-Zero,2050,0.03
+Electricity,Current-Policy,2025,1.00
+Electricity,Current-Policy,2035,0.65
+Electricity,Current-Policy,2050,0.35
+Steel,Net-Zero,2025,1.00
+Steel,Net-Zero,2035,0.70
+Steel,Net-Zero,2050,0.40
+Steel,Current-Policy,2025,1.00
+Steel,Current-Policy,2035,0.90
+Steel,Current-Policy,2050,0.80

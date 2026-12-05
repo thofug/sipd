@@ -1,0 +1,271 @@
+portfolio_scenario,region,year,product,volume
+Reference,Europe,2025,PH-BIO,24499.199999999997
+Reference,North America,2025,PH-BIO,14361.6
+Reference,Asia & RoW,2025,PH-BIO,3379.2000000000003
+Reference,Europe,2025,PH-SM,3340.7999999999997
+Reference,North America,2025,PH-SM,1958.4
+Reference,Asia & RoW,2025,PH-SM,460.8
+Reference,Europe,2025,PH-PEP,0.0
+Reference,North America,2025,PH-PEP,0.0
+Reference,Asia & RoW,2025,PH-PEP,0.0
+Reference,Europe,2025,DX,8119.999999999999
+Reference,North America,2025,DX,4760.0
+Reference,Asia & RoW,2025,DX,1120.0
+Reference,Europe,2025,DX-IB,5000.0
+Reference,North America,2025,DX-IB,4500.0
+Reference,Asia & RoW,2025,DX-IB,4500.0
+Reference,Europe,2030,PH-BIO,28452.158114365444
+Reference,North America,2030,PH-BIO,16678.851308421123
+Reference,Asia & RoW,2030,PH-BIO,3924.4356019814404
+Reference,Europe,2030,PH-SM,4742.026352394241
+Reference,North America,2030,PH-SM,2779.808551403521
+Reference,Asia & RoW,2030,PH-SM,654.0726003302402
+Reference,Europe,2030,PH-PEP,677.4323360563201
+Reference,North America,2030,PH-PEP,397.1155073433601
+Reference,Asia & RoW,2030,PH-PEP,93.43894290432002
+Reference,Europe,2030,DX,10363.406287500002
+Reference,North America,2030,DX,6075.100237500002
+Reference,Asia & RoW,2030,DX,1429.4353500000004
+Reference,Europe,2030,DX-IB,6381.4078125000015
+Reference,North America,2030,DX-IB,5743.267031250001
+Reference,Asia & RoW,2030,DX-IB,5743.267031250001
+Reference,Europe,2035,PH-BIO,29508.421584634376
+Reference,North America,2035,PH-BIO,17298.04023926843
+Reference,Asia & RoW,2035,PH-BIO,4070.1271151219835
+Reference,Europe,2035,PH-SM,6898.072578226217
+Reference,North America,2035,PH-SM,4043.697718270542
+Reference,Asia & RoW,2035,PH-SM,951.4582866518922
+Reference,Europe,2035,PH-PEP,1916.1312717295052
+Reference,North America,2035,PH-PEP,1123.2493661862618
+Reference,Asia & RoW,2035,PH-PEP,264.29396851441453
+Reference,Europe,2035,DX,12608.668338437286
+Reference,North America,2035,DX,7391.288336325307
+Reference,Asia & RoW,2035,DX,1739.1266673706602
+Reference,Europe,2035,DX-IB,7763.958336476162
+Reference,North America,2035,DX-IB,6987.562502828547
+Reference,Asia & RoW,2035,DX-IB,6987.562502828547
+Reference,Europe,2040,PH-BIO,32156.56905362179
+Reference,North America,2040,PH-BIO,18850.402548674847
+Reference,Asia & RoW,2040,PH-BIO,4435.388834982316
+Reference,Europe,2040,PH-SM,7616.029512699898
+Reference,North America,2040,PH-SM,4464.569024686148
+Reference,Asia & RoW,2040,PH-SM,1050.486829337917
+Reference,Europe,2040,PH-PEP,2538.6765042332995
+Reference,North America,2040,PH-PEP,1488.1896748953827
+Reference,Asia & RoW,2040,PH-PEP,350.1622764459724
+Reference,Europe,2040,DX,14616.902316197606
+Reference,North America,2040,DX,8568.528943977908
+Reference,Asia & RoW,2040,DX,2016.1244574065663
+Reference,Europe,2040,DX-IB,9000.555613422172
+Reference,North America,2040,DX-IB,8100.500052079955
+Reference,Asia & RoW,2040,DX-IB,8100.500052079955
+Reference,Europe,2045,PH-BIO,34185.94486309545
+Reference,North America,2045,PH-BIO,20040.036643883544
+Reference,Asia & RoW,2045,PH-BIO,4715.302739737304
+Reference,Europe,2045,PH-SM,8204.626767142909
+Reference,North America,2045,PH-SM,4809.6087945320505
+Reference,Asia & RoW,2045,PH-SM,1131.672657536953
+Reference,Europe,2045,PH-PEP,3190.6881872222425
+Reference,North America,2045,PH-PEP,1870.4034200957976
+Reference,Asia & RoW,2045,PH-PEP,440.09492237548176
+Reference,Europe,2045,DX,16944.995901743507
+Reference,North America,2045,DX,9933.273459642747
+Reference,Asia & RoW,2045,DX,2337.2408140335874
+Reference,Europe,2045,DX-IB,10434.110776935657
+Reference,North America,2045,DX-IB,9390.699699242092
+Reference,Asia & RoW,2045,DX-IB,9390.699699242092
+Reference,Europe,2050,PH-BIO,36827.97155868593
+Reference,North America,2050,PH-BIO,21588.810913712445
+Reference,Asia & RoW,2050,PH-BIO,5079.720214991164
+Reference,Europe,2050,PH-SM,8838.713174084623
+Reference,North America,2050,PH-SM,5181.314619290987
+Reference,Asia & RoW,2050,PH-SM,1219.1328515978792
+Reference,Europe,2050,PH-PEP,3437.277345477354
+Reference,North America,2050,PH-PEP,2014.9556852798285
+Reference,Asia & RoW,2050,PH-PEP,474.107220065842
+Reference,Europe,2050,DX,19643.894438010997
+Reference,North America,2050,DX,11515.386394696103
+Reference,Asia & RoW,2050,DX,2709.502681104965
+Reference,Europe,2050,DX-IB,12095.994112075738
+Reference,North America,2050,DX-IB,10886.394700868164
+Reference,Asia & RoW,2050,DX-IB,10886.394700868164
+Obesity breakthrough,Europe,2025,PH-BIO,24499.199999999997
+Obesity breakthrough,North America,2025,PH-BIO,14361.6
+Obesity breakthrough,Asia & RoW,2025,PH-BIO,3379.2000000000003
+Obesity breakthrough,Europe,2025,PH-SM,3340.7999999999997
+Obesity breakthrough,North America,2025,PH-SM,1958.4
+Obesity breakthrough,Asia & RoW,2025,PH-SM,460.8
+Obesity breakthrough,Europe,2025,PH-PEP,0.0
+Obesity breakthrough,North America,2025,PH-PEP,0.0
+Obesity breakthrough,Asia & RoW,2025,PH-PEP,0.0
+Obesity breakthrough,Europe,2025,DX,8119.999999999999
+Obesity breakthrough,North America,2025,DX,4760.0
+Obesity breakthrough,Asia & RoW,2025,DX,1120.0
+Obesity breakthrough,Europe,2025,DX-IB,5000.0
+Obesity breakthrough,North America,2025,DX-IB,4500.0
+Obesity breakthrough,Asia & RoW,2025,DX-IB,4500.0
+Obesity breakthrough,Europe,2030,PH-BIO,29804.9600643072
+Obesity breakthrough,North America,2030,PH-BIO,17471.873141145603
+Obesity breakthrough,Asia & RoW,2030,PH-BIO,4111.028974387201
+Obesity breakthrough,Europe,2030,PH-SM,5588.430012057601
+Obesity breakthrough,North America,2030,PH-SM,3275.976213964801
+Obesity breakthrough,Asia & RoW,2030,PH-SM,770.8179326976002
+Obesity breakthrough,Europe,2030,PH-PEP,1862.8100040192003
+Obesity breakthrough,North America,2030,PH-PEP,1091.9920713216004
+Obesity breakthrough,Asia & RoW,2030,PH-PEP,256.93931089920005
+Obesity breakthrough,Europe,2030,DX,10363.406287500002
+Obesity breakthrough,North America,2030,DX,6075.100237500002
+Obesity breakthrough,Asia & RoW,2030,DX,1429.4353500000004
+Obesity breakthrough,Europe,2030,DX-IB,6381.4078125000015
+Obesity breakthrough,North America,2030,DX-IB,5743.267031250001
+Obesity breakthrough,Asia & RoW,2030,DX-IB,5743.267031250001
+Obesity breakthrough,Europe,2035,PH-BIO,29463.11157412631
+Obesity breakthrough,North America,2035,PH-BIO,17271.47919862577
+Obesity breakthrough,Asia & RoW,2035,PH-BIO,4063.877458500181
+Obesity breakthrough,Europe,2035,PH-SM,9065.572792038864
+Obesity breakthrough,North America,2035,PH-SM,5314.301291884853
+Obesity breakthrough,Asia & RoW,2035,PH-SM,1250.423833384671
+Obesity breakthrough,Europe,2035,PH-PEP,6799.179594029149
+Obesity breakthrough,North America,2035,PH-PEP,3985.725968913639
+Obesity breakthrough,Asia & RoW,2035,PH-PEP,937.8178750385033
+Obesity breakthrough,Europe,2035,DX,12608.668338437286
+Obesity breakthrough,North America,2035,DX,7391.288336325307
+Obesity breakthrough,Asia & RoW,2035,DX,1739.1266673706602
+Obesity breakthrough,Europe,2035,DX-IB,7763.958336476162
+Obesity breakthrough,North America,2035,DX-IB,6987.562502828547
+Obesity breakthrough,Asia & RoW,2035,DX-IB,6987.562502828547
+Obesity breakthrough,Europe,2040,PH-BIO,32029.199647047473
+Obesity breakthrough,North America,2040,PH-BIO,18775.737724131282
+Obesity breakthrough,Asia & RoW,2040,PH-BIO,4417.820640972066
+Obesity breakthrough,Europe,2040,PH-SM,10009.124889702336
+Obesity breakthrough,North America,2040,PH-SM,5867.4180387910255
+Obesity breakthrough,Asia & RoW,2040,PH-SM,1380.5689503037706
+Obesity breakthrough,Europe,2040,PH-PEP,8007.299911761868
+Obesity breakthrough,North America,2040,PH-PEP,4693.934431032821
+Obesity breakthrough,Asia & RoW,2040,PH-PEP,1104.4551602430165
+Obesity breakthrough,Europe,2040,DX,14616.902316197606
+Obesity breakthrough,North America,2040,DX,8568.528943977908
+Obesity breakthrough,Asia & RoW,2040,DX,2016.1244574065663
+Obesity breakthrough,Europe,2040,DX-IB,9000.555613422172
+Obesity breakthrough,North America,2040,DX-IB,8100.500052079955
+Obesity breakthrough,Asia & RoW,2040,DX-IB,8100.500052079955
+Obesity breakthrough,Europe,2045,PH-BIO,34504.544436983306
+Obesity breakthrough,North America,2045,PH-BIO,20226.801911335042
+Obesity breakthrough,Asia & RoW,2045,PH-BIO,4759.247508549422
+Obesity breakthrough,Europe,2045,PH-SM,10782.67013655728
+Obesity breakthrough,North America,2045,PH-SM,6320.8755972922
+Obesity breakthrough,Asia & RoW,2045,PH-SM,1487.264846421694
+Obesity breakthrough,Europe,2045,PH-PEP,8626.136109245826
+Obesity breakthrough,North America,2045,PH-PEP,5056.7004778337605
+Obesity breakthrough,Asia & RoW,2045,PH-PEP,1189.8118771373554
+Obesity breakthrough,Europe,2045,DX,16944.995901743507
+Obesity breakthrough,North America,2045,DX,9933.273459642747
+Obesity breakthrough,Asia & RoW,2045,DX,2337.2408140335874
+Obesity breakthrough,Europe,2045,DX-IB,10434.110776935657
+Obesity breakthrough,North America,2045,DX-IB,9390.699699242092
+Obesity breakthrough,Asia & RoW,2045,DX-IB,9390.699699242092
+Obesity breakthrough,Europe,2050,PH-BIO,37171.19378327969
+Obesity breakthrough,North America,2050,PH-BIO,21790.010148819132
+Obesity breakthrough,Asia & RoW,2050,PH-BIO,5127.0612114868545
+Obesity breakthrough,Europe,2050,PH-SM,11615.998057274905
+Obesity breakthrough,North America,2050,PH-SM,6809.3781715059795
+Obesity breakthrough,Asia & RoW,2050,PH-SM,1602.2066285896422
+Obesity breakthrough,Europe,2050,PH-PEP,9292.798445819923
+Obesity breakthrough,North America,2050,PH-PEP,5447.502537204783
+Obesity breakthrough,Asia & RoW,2050,PH-PEP,1281.7653028717136
+Obesity breakthrough,Europe,2050,DX,19643.894438010997
+Obesity breakthrough,North America,2050,DX,11515.386394696103
+Obesity breakthrough,Asia & RoW,2050,DX,2709.502681104965
+Obesity breakthrough,Europe,2050,DX-IB,12095.994112075738
+Obesity breakthrough,North America,2050,DX-IB,10886.394700868164
+Obesity breakthrough,Asia & RoW,2050,DX-IB,10886.394700868164
+Erosion,Europe,2025,PH-BIO,24499.199999999997
+Erosion,North America,2025,PH-BIO,14361.6
+Erosion,Asia & RoW,2025,PH-BIO,3379.2000000000003
+Erosion,Europe,2025,PH-SM,3340.7999999999997
+Erosion,North America,2025,PH-SM,1958.4
+Erosion,Asia & RoW,2025,PH-SM,460.8
+Erosion,Europe,2025,PH-PEP,0.0
+Erosion,North America,2025,PH-PEP,0.0
+Erosion,Asia & RoW,2025,PH-PEP,0.0
+Erosion,Europe,2025,DX,8119.999999999999
+Erosion,North America,2025,DX,4760.0
+Erosion,Asia & RoW,2025,DX,1120.0
+Erosion,Europe,2025,DX-IB,5000.0
+Erosion,North America,2025,DX-IB,4500.0
+Erosion,Asia & RoW,2025,DX-IB,4500.0
+Erosion,Europe,2030,PH-BIO,25163.70302351424
+Erosion,North America,2030,PH-BIO,14751.136255163523
+Erosion,Asia & RoW,2030,PH-BIO,3470.8555894502406
+Erosion,Europe,2030,PH-SM,3803.8155733219205
+Erosion,North America,2030,PH-SM,2229.8229222921605
+Erosion,Asia & RoW,2030,PH-SM,524.6642170099201
+Erosion,Europe,2030,PH-PEP,292.60119794784003
+Erosion,North America,2030,PH-PEP,171.52484017632005
+Erosion,Asia & RoW,2030,PH-PEP,40.35878592384001
+Erosion,Europe,2030,DX,8965.136121984
+Erosion,North America,2030,DX,5255.424623232001
+Erosion,Asia & RoW,2030,DX,1236.5704995840001
+Erosion,Europe,2030,DX-IB,5520.404016
+Erosion,North America,2030,DX-IB,4968.3636144
+Erosion,Asia & RoW,2030,DX-IB,4968.3636144
+Erosion,Europe,2035,PH-BIO,24578.500627618563
+Erosion,North America,2035,PH-BIO,14408.086574810883
+Erosion,Asia & RoW,2035,PH-BIO,3390.1380176025605
+Erosion,Europe,2035,PH-SM,4096.416771269761
+Erosion,North America,2035,PH-SM,2401.3477624684806
+Erosion,Asia & RoW,2035,PH-SM,565.0230029337602
+Erosion,Europe,2035,PH-PEP,585.2023958956801
+Erosion,North America,2035,PH-PEP,343.0496803526401
+Erosion,Asia & RoW,2035,PH-PEP,80.71757184768002
+Erosion,Europe,2035,DX,9898.234690357429
+Erosion,North America,2035,DX,5802.413439175045
+Erosion,Asia & RoW,2035,DX,1365.2737503941282
+Erosion,Europe,2035,DX-IB,6094.9720999737865
+Erosion,North America,2035,DX-IB,5485.474889976408
+Erosion,Asia & RoW,2035,DX-IB,5485.474889976408
+Erosion,Europe,2040,PH-BIO,24578.500627618563
+Erosion,North America,2040,PH-BIO,14408.086574810883
+Erosion,Asia & RoW,2040,PH-BIO,3390.1380176025605
+Erosion,Europe,2040,PH-SM,4096.416771269761
+Erosion,North America,2040,PH-SM,2401.3477624684806
+Erosion,Asia & RoW,2040,PH-SM,565.0230029337602
+Erosion,Europe,2040,PH-PEP,585.2023958956801
+Erosion,North America,2040,PH-PEP,343.0496803526401
+Erosion,Asia & RoW,2040,PH-PEP,80.71757184768002
+Erosion,Europe,2040,DX,10928.450907191933
+Erosion,North America,2040,DX,6406.333290422858
+Erosion,Asia & RoW,2040,DX,1507.3725389230256
+Erosion,Europe,2040,DX-IB,6729.34169162065
+Erosion,North America,2040,DX-IB,6056.407522458585
+Erosion,Asia & RoW,2040,DX-IB,6056.407522458585
+Erosion,Europe,2045,PH-BIO,25832.251176016267
+Erosion,North America,2045,PH-BIO,15143.043792837125
+Erosion,Asia & RoW,2045,PH-BIO,3563.0691277263822
+Erosion,Europe,2045,PH-SM,4305.375196002712
+Erosion,North America,2045,PH-SM,2523.8406321395214
+Erosion,Asia & RoW,2045,PH-SM,593.8448546210637
+Erosion,Europe,2045,PH-PEP,615.0535994289588
+Erosion,North America,2045,PH-PEP,360.54866173421726
+Erosion,Asia & RoW,2045,PH-PEP,84.83497923158053
+Erosion,Europe,2045,DX,12065.892855344238
+Erosion,North America,2045,DX,7073.109604856969
+Erosion,Asia & RoW,2045,DX,1664.2610834957572
+Erosion,Europe,2045,DX-IB,7429.736979891773
+Erosion,North America,2045,DX-IB,6686.763281902597
+Erosion,Asia & RoW,2045,DX-IB,6686.763281902597
+Erosion,Europe,2050,PH-BIO,27149.95560270065
+Erosion,North America,2050,PH-BIO,15915.491215376245
+Erosion,Asia & RoW,2050,PH-BIO,3744.821462441469
+Erosion,Europe,2050,PH-SM,4524.9926004501085
+Erosion,North America,2050,PH-SM,2652.581869229374
+Erosion,Asia & RoW,2050,PH-SM,624.1369104069116
+Erosion,Europe,2050,PH-PEP,646.4275143500155
+Erosion,North America,2050,PH-PEP,378.94026703276774
+Erosion,Asia & RoW,2050,PH-PEP,89.16241577241594
+Erosion,Europe,2050,DX,13321.72067505361
+Erosion,North America,2050,DX,7809.284533652117
+Erosion,Asia & RoW,2050,DX,1837.4787138004979
+Erosion,Europe,2050,DX-IB,8203.029972323651
+Erosion,North America,2050,DX-IB,7382.7269750912865
+Erosion,Asia & RoW,2050,DX-IB,7382.7269750912865

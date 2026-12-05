@@ -1,0 +1,6 @@
+product,variant,description
+PH-BIO,Pharma,biologics
+PH-SM,Pharma,small molecules
+PH-PEP,Pharma,peptides & oligonucleotides
+DX,Diagnostics,all customer areas
+DX-IB,Diagnostics,installed instrument base (use phase proxy)

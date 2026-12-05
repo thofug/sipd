@@ -1,0 +1,12 @@
+product,activity,amount
+HP-08,Steel_Sheet,45
+HP-08,Copper_Tube,8
+HP-08,Aluminium_Fin,6
+HP-08,Electronics,0.6
+HP-12,Steel_Sheet,60
+HP-12,Copper_Tube,11
+HP-12,Aluminium_Fin,9
+HP-12,Electronics,0.8
+GB-24,Steel_Sheet,30
+GB-24,Copper_Tube,3
+GB-24,Electronics,0.3

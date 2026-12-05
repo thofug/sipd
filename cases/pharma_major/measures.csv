@@ -1,0 +1,31 @@
+measure,sector,region,technology,specific_ef,basis,annual_reduction,reference_year,floor_share
+SBT-E,Supplier electricity,Europe,SBT suppliers: renewable electricity,1.0,relative,0.15,2025,0.06
+SBT-E,Supplier electricity,North America,SBT suppliers: renewable electricity,1.0,relative,0.15,2025,0.06
+SBT-E,Supplier electricity,Asia & RoW,SBT suppliers: renewable electricity,1.0,relative,0.15,2025,0.06
+SBT-H,Industrial heat & fuels,Europe,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-H,Industrial heat & fuels,North America,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-H,Industrial heat & fuels,Asia & RoW,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-P,Chemical process & feedstock,Europe,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-P,Chemical process & feedstock,North America,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-P,Chemical process & feedstock,Asia & RoW,SBT suppliers: 1.5 C scope 1 trajectory,1.0,relative,0.042,2025,0.1
+SBT-F,Freight,Europe,SBT logistics providers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-F,Freight,North America,SBT logistics providers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-F,Freight,Asia & RoW,SBT logistics providers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-M,Steel & cement,Europe,SBT suppliers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-M,Steel & cement,North America,SBT suppliers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-M,Steel & cement,Asia & RoW,SBT suppliers: 1.5 C trajectory,1.0,relative,0.042,2025,0.1
+SBT-O,Other upstream,Europe,SBT suppliers: own scope 3 at WB2C rate,1.0,relative,0.025,2025,0.1
+SBT-O,Other upstream,North America,SBT suppliers: own scope 3 at WB2C rate,1.0,relative,0.025,2025,0.1
+SBT-O,Other upstream,Asia & RoW,SBT suppliers: own scope 3 at WB2C rate,1.0,relative,0.025,2025,0.1
+MODAL,Freight,Europe,Air-to-sea modal shift,0.4,relative,0.0,2025,0.0
+MODAL,Freight,North America,Air-to-sea modal shift,0.4,relative,0.0,2025,0.0
+MODAL,Freight,Asia & RoW,Air-to-sea modal shift,0.4,relative,0.0,2025,0.0
+LCC,Steel & cement,Europe,Low-carbon concrete and steel in capital projects,0.6,relative,0.0,2025,0.0
+LCC,Steel & cement,North America,Low-carbon concrete and steel in capital projects,0.6,relative,0.0,2025,0.0
+LCC,Steel & cement,Asia & RoW,Low-carbon concrete and steel in capital projects,0.6,relative,0.0,2025,0.0
+CIRC,Waste treatment,Europe,Solvent recovery and recyclable packaging,0.7,relative,0.0,2025,0.0
+CIRC,Waste treatment,North America,Solvent recovery and recyclable packaging,0.7,relative,0.0,2025,0.0
+CIRC,Waste treatment,Asia & RoW,Solvent recovery and recyclable packaging,0.7,relative,0.0,2025,0.0
+EFF,Use-phase electricity,Europe,"Next-generation instruments, -30 % energy",0.7,relative,0.0,2025,0.0
+EFF,Use-phase electricity,North America,"Next-generation instruments, -30 % energy",0.7,relative,0.0,2025,0.0
+EFF,Use-phase electricity,Asia & RoW,"Next-generation instruments, -30 % energy",0.7,relative,0.0,2025,0.0

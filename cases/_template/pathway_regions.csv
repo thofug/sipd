@@ -1,0 +1,5 @@
+sector,region,modifier,floor_specific_ef
+Electricity,Europe,1.1,0.03
+Electricity,USA,1.0,0.03
+Steel,Europe,1.1,0.0
+Steel,USA,1.0,0.0

@@ -1,0 +1,4 @@
+product,activity,intensity,lifetime_service,utility_factor
+HP-08,Electricity,3000,18,1.0
+HP-12,Electricity,4500,18,1.0
+GB-24,Natural_Gas,16000,15,1.0
