@@ -1,0 +1,5 @@
+sector,region,leverage,readiness
+Electricity,Europe,0.5,0.9
+Electricity,USA,0.3,0.8
+Steel,Europe,0.3,0.6
+Steel,USA,0.2,0.4

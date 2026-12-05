@@ -1,0 +1,33 @@
+# Pharma & diagnostics major (anonymised). Built by scripts/build_pharma_case.py from public
+# company disclosures (reporting year 2025) and public emission factors. Status: Phase 1 + 2.
+name: Pharma & diagnostics major
+industry: pharmaceuticals and in-vitro diagnostics
+unit_of_product: CHF m sales (constant 2025 prices)
+regions: [Europe, North America, Asia & RoW]
+base_year: 2025
+end_year: 2050
+target_years: [2030, 2045]
+
+portfolio:
+  mode: explicit
+  scenarios: [Reference, Obesity breakthrough, Erosion]
+  reference: Reference
+
+pathways:
+  # Phase 3 not built yet: no pathways, so every factor stays at its Type II value
+  scenarios: [Frozen]
+  reference: Frozen
+  static_sectors: [Own-energy upstream, Commuting, Investments]
+
+hotspot:
+  materiality_threshold: 0.05
+  sensitivity_factor: 1.5
+
+targets:
+  definitions:
+    - {name: "Company 2045 (-90% vs 2022)", horizon: long-term, method: absolute, base_value: 6385000000, reduction: 0.90, target_year: 2045, note: "validated long-term target, 2022 base year (kg)"}
+    - {name: "CNZS V2 overarching, NZ 2045", horizon: near-term, method: linear_residual, residual: 0.10, net_zero_year: 2045, target_year: 2030}
+    - {name: "CNZS V2 overarching, NZ 2050", horizon: near-term, method: linear_residual, residual: 0.10, net_zero_year: 2050, target_year: 2030}
+    - {name: "V1 ACA 1.5C (ref. 2020)", horizon: near-term, method: aca, rate: 0.042, reference_year: 2020, target_year: 2030}
+
+type2_file: type2_factors.csv

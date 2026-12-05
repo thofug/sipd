@@ -1,0 +1,40 @@
+# TEMPLATE CASE WITH DUMMY NUMBERS. Copy this folder, rename it and replace every CSV.
+# The numbers below are invented to show the file format and to keep the template runnable.
+# They describe no real company and must not be cited.
+name: Template (dummy heating-equipment maker)
+industry: heating equipment
+unit_of_product: unit
+regions: [Europe, USA]
+base_year: 2025
+end_year: 2050
+target_years: [2035, 2050]
+
+portfolio:
+  mode: shares            # or "explicit" with volumes.csv
+  scenarios: [Fast, Slow]
+  reference: Slow
+
+pathways:
+  scenarios: [Net-Zero, Current-Policy]
+  reference: Current-Policy
+  static_sectors: [Natural gas]   # decarbonised through portfolio shift, not pathway
+
+hotspot:
+  materiality_threshold: 0.05
+  sensitivity_factor: 1.5
+
+targets:
+  reference_year: 2020
+  near_term:
+    "1.5C": 0.042
+  long_term_reduction: 0.90
+
+type2_file: type2_factors.csv
+
+measure_utilisation:
+  Steel: 1.2
+  Electricity: 1.0
+
+measures:
+  deactivate_on_crossover: true
+  interpolate_gaps_up_to: 5

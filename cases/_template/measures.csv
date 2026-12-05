@@ -1,0 +1,5 @@
+measure,sector,region,technology,specific_ef
+RM-GE,Electricity,Europe,Green tariff bundled with heat pump,0.03
+RM-GE,Electricity,USA,Green tariff bundled with heat pump,0.03
+RM-LS,Steel,Europe,Low-carbon steel contract,0.6
+RM-LS,Steel,USA,Low-carbon steel contract,0.6

@@ -1,0 +1,7 @@
+variant,product,region,share
+HeatPump,HP-08,Europe,0.6
+HeatPump,HP-12,Europe,0.4
+HeatPump,HP-08,USA,0.4
+HeatPump,HP-12,USA,0.6
+GasBoiler,GB-24,Europe,1.0
+GasBoiler,GB-24,USA,1.0

@@ -1,0 +1,7 @@
+activity,sector,unit,stage
+Steel_Sheet,Steel,kg,supply
+Copper_Tube,Copper,kg,supply
+Aluminium_Fin,Aluminium,kg,supply
+Electronics,PCB,kg,supply
+Electricity,Electricity,kWh,use
+Natural_Gas,Natural gas,kWh,use

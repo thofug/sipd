@@ -1,0 +1,137 @@
+activity,sector,unit,stage,scope3_category,spend_category,naics,commodity
+Cat1|RnD|541714|E,Supplier electricity,CHF,supply,Cat1,RnD,541714,R&D in biotechnology
+Cat1|RnD|541714|H,Industrial heat & fuels,CHF,supply,Cat1,RnD,541714,R&D in biotechnology
+Cat1|RnD|541714|P,Chemical process & feedstock,CHF,supply,Cat1,RnD,541714,R&D in biotechnology
+Cat1|RnD|541714|F,Freight,CHF,supply,Cat1,RnD,541714,R&D in biotechnology
+Cat1|RnD|541714|O,Other upstream,CHF,supply,Cat1,RnD,541714,R&D in biotechnology
+Cat1|RnD|541380|E,Supplier electricity,CHF,supply,Cat1,RnD,541380,Testing laboratories
+Cat1|RnD|541380|H,Industrial heat & fuels,CHF,supply,Cat1,RnD,541380,Testing laboratories
+Cat1|RnD|541380|P,Chemical process & feedstock,CHF,supply,Cat1,RnD,541380,Testing laboratories
+Cat1|RnD|541380|F,Freight,CHF,supply,Cat1,RnD,541380,Testing laboratories
+Cat1|RnD|541380|O,Other upstream,CHF,supply,Cat1,RnD,541380,Testing laboratories
+Cat1|RnD|621511|E,Supplier electricity,CHF,supply,Cat1,RnD,621511,Medical laboratories
+Cat1|RnD|621511|H,Industrial heat & fuels,CHF,supply,Cat1,RnD,621511,Medical laboratories
+Cat1|RnD|621511|P,Chemical process & feedstock,CHF,supply,Cat1,RnD,621511,Medical laboratories
+Cat1|RnD|621511|F,Freight,CHF,supply,Cat1,RnD,621511,Medical laboratories
+Cat1|RnD|621511|O,Other upstream,CHF,supply,Cat1,RnD,621511,Medical laboratories
+Cat1|RnD|326199|E,Supplier electricity,CHF,supply,Cat1,RnD,326199,All other plastics product manufacturing
+Cat1|RnD|326199|H,Industrial heat & fuels,CHF,supply,Cat1,RnD,326199,All other plastics product manufacturing
+Cat1|RnD|326199|P,Chemical process & feedstock,CHF,supply,Cat1,RnD,326199,All other plastics product manufacturing
+Cat1|RnD|326199|F,Freight,CHF,supply,Cat1,RnD,326199,All other plastics product manufacturing
+Cat1|RnD|326199|O,Other upstream,CHF,supply,Cat1,RnD,326199,All other plastics product manufacturing
+Cat1|SupplyChain|325412|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,325412,Pharmaceutical preparation manufacturing
+Cat1|SupplyChain|325412|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,325412,Pharmaceutical preparation manufacturing
+Cat1|SupplyChain|325412|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,325412,Pharmaceutical preparation manufacturing
+Cat1|SupplyChain|325412|F,Freight,CHF,supply,Cat1,SupplyChain,325412,Pharmaceutical preparation manufacturing
+Cat1|SupplyChain|325412|O,Other upstream,CHF,supply,Cat1,SupplyChain,325412,Pharmaceutical preparation manufacturing
+Cat1|SupplyChain|325414|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,325414,Biological product manufacturing
+Cat1|SupplyChain|325414|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,325414,Biological product manufacturing
+Cat1|SupplyChain|325414|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,325414,Biological product manufacturing
+Cat1|SupplyChain|325414|F,Freight,CHF,supply,Cat1,SupplyChain,325414,Biological product manufacturing
+Cat1|SupplyChain|325414|O,Other upstream,CHF,supply,Cat1,SupplyChain,325414,Biological product manufacturing
+Cat1|SupplyChain|325998|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,325998,All other miscellaneous chemical product manufacturing
+Cat1|SupplyChain|325998|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,325998,All other miscellaneous chemical product manufacturing
+Cat1|SupplyChain|325998|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,325998,All other miscellaneous chemical product manufacturing
+Cat1|SupplyChain|325998|F,Freight,CHF,supply,Cat1,SupplyChain,325998,All other miscellaneous chemical product manufacturing
+Cat1|SupplyChain|325998|O,Other upstream,CHF,supply,Cat1,SupplyChain,325998,All other miscellaneous chemical product manufacturing
+Cat1|SupplyChain|325199|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,325199,All other basic organic chemical manufacturing
+Cat1|SupplyChain|325199|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,325199,All other basic organic chemical manufacturing
+Cat1|SupplyChain|325199|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,325199,All other basic organic chemical manufacturing
+Cat1|SupplyChain|325199|F,Freight,CHF,supply,Cat1,SupplyChain,325199,All other basic organic chemical manufacturing
+Cat1|SupplyChain|326199|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,326199,All other plastics product manufacturing
+Cat1|SupplyChain|326199|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,326199,All other plastics product manufacturing
+Cat1|SupplyChain|326199|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,326199,All other plastics product manufacturing
+Cat1|SupplyChain|326199|F,Freight,CHF,supply,Cat1,SupplyChain,326199,All other plastics product manufacturing
+Cat1|SupplyChain|326199|O,Other upstream,CHF,supply,Cat1,SupplyChain,326199,All other plastics product manufacturing
+Cat1|SupplyChain|327213|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,327213,Glass container manufacturing
+Cat1|SupplyChain|327213|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,327213,Glass container manufacturing
+Cat1|SupplyChain|327213|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,327213,Glass container manufacturing
+Cat1|SupplyChain|327213|F,Freight,CHF,supply,Cat1,SupplyChain,327213,Glass container manufacturing
+Cat1|SupplyChain|327213|O,Other upstream,CHF,supply,Cat1,SupplyChain,327213,Glass container manufacturing
+Cat1|SupplyChain|322212|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,322212,Folding paperboard box manufacturing
+Cat1|SupplyChain|322212|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,322212,Folding paperboard box manufacturing
+Cat1|SupplyChain|322212|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,322212,Folding paperboard box manufacturing
+Cat1|SupplyChain|322212|F,Freight,CHF,supply,Cat1,SupplyChain,322212,Folding paperboard box manufacturing
+Cat1|SupplyChain|322212|O,Other upstream,CHF,supply,Cat1,SupplyChain,322212,Folding paperboard box manufacturing
+Cat2|EngFac|236220|E,Supplier electricity,CHF,supply,Cat2,EngFac,236220,Commercial and institutional building construction
+Cat2|EngFac|236220|H,Industrial heat & fuels,CHF,supply,Cat2,EngFac,236220,Commercial and institutional building construction
+Cat2|EngFac|236220|M,Steel & cement,CHF,supply,Cat2,EngFac,236220,Commercial and institutional building construction
+Cat2|EngFac|236220|F,Freight,CHF,supply,Cat2,EngFac,236220,Commercial and institutional building construction
+Cat2|EngFac|236220|O,Other upstream,CHF,supply,Cat2,EngFac,236220,Commercial and institutional building construction
+Cat2|EngFac|333249|E,Supplier electricity,CHF,supply,Cat2,EngFac,333249,Other industrial machinery manufacturing
+Cat2|EngFac|333249|H,Industrial heat & fuels,CHF,supply,Cat2,EngFac,333249,Other industrial machinery manufacturing
+Cat2|EngFac|333249|M,Steel & cement,CHF,supply,Cat2,EngFac,333249,Other industrial machinery manufacturing
+Cat2|EngFac|333249|F,Freight,CHF,supply,Cat2,EngFac,333249,Other industrial machinery manufacturing
+Cat2|EngFac|333249|O,Other upstream,CHF,supply,Cat2,EngFac,333249,Other industrial machinery manufacturing
+Cat2|EngFac|333415|E,Supplier electricity,CHF,supply,Cat2,EngFac,333415,HVAC and refrigeration equipment manufacturing
+Cat2|EngFac|333415|H,Industrial heat & fuels,CHF,supply,Cat2,EngFac,333415,HVAC and refrigeration equipment manufacturing
+Cat2|EngFac|333415|M,Steel & cement,CHF,supply,Cat2,EngFac,333415,HVAC and refrigeration equipment manufacturing
+Cat2|EngFac|333415|F,Freight,CHF,supply,Cat2,EngFac,333415,HVAC and refrigeration equipment manufacturing
+Cat2|EngFac|333415|O,Other upstream,CHF,supply,Cat2,EngFac,333415,HVAC and refrigeration equipment manufacturing
+Cat1|EngFac|561210|E,Supplier electricity,CHF,supply,Cat1,EngFac,561210,Facilities support services
+Cat1|EngFac|561210|H,Industrial heat & fuels,CHF,supply,Cat1,EngFac,561210,Facilities support services
+Cat1|EngFac|561210|F,Freight,CHF,supply,Cat1,EngFac,561210,Facilities support services
+Cat1|EngFac|561210|O,Other upstream,CHF,supply,Cat1,EngFac,561210,Facilities support services
+Cat1|GandA|541611|E,Supplier electricity,CHF,supply,Cat1,GandA,541611,Management consulting services
+Cat1|GandA|541611|H,Industrial heat & fuels,CHF,supply,Cat1,GandA,541611,Management consulting services
+Cat1|GandA|541611|F,Freight,CHF,supply,Cat1,GandA,541611,Management consulting services
+Cat1|GandA|541611|O,Other upstream,CHF,supply,Cat1,GandA,541611,Management consulting services
+Cat1|GandA|561110|E,Supplier electricity,CHF,supply,Cat1,GandA,561110,Office administrative services
+Cat1|GandA|561110|H,Industrial heat & fuels,CHF,supply,Cat1,GandA,561110,Office administrative services
+Cat1|GandA|561110|F,Freight,CHF,supply,Cat1,GandA,561110,Office administrative services
+Cat1|GandA|561110|O,Other upstream,CHF,supply,Cat1,GandA,561110,Office administrative services
+Cat1|GandA|561320|E,Supplier electricity,CHF,supply,Cat1,GandA,561320,Temporary help services
+Cat1|GandA|561320|H,Industrial heat & fuels,CHF,supply,Cat1,GandA,561320,Temporary help services
+Cat1|GandA|561320|F,Freight,CHF,supply,Cat1,GandA,561320,Temporary help services
+Cat1|GandA|561320|O,Other upstream,CHF,supply,Cat1,GandA,561320,Temporary help services
+Cat1|GandA|561210|E,Supplier electricity,CHF,supply,Cat1,GandA,561210,Facilities support services
+Cat1|GandA|561210|H,Industrial heat & fuels,CHF,supply,Cat1,GandA,561210,Facilities support services
+Cat1|GandA|561210|F,Freight,CHF,supply,Cat1,GandA,561210,Facilities support services
+Cat1|GandA|561210|O,Other upstream,CHF,supply,Cat1,GandA,561210,Facilities support services
+Cat1|GandA|721110|E,Supplier electricity,CHF,supply,Cat1,GandA,721110,Hotels and motels
+Cat1|GandA|721110|H,Industrial heat & fuels,CHF,supply,Cat1,GandA,721110,Hotels and motels
+Cat1|GandA|721110|O,Other upstream,CHF,supply,Cat1,GandA,721110,Hotels and motels
+Cat1|MandS|541810|E,Supplier electricity,CHF,supply,Cat1,MandS,541810,Advertising agencies
+Cat1|MandS|541810|H,Industrial heat & fuels,CHF,supply,Cat1,MandS,541810,Advertising agencies
+Cat1|MandS|541810|F,Freight,CHF,supply,Cat1,MandS,541810,Advertising agencies
+Cat1|MandS|541810|O,Other upstream,CHF,supply,Cat1,MandS,541810,Advertising agencies
+Cat1|MandS|541613|E,Supplier electricity,CHF,supply,Cat1,MandS,541613,Marketing consulting services
+Cat1|MandS|541613|H,Industrial heat & fuels,CHF,supply,Cat1,MandS,541613,Marketing consulting services
+Cat1|MandS|541613|F,Freight,CHF,supply,Cat1,MandS,541613,Marketing consulting services
+Cat1|MandS|541613|O,Other upstream,CHF,supply,Cat1,MandS,541613,Marketing consulting services
+Cat1|IT|541512|E,Supplier electricity,CHF,supply,Cat1,IT,541512,Computer systems design services
+Cat1|IT|541512|H,Industrial heat & fuels,CHF,supply,Cat1,IT,541512,Computer systems design services
+Cat1|IT|541512|F,Freight,CHF,supply,Cat1,IT,541512,Computer systems design services
+Cat1|IT|541512|O,Other upstream,CHF,supply,Cat1,IT,541512,Computer systems design services
+Cat1|IT|541511|E,Supplier electricity,CHF,supply,Cat1,IT,541511,Custom computer programming services
+Cat1|IT|541511|H,Industrial heat & fuels,CHF,supply,Cat1,IT,541511,Custom computer programming services
+Cat1|IT|541511|F,Freight,CHF,supply,Cat1,IT,541511,Custom computer programming services
+Cat1|IT|541511|O,Other upstream,CHF,supply,Cat1,IT,541511,Custom computer programming services
+Cat1|IT|518210|E,Supplier electricity,CHF,supply,Cat1,IT,518210,Data processing and hosting
+Cat1|IT|518210|H,Industrial heat & fuels,CHF,supply,Cat1,IT,518210,Data processing and hosting
+Cat1|IT|518210|F,Freight,CHF,supply,Cat1,IT,518210,Data processing and hosting
+Cat1|IT|518210|O,Other upstream,CHF,supply,Cat1,IT,518210,Data processing and hosting
+Cat1|SupplyChain|334516|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,334516,Analytical laboratory instrument manufacturing
+Cat1|SupplyChain|334516|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,334516,Analytical laboratory instrument manufacturing
+Cat1|SupplyChain|334516|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,334516,Analytical laboratory instrument manufacturing
+Cat1|SupplyChain|334516|F,Freight,CHF,supply,Cat1,SupplyChain,334516,Analytical laboratory instrument manufacturing
+Cat1|SupplyChain|334516|O,Other upstream,CHF,supply,Cat1,SupplyChain,334516,Analytical laboratory instrument manufacturing
+Cat1|SupplyChain|325413|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,325413,In-vitro diagnostic substance manufacturing
+Cat1|SupplyChain|325413|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,325413,In-vitro diagnostic substance manufacturing
+Cat1|SupplyChain|325413|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,325413,In-vitro diagnostic substance manufacturing
+Cat1|SupplyChain|325413|F,Freight,CHF,supply,Cat1,SupplyChain,325413,In-vitro diagnostic substance manufacturing
+Cat1|SupplyChain|325413|O,Other upstream,CHF,supply,Cat1,SupplyChain,325413,In-vitro diagnostic substance manufacturing
+Cat1|SupplyChain|334510|E,Supplier electricity,CHF,supply,Cat1,SupplyChain,334510,Electromedical apparatus manufacturing
+Cat1|SupplyChain|334510|H,Industrial heat & fuels,CHF,supply,Cat1,SupplyChain,334510,Electromedical apparatus manufacturing
+Cat1|SupplyChain|334510|P,Chemical process & feedstock,CHF,supply,Cat1,SupplyChain,334510,Electromedical apparatus manufacturing
+Cat1|SupplyChain|334510|F,Freight,CHF,supply,Cat1,SupplyChain,334510,Electromedical apparatus manufacturing
+Cat1|SupplyChain|334510|O,Other upstream,CHF,supply,Cat1,SupplyChain,334510,Electromedical apparatus manufacturing
+Cat4|Upstream freight (Cat 4),Freight,CHF m sales,supply,Cat4,,,Upstream freight (Cat 4)
+Cat9|Downstream freight (Cat 9),Freight,CHF m sales,supply,Cat9,,,Downstream freight (Cat 9)
+Cat6|Business travel (Cat 6),Aviation,CHF m sales,supply,Cat6,,,Business travel (Cat 6)
+Cat3|Fuel- and energy-related (Cat 3),Own-energy upstream,CHF m sales,supply,Cat3,,,Fuel- and energy-related (Cat 3)
+Cat5|Operational waste (Cat 5),Waste treatment,CHF m sales,supply,Cat5,,,Operational waste (Cat 5)
+Cat12|End-of-life of sold products (Cat 12),Waste treatment,CHF m sales,supply,Cat12,,,End-of-life of sold products (Cat 12)
+Cat7|Employee commuting (Cat 7),Commuting,CHF m sales,supply,Cat7,,,Employee commuting (Cat 7)
+Cat15|Investments (Cat 15),Investments,CHF m sales,supply,Cat15,,,Investments (Cat 15)
+Cat11|Instrument electricity,Use-phase electricity,kWh,use,Cat11,,,Electricity of installed diagnostic instruments
