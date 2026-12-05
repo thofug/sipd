@@ -1,0 +1,31 @@
+sector,region,leverage,readiness
+Supplier electricity,Europe,0.9,0.9
+Supplier electricity,North America,0.9,0.9
+Supplier electricity,Asia & RoW,0.9,0.9
+Use-phase electricity,Europe,0.8,0.9
+Use-phase electricity,North America,0.8,0.9
+Use-phase electricity,Asia & RoW,0.8,0.9
+Semiconductor & display process gases,Europe,0.8,0.7
+Semiconductor & display process gases,North America,0.8,0.7
+Semiconductor & display process gases,Asia & RoW,0.8,0.7
+Aluminium,Europe,0.8,0.8
+Aluminium,North America,0.8,0.8
+Aluminium,Asia & RoW,0.8,0.8
+Air freight,Europe,0.7,0.5
+Air freight,North America,0.7,0.5
+Air freight,Asia & RoW,0.7,0.5
+Freight,Europe,0.6,0.6
+Freight,North America,0.6,0.6
+Freight,Asia & RoW,0.6,0.6
+Chemical process & feedstock,Europe,0.4,0.4
+Chemical process & feedstock,North America,0.4,0.4
+Chemical process & feedstock,Asia & RoW,0.4,0.4
+Industrial heat & fuels,Europe,0.5,0.5
+Industrial heat & fuels,North America,0.5,0.5
+Industrial heat & fuels,Asia & RoW,0.5,0.5
+Other upstream,Europe,0.3,0.4
+Other upstream,North America,0.3,0.4
+Other upstream,Asia & RoW,0.3,0.4
+Waste treatment,Europe,0.5,0.7
+Waste treatment,North America,0.5,0.7
+Waste treatment,Asia & RoW,0.5,0.7

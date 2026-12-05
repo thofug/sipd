@@ -76,12 +76,18 @@ def test_pharma_phases_3_to_5_run_and_active_below_passive():
 
 
 def test_electronics_case_matches_reported_inventory():
+    """Type II = gross footprint before clean-electricity programmes; 2025 active = reported inventory."""
     res = sipd.run(ROOT / "cases" / "electronics_major")
-    assert res.base_total / 1e9 == pytest.approx(15.28, rel=0.01)
     acts = res.case.tables["activities.csv"].set_index("activity")["scope3_category"]
     by_cat = res.base.groupby(res.base["activity"].map(acts))["emissions"].sum() / 1e9
-    assert by_cat["Cat1"] == pytest.approx(8.2, rel=0.01)
-    assert by_cat["Cat11"] == pytest.approx(4.1, rel=0.01)
+    assert by_cat["Cat1"] == pytest.approx(32.2, rel=0.01)
+    assert by_cat["Cat11"] == pytest.approx(4.9, rel=0.01)
+    d = res.detail[(res.detail["year"] == 2025) & (res.detail["portfolio_scenario"] == "Reference")
+                   & (res.detail["pathway_scenario"] == "Stated policies")]
+    act = d.groupby(d["activity"].map(acts))["e_active"].sum() / 1e9
+    assert act.sum() == pytest.approx(15.28, rel=0.01)
+    assert act["Cat1"] == pytest.approx(8.2, rel=0.01)
+    assert act["Cat11"] == pytest.approx(4.1, rel=0.01)
 
 
 def test_cases_share_grid_factors():

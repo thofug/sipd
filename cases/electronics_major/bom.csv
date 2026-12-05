@@ -266,6 +266,12 @@ EAR,Cat1|EAR|ASM|F,1.0
 EAR,Cat4|EAR|R,1.0
 EAR,Cat4|EAR|F,1.0
 EAR-U,Cat12|EAR,1.0
+MEM,Cat1|MEM|MEM|E,1.0
+MEM,Cat1|MEM|MEM|G,1.0
+MEM,Cat1|MEM|MEM|P,1.0
+MEM,Cat1|MEM|MEM|H,1.0
+MEM,Cat1|MEM|MEM|O,1.0
+MEM,Cat1|MEM|MEM|F,1.0
 CORP,Cat6|Business travel (Cat 6),1.0
 CORP,Cat7|Employee commuting and work from home (Cat 7),1.0
 CORP,Cat3|Fuel- and energy-related (Cat 3),1.0

@@ -31,7 +31,7 @@ public data. Owner: Thomas Fugger. Repo is private until he decides otherwise.
   - case 1 pharma & diagnostics major: `cases/pharma_major/`, `scripts/pharma_major/`
     (`build_case.py`, `report_phase12.py`, `sensitivity_sbt.py`), `docs/cases/pharma_major.md`
   - case 2 consumer electronics major: `cases/electronics_major/`, `scripts/electronics_major/`
-    (`build_case.py`, `report_phase12.py`), `docs/cases/electronics_major.md`
+    (`build_case.py`, `report_phase12.py`, `report_phase345.py`), `docs/cases/electronics_major.md`
 - Case CSVs are generated; do not edit them by hand, edit the build script or `data/` and rebuild
   every case that uses the changed input.
 
@@ -40,6 +40,7 @@ public data. Owner: Thomas Fugger. Repo is private until he decides otherwise.
 pip install -e ".[dev]"
 python scripts/pharma_major/build_case.py && python scripts/pharma_major/report_phase12.py
 python scripts/electronics_major/build_case.py && python scripts/electronics_major/report_phase12.py
+python scripts/electronics_major/report_phase345.py   # phases 3-5 figures, measure contributions, sensitivities
 sipd run cases/pharma_major
 sipd run cases/electronics_major
 pytest
@@ -60,18 +61,19 @@ Case 1 pharma:
   Halving the rate removes about two thirds of the company effect, because a measure only counts
   where it beats the pathway (crossover); under Net-Zero the SBT measures switch off entirely.
 
-Case 2 consumer electronics (anonymised US device maker, fiscal 2025):
-- Phases 1-2 built and written up; WAITING at the checkpoint for Thomas's answers (questions at the
-  end of `docs/cases/electronics_major.md`). Phase 3 not started; case.yaml has no pathways yet.
-- Type I = devices (units from market research, not disclosed); Type II = per-device footprints from
-  the product environmental reports, split into 7 components and then coupled sectors (ASSUMPTION),
-  calibrated per life-cycle stage. Use phase: kWh x shared grid factors.
-- Key finding: product-report sum ≈ 19 Mt vs reported manufacturing ≈ 8.2 Mt (factor 0.42, not
-  explained by public data). Use phase reconciles with the reported gross figure within 3 %.
-- Base 15.3 Mt; hotspots: use-phase electricity 27 %, supplier electricity 18 %, air freight 13 %,
-  chemicals 10 %, process gases 8 %, other upstream 7.5 %, heat 5 %, freight and aluminium via
-  sensitivity. Company 2030 goal (-75 % vs 2015) = 9.5 Mt = -38 % vs 2025, much stricter than
-  CNZS V2 (-18/-22.5 %). Frozen 2030: 14.6 / 16.5 / 18.2 Mt (Longevity / Reference / Premium).
+Case 2 consumer electronics (anonymised US device maker, fiscal 2025): Phases 1-5 done and written up.
+- Checkpoint decisions (Thomas): Type II = gross footprint BEFORE the clean-electricity programmes
+  (manufacturing ≈ 32 Mt = 8.2 net + 24 supplier clean energy; use phase gross 4.9 Mt; base ≈ 40 Mt).
+  Supplier clean electricity (CEP-RE, α2025 ≈ 0.95) and use-phase matching (UCE-RE, α2025 ≈ 0.17)
+  are Type IV; 2025 active = reported 15.3 Mt. CNZS V2 NZ 2050 is the main V2 reference (on the
+  15.3 Mt base); V1 ACA dropped. Fourth portfolio scenario "AI devices" (more memory per device).
+- Hotspots screened on 2025 active (`hotspot.basis: active` in case.yaml, engine option).
+- Results (ref. portfolio, stated policies): 2030 active 9.3 Mt vs company goal 9.5 and CNZS V2 12.5.
+  CNZS V2: all 12 combinations cat 2. Company 2030: 7 cat 2, 5 cat 3. Company 2050 (3.8 Mt): only
+  with Net-Zero pathways. rho 2030 = 0.83, but only 0.17 from measures added after 2025.
+  Use-phase matching delivers ≈ 58 % of the additional 2030 reduction; without it 13.3 Mt (misses
+  company goal and CNZS V2). Half of the 2030 residual sits in sectors without company measures.
+- Open: the 0.42 non-electricity calibration factor and implied α 0.95 vs 35-55 % in product reports.
 
 ## Next steps
 1. Phase 3-5 write-up in `docs/cases/pharma_major.md`: pathway table with sources, measure table,
@@ -81,8 +83,7 @@ Case 2 consumer electronics (anonymised US device maker, fiscal 2025):
 3. Sensitivities: SBT half delivery done; still open: all elasticities = 1.
 4. Known weak spot: the split of each USEEIO factor into emitting sectors is an assumption.
    Upgrade path: MRIO structural path decomposition (e.g. EXIOBASE via pymrio).
-5. Case 2 electronics: answer checkpoint questions, then Phase 3-5. New pathways (air freight,
-   semiconductor & display process gases, aluminium) go into `data/type3/pathways.csv`; reuse the
-   existing ones unchanged. New measures go into `data/type4/measures.csv`.
+5. Case 2 electronics: review the Phase 3-5 write-up with Thomas; possible additions: a measure for
+   chemicals, sensitivity on renewables at zero factor.
 6. Then case 3 (aircraft manufacturer), same phase-by-phase approach with a checkpoint after phases 1-2.
 7. README: update the case table when cases progress.

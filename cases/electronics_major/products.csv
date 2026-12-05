@@ -13,4 +13,5 @@ CMP-U,Computer,"Personal computer (laptops and desktops) (use phase and end of l
 TAB-U,Tablet,"Tablet (use phase and end of life, sales region)"
 WCH-U,Wearable,"Smartwatch (use phase and end of life, sales region)"
 EAR-U,Wearable,"Wireless earbuds (use phase and end of life, sales region)"
+MEM,Content,Additional memory and storage per device (per 100 GB-equivalent)
 CORP,Corporate,Corporate operations (per USD m net sales)

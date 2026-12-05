@@ -1,7 +1,10 @@
 # Consumer electronics major (anonymised). Built by scripts/electronics_major/build_case.py from
 # public company disclosures (fiscal year 2025, rounded), public market-research unit estimates,
-# and the shared input library in data/ (grid factors, later pathways and measures).
-# Status: Phases 1-2. No pathways or measures yet, so passive = active = frozen.
+# and the shared input library in data/ (grid factors, pathways, measure definitions).
+#
+# Base-year convention: Type II = footprint BEFORE the company's clean-electricity programmes
+# (manufacturing ≈ 32 Mt, use phase gross ≈ 4.9 Mt). Those programmes are Type IV measures whose
+# 2025 coverage reproduces the reported inventory (≈ 15.3 Mt) as 2025 active emissions.
 name: Consumer electronics major
 industry: consumer electronics (smartphones, computers, tablets, wearables) and services
 unit_of_product: device (supply chain and use phase); USD m net sales (corporate operations)
@@ -12,7 +15,7 @@ target_years: [2030, 2050]
 
 portfolio:
   mode: explicit
-  scenarios: [Reference, Premium upgrade, Longevity]
+  scenarios: [Reference, Premium upgrade, Longevity, AI devices]
   reference: Reference
 
 pathways:
@@ -23,14 +26,19 @@ pathways:
 hotspot:
   materiality_threshold: 0.05
   sensitivity_factor: 1.5
+  # screen base-year emissions after the measures already in place (the gross Type II base
+  # would show supplier electricity at two thirds, although 95 % of it is already covered)
+  basis: active
 
+# All targets refer to reported (market-based) emissions, i.e. to ACTIVE emissions in the model.
+# CNZS V2 targets use the reported 2025 inventory (15.28 Mt) as base, not the gross Type II base:
+# reduction = (1 - 10 % residual) x (2030 - 2025) / (net-zero year - 2025).
 targets:
   definitions:
-    - {name: "Company 2030 (-75% vs 2015)", horizon: near-term, method: absolute, base_value: 38000000000, reduction: 0.75, target_year: 2030, note: "company goal, gross footprint, 2015 base year (kg)"}
+    - {name: "Company 2030 (-75% vs 2015)", horizon: near-term, method: absolute, base_value: 38000000000, reduction: 0.75, target_year: 2030, note: "company goal, gross footprint all scopes, 2015 base year (kg)"}
     - {name: "Company 2050 (-90% vs 2015)", horizon: long-term, method: absolute, base_value: 38000000000, reduction: 0.90, target_year: 2050, note: "company long-term goal (kg)"}
-    - {name: "CNZS V2 overarching, NZ 2045", horizon: near-term, method: linear_residual, residual: 0.10, net_zero_year: 2045, target_year: 2030}
-    - {name: "CNZS V2 overarching, NZ 2050", horizon: near-term, method: linear_residual, residual: 0.10, net_zero_year: 2050, target_year: 2030}
-    - {name: "V1 ACA 1.5C (ref. 2020)", horizon: near-term, method: aca, rate: 0.042, reference_year: 2020, target_year: 2030}
+    - {name: "CNZS V2 overarching, NZ 2050", horizon: near-term, method: absolute, base_value: 15280000000, reduction: 0.18, target_year: 2030, note: "main V2 reference: net-zero year implied by the -90 % by 2050 goal"}
+    - {name: "CNZS V2 overarching, NZ 2045", horizon: near-term, method: absolute, base_value: 15280000000, reduction: 0.225, target_year: 2030, note: "comparison with case 1"}
 
 type2_file: type2_factors.csv
 

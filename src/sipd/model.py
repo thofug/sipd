@@ -66,6 +66,27 @@ class Results:
         return out
 
 
+def _screening_base(case: Case, ad: pd.DataFrame, base: pd.DataFrame) -> pd.DataFrame:
+    """Emissions the hotspot screening runs on.
+
+    ``hotspot.basis: type2`` (default) screens the Type II baseline. ``active`` screens
+    base-year emissions after the measures already contracted in the base year (alpha-blended
+    Type II/IV). Use it when existing company measures are large, so that a sector that is
+    already mostly abated does not crowd out the sectors that still emit.
+    """
+    basis = case.config.get("hotspot", {}).get("basis", "type2")
+    if basis == "type2":
+        return base
+    if basis != "active":
+        raise ValueError(f"hotspot.basis must be 'type2' or 'active', got {basis!r}")
+    ad0 = ad[ad["year"] == case.base_year]
+    det, _ = scenarios.project(case, ad0, [])
+    pref = case.config["portfolio"].get("reference", case.portfolio_scenarios[0])
+    sref = case.config["pathways"].get("reference", case.pathway_scenarios[0])
+    det = det[(det["portfolio_scenario"] == pref) & (det["pathway_scenario"] == sref)]
+    return det.assign(emissions=det["e_active"])
+
+
 def run(case: Case | str | Path) -> Results:
     if not isinstance(case, Case):
         case = load_case(case)
@@ -77,7 +98,7 @@ def run(case: Case | str | Path) -> Results:
 
     # Phase 1
     base = accounting.baseline(case, ad)
-    hs = accounting.hotspots(case, base)
+    hs = accounting.hotspots(case, _screening_base(case, ad, base))
     base_total = float(base["emissions"].sum())
     tg = accounting.targets(case, base_total)
 

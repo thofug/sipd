@@ -1,8 +1,8 @@
 product,activity,intensity,lifetime_service,utility_factor
-PHN-STD-U,Cat11|Device electricity,7.469112507879315,3,1.0
-PHN-PRO-U,Cat11|Device electricity,9.053469706520382,3,1.0
-PHN-FOLD-U,Cat11|Device electricity,10.034262258060089,3,1.0
-CMP-U,Cat11|Device electricity,25.01021006426255,4,1.0
-TAB-U,Cat11|Device electricity,8.416897617780664,4,1.0
-WCH-U,Cat11|Device electricity,0.7808617621873829,3,1.0
-EAR-U,Cat11|Device electricity,0.43003981105971806,3,1.0
+PHN-STD-U,Cat11|Device electricity,8.92650031429479,3,1.0
+PHN-PRO-U,Cat11|Device electricity,10.820000380963382,3,1.0
+PHN-FOLD-U,Cat11|Device electricity,11.992167088901082,3,1.0
+CMP-U,Cat11|Device electricity,29.89025105241134,4,1.0
+TAB-U,Cat11|Device electricity,10.059219104176892,4,1.0
+WCH-U,Cat11|Device electricity,0.9332250328580918,3,1.0
+EAR-U,Cat11|Device electricity,0.5139500180957606,3,1.0

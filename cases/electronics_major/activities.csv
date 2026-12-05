@@ -266,6 +266,12 @@ Cat1|EAR|ASM|F,Freight,device,supply,Cat1,Final assembly and packaging,1.0
 Cat4|EAR|R,Air freight,device,supply,Cat4+9,Product transport,1.0
 Cat4|EAR|F,Freight,device,supply,Cat4+9,Product transport,1.0
 Cat12|EAR,Waste treatment,device,use,Cat12,End-of-life processing,1.0
+Cat1|MEM|MEM|E,Supplier electricity,100 GB-eq,supply,Cat1,Memory and storage (additional),1.0
+Cat1|MEM|MEM|G,Semiconductor & display process gases,100 GB-eq,supply,Cat1,Memory and storage (additional),1.0
+Cat1|MEM|MEM|P,Chemical process & feedstock,100 GB-eq,supply,Cat1,Memory and storage (additional),1.0
+Cat1|MEM|MEM|H,Industrial heat & fuels,100 GB-eq,supply,Cat1,Memory and storage (additional),1.0
+Cat1|MEM|MEM|O,Other upstream,100 GB-eq,supply,Cat1,Memory and storage (additional),1.0
+Cat1|MEM|MEM|F,Freight,100 GB-eq,supply,Cat1,Memory and storage (additional),1.0
 Cat11|Device electricity,Use-phase electricity,kWh,use,Cat11,Electricity for charging and operation,1.0
 Cat6|Business travel (Cat 6),Aviation,USD m net sales,supply,Cat6,Business travel (Cat 6),0.6
 Cat7|Employee commuting and work from home (Cat 7),Commuting,USD m net sales,supply,Cat7,Employee commuting and work from home (Cat 7),0.8

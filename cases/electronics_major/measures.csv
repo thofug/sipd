@@ -1,0 +1,16 @@
+measure,sector,region,technology,specific_ef,basis,annual_reduction,reference_year,floor_share
+CEP-RE,Supplier electricity,Europe,Supplier renewable electricity for the company's production,0.06,relative,0.0,2025,0.0
+CEP-RE,Supplier electricity,North America,Supplier renewable electricity for the company's production,0.06,relative,0.0,2025,0.0
+CEP-RE,Supplier electricity,Asia & RoW,Supplier renewable electricity for the company's production,0.06,relative,0.0,2025,0.0
+UCE-RE,Use-phase electricity,Europe,Renewable electricity matching customer charging,0.06,relative,0.0,2025,0.0
+UCE-RE,Use-phase electricity,North America,Renewable electricity matching customer charging,0.06,relative,0.0,2025,0.0
+UCE-RE,Use-phase electricity,Asia & RoW,Renewable electricity matching customer charging,0.06,relative,0.0,2025,0.0
+FGAS-90,Semiconductor & display process gases,Europe,"Point-of-use abatement, at least 90 % of facility F-GHG",0.1,relative,0.0,2025,0.0
+FGAS-90,Semiconductor & display process gases,North America,"Point-of-use abatement, at least 90 % of facility F-GHG",0.1,relative,0.0,2025,0.0
+FGAS-90,Semiconductor & display process gases,Asia & RoW,"Point-of-use abatement, at least 90 % of facility F-GHG",0.1,relative,0.0,2025,0.0
+ALU-LC,Aluminium,Europe,"Low-carbon primary aluminium (hydro, inert anode) and more recycled content",0.25,relative,0.0,2025,0.0
+ALU-LC,Aluminium,North America,"Low-carbon primary aluminium (hydro, inert anode) and more recycled content",0.25,relative,0.0,2025,0.0
+ALU-LC,Aluminium,Asia & RoW,"Low-carbon primary aluminium (hydro, inert anode) and more recycled content",0.25,relative,0.0,2025,0.0
+AIR-SEA,Air freight,Europe,Air-to-ocean shift of finished-goods transport,0.05,relative,0.0,2025,0.0
+AIR-SEA,Air freight,North America,Air-to-ocean shift of finished-goods transport,0.05,relative,0.0,2025,0.0
+AIR-SEA,Air freight,Asia & RoW,Air-to-ocean shift of finished-goods transport,0.05,relative,0.0,2025,0.0
